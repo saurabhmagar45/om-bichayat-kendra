@@ -167,10 +167,19 @@ export default async function handler(req, res) {
     if (err instanceof SyntaxError) {
       return res.status(400).json({ ok: false, error: 'Invalid JSON request body.' });
     }
+    if (!process.env.MONGODB_URI) {
+      return res.status(503).json({
+        ok: false,
+        code: 'MISSING_MONGODB_URI',
+        error:
+          'Server database is not configured yet (missing MONGODB_URI in Vercel Environment Variables). Please call or WhatsApp 9881392562.'
+      });
+    }
     console.error('[api/bookings] Error:', err.message);
     return res.status(500).json({
       ok: false,
-      error: 'Database error while handling bookings.'
+      error:
+        'Could not connect to MongoDB Atlas. Check MONGODB_URI credentials and Network Access List (allow 0.0.0.0/0 for Vercel).'
     });
   }
 }

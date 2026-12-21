@@ -44,6 +44,7 @@ export function BookingPage() {
   });
 
   const [submittedBooking, setSubmittedBooking] = useState(null);
+  const [submitError, setSubmitError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const eventTypes = [
@@ -115,6 +116,7 @@ export function BookingPage() {
     }
 
     setIsSubmitting(true);
+    setSubmitError('');
 
     try {
       const bookingRecord = await submitBooking({
@@ -122,8 +124,8 @@ export function BookingPage() {
         phone: formData.phone,
         email: formData.email,
         eventType: formData.eventType,
-        eventDate: formData.eventDate || '2026-12-20',
-        venue: `${formData.eventLocation} Heritage Venue`,
+        eventDate: formData.eventDate || new Date().toISOString().split('T')[0],
+        venue: `${formData.eventLocation}`,
         guestCount: formData.expectedGuests,
         packageSelected: formData.packageSelected,
         services: formData.requiredServices,
@@ -135,8 +137,11 @@ export function BookingPage() {
       });
 
       setSubmittedBooking(bookingRecord);
-    } catch {
-      // Error toast already displayed by WeddingContext
+    } catch (err) {
+      setSubmitError(
+        err?.message ||
+          'Booking could not be saved to the database right now. You can send it instantly on WhatsApp below.'
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -216,11 +221,11 @@ export function BookingPage() {
                   customerName: '',
                   phone: '',
                   email: '',
-                  eventType: 'Traditional Hindu Wedding',
+                  eventType: 'मराठमोळा पारंपरिक विवाह सोहळा',
                   eventDate: '',
-                  eventLocation: 'Mumbai',
+                  eventLocation: 'चिखली (Chikhli)',
                   expectedGuests: 350,
-                  estimatedBudget: 'भव्य राजेशाही पॅकेज',
+                  estimatedBudget: 'प्रमाणित शुभ पॅकेज',
                   packageSelected: 'Custom Bespoke Selection',
                   requiredServices: ['Wedding Decoration', 'Mandap Decoration'],
                   additionalRequirements: ''
@@ -238,6 +243,21 @@ export function BookingPage() {
           {/* Form Column (8 cols) */}
           <div className="lg:col-span-8 bg-white rounded-2xl sm:rounded-3xl border border-[#C6A15B]/30 p-4 sm:p-10 shadow-sm">
             <form onSubmit={handleSubmit} className="space-y-6">
+              {submitError && (
+                <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-900 text-xs space-y-3">
+                  <p className="font-semibold">{submitError}</p>
+                  <a
+                    href={`https://wa.me/919881392562?text=${encodeURIComponent(
+                      `नमस्कार ओम बिछायत केंद्र,\nमला बुकिंग करायची आहे:\nनाव: ${formData.customerName}\nफोन: ${formData.phone}\nईमेल: ${formData.email}\nकार्यक्रम: ${formData.eventType}\nतारीख: ${formData.eventDate || 'TBD'}\nठिकाण: ${formData.eventLocation}\nपाहुणे: ${formData.expectedGuests}\nसेवा: ${formData.requiredServices.join(', ')}\nटीप: ${formData.additionalRequirements}`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#25D366] text-[#0B2E13] font-bold hover:bg-[#20bd5a] transition-colors"
+                  >
+                    <span>Send Booking via WhatsApp (9881392562)</span>
+                  </a>
+                </div>
+              )}
               {/* Section 1: Contact Details */}
               <div>
                 <h4 className="font-cinzel text-sm font-bold text-[#701F35] uppercase tracking-wider mb-4 pb-2 border-b border-[#C6A15B]/20 flex items-center gap-2">
