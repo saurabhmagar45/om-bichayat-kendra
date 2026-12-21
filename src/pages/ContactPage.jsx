@@ -293,11 +293,11 @@ export function ContactPage() {
               Flagship Design Studio
             </span>
             <h4 className="font-royal text-xl font-bold text-[#701F35]">
-              Mumbai Headquarters
+              चिखली, जि. बुलढाणा, महाराष्ट्र (Chikhli, Dist. Buldhana, Maharashtra)
             </h4>
             <div className="flex items-start gap-2 text-xs text-[#574F4A] leading-relaxed">
               <MapPin className="w-4 h-4 text-[#C6A15B] shrink-0 mt-0.5" />
-              <span>{BRAND_INFO.address}</span>
+              <span>मुख्य कार्यालय व मध्यवर्ती कोठार, चिखली (Main Office &amp; Central Warehouse)</span>
             </div>
             <div className="pt-2 text-xs text-[#574F4A]">
               <strong>Valet Parking:</strong> Available for client appointments.
