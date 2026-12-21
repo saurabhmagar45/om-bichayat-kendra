@@ -38,7 +38,7 @@ export function RentalCartDrawer() {
 
   if (!isCartDrawerOpen) return null;
 
-  const handleRequestRentalQuote = (e) => {
+  const handleRequestRentalQuote = async (e) => {
     e.preventDefault();
     if (!customerName || !customerPhone) {
       addToast('Please enter your name and contact phone number', 'info');
@@ -50,10 +50,10 @@ export function RentalCartDrawer() {
     }
 
     setIsSubmitting(true);
-    setTimeout(() => {
-      submitBooking({
+    try {
+      await submitBooking({
         eventType: "Utensils & Equipment Rental",
-        eventDate: eventDate || "2026-12-25",
+        eventDate: eventDate || new Date().toISOString().split('T')[0],
         venue: `${eventCity} Event Lawn`,
         customerName,
         phone: customerPhone,
@@ -63,9 +63,12 @@ export function RentalCartDrawer() {
         services: ["Tableware & Cooking Rentals", "Sanitized Delivery", "Security Deposit"]
       });
 
-      setIsSubmitting(false);
       setOrderSubmitted(true);
-    }, 600);
+    } catch {
+      // Error toast already shown
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleFinish = () => {
@@ -241,7 +244,7 @@ export function RentalCartDrawer() {
                         required
                         value={customerName}
                         onChange={(e) => setCustomerName(e.target.value)}
-                        placeholder="e.g. Vikram Singhania"
+                        placeholder="Enter your name"
                         className="w-full px-3 py-1.5 rounded-lg border border-[#C6A15B]/30 bg-white text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
                       />
                     </div>
@@ -253,7 +256,7 @@ export function RentalCartDrawer() {
                         required
                         value={customerPhone}
                         onChange={(e) => setCustomerPhone(e.target.value)}
-                        placeholder="e.g. +91 98200 12345"
+                        placeholder="Enter phone number"
                         className="w-full px-3 py-1.5 rounded-lg border border-[#C6A15B]/30 bg-white text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
                       />
                     </div>

@@ -2,11 +2,10 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Eye, Heart, MapPin, Search } from 'lucide-react';
 import { SectionHeader } from '../components/SectionHeader';
-import { GALLERY_ITEMS } from '../data/weddingData';
 import { useWedding } from '../context/WeddingContext';
 
 export function GalleryPage() {
-  const { setActiveLightboxImage, toggleWishlist, isWishlisted } = useWedding();
+  const { galleryItems, setActiveLightboxImage, toggleWishlist, isWishlisted } = useWedding();
 
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchKeyword, setSearchKeyword] = useState('');
@@ -23,7 +22,7 @@ export function GalleryPage() {
     'Reception decoration'
   ];
 
-  const filteredItems = GALLERY_ITEMS.filter((item) => {
+  const filteredItems = galleryItems.filter((item) => {
     const matchesCat = selectedCategory === 'All' || item.category === selectedCategory;
     const matchesSearch =
       item.title.toLowerCase().includes(searchKeyword.toLowerCase()) ||

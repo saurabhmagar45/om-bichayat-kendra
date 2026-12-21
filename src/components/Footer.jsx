@@ -7,13 +7,13 @@ import {
   MessageCircle,
   Heart
 } from 'lucide-react';
-import { BRAND_INFO, SERVICES_DATA } from '../data/weddingData';
+import { BRAND_INFO } from '../data/weddingData';
 import { useWedding } from '../context/WeddingContext';
 
 export function Footer() {
   const [emailInput, setEmailInput] = useState('');
   const [subscribed, setSubscribed] = useState(false);
-  const { addToast } = useWedding();
+  const { addToast, services } = useWedding();
 
   const handleSubscribe = (e) => {
     e.preventDefault();
@@ -82,7 +82,7 @@ export function Footer() {
               <span>Bespoke Services</span>
             </h4>
             <ul className="space-y-2.5 text-sm text-[#FAF7F2]/80">
-              {SERVICES_DATA.slice(0, 6).map((service) => (
+              {services.slice(0, 6).map((service) => (
                 <li key={service.id}>
                   <Link
                     to="/services"

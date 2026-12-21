@@ -15,7 +15,7 @@ import { BRAND_INFO } from '../data/weddingData';
 import { useWedding } from '../context/WeddingContext';
 
 export function ContactPage() {
-  const { addToast } = useWedding();
+  const { addToast, submitInquiry } = useWedding();
 
   const [contactForm, setContactForm] = useState({
     name: '',
@@ -48,15 +48,20 @@ export function ContactPage() {
     }
   ];
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!contactForm.name || !contactForm.phone || !contactForm.email) {
       addToast('Please fill out all required contact fields', 'error');
       return;
     }
 
-    setFormSent(true);
-    addToast('Your inquiry has been submitted! Our concierge will call you shortly.', 'success');
+    try {
+      await submitInquiry(contactForm);
+      addToast('Your inquiry has been saved to Atlas! Our concierge will call you shortly.', 'success');
+      setFormSent(true);
+    } catch (err) {
+      addToast(err?.message || 'Unable to send inquiry right now. Please call us directly.', 'error');
+    }
   };
 
   return (
@@ -191,7 +196,7 @@ export function ContactPage() {
                     required
                     value={contactForm.name}
                     onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
-                    placeholder="e.g. Radhika Deshmukh"
+                    placeholder="Enter your name"
                     className="w-full px-3 py-2 rounded-xl bg-[#FAF7F2] border border-[#C6A15B]/30 text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
                   />
                 </div>
@@ -205,7 +210,7 @@ export function ContactPage() {
                     required
                     value={contactForm.phone}
                     onChange={(e) => setContactForm({ ...contactForm, phone: e.target.value })}
-                    placeholder="e.g. +91 98200 12345"
+                    placeholder="Enter phone number"
                     className="w-full px-3 py-2 rounded-xl bg-[#FAF7F2] border border-[#C6A15B]/30 text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
                   />
                 </div>
@@ -221,7 +226,7 @@ export function ContactPage() {
                     required
                     value={contactForm.email}
                     onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
-                    placeholder="e.g. radhika@gmail.com"
+                    placeholder="Enter email address"
                     className="w-full px-3 py-2 rounded-xl bg-[#FAF7F2] border border-[#C6A15B]/30 text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
                   />
                 </div>

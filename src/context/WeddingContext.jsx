@@ -1,39 +1,46 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import confetti from 'canvas-confetti';
-import { INITIAL_RENTAL_CART, INITIAL_USER_BOOKINGS } from '../data/weddingData';
+import { atlasApi } from '../services/atlasApi';
 
 const WeddingContext = createContext();
 
 export function WeddingProvider({ children }) {
-  // Rental Cart State
+  // Live MongoDB Atlas Catalog & Content State (zero static mock arrays)
+  const [services, setServices] = useState([]);
+  const [galleryItems, setGalleryItems] = useState([]);
+  const [cateringPackages, setCateringPackages] = useState([]);
+  const [cateringChefs, setCateringChefs] = useState([]);
+  const [weddingPackages, setWeddingPackages] = useState([]);
+  const [testimonials, setTestimonials] = useState([]);
+  const [rentalItems, setRentalItems] = useState([]);
+  const [rentalCategories, setRentalCategories] = useState(['All Items']);
+  const [shopSettings, setShopSettings] = useState(null);
+
+  // Live Operational State (Atlas-backed)
+  const [bookings, setBookings] = useState([]);
+  const [inquiries, setInquiries] = useState([]);
+  const [atlasConnected, setAtlasConnected] = useState(false);
+  const [isLoadingContent, setIsLoadingContent] = useState(true);
+  const [contentError, setContentError] = useState(null);
+
+  // User-session Cart & Wishlist (empty by default — no prefilled static items)
   const [rentalCart, setRentalCart] = useState(() => {
     try {
-      const saved = localStorage.getItem('ombichayat_rental_cart') || localStorage.getItem('aarambh_rental_cart');
-      return saved ? JSON.parse(saved) : INITIAL_RENTAL_CART;
+      const saved = localStorage.getItem('ombichayat_rental_cart');
+      return saved ? JSON.parse(saved) : [];
     } catch {
-      return INITIAL_RENTAL_CART;
+      return [];
     }
   });
 
   const [isCartDrawerOpen, setIsCartDrawerOpen] = useState(false);
 
-  // Wishlist State
   const [wishlist, setWishlist] = useState(() => {
     try {
-      const saved = localStorage.getItem('ombichayat_wishlist') || localStorage.getItem('aarambh_wishlist');
-      return saved ? JSON.parse(saved) : ["rent-01", "gal-01", "cat-01", "pkg-premium"];
+      const saved = localStorage.getItem('ombichayat_wishlist');
+      return saved ? JSON.parse(saved) : [];
     } catch {
-      return ["rent-01", "gal-01", "cat-01", "pkg-premium"];
-    }
-  });
-
-  // User Bookings State
-  const [bookings, setBookings] = useState(() => {
-    try {
-      const saved = localStorage.getItem('ombichayat_bookings') || localStorage.getItem('aarambh_bookings');
-      return saved ? JSON.parse(saved) : INITIAL_USER_BOOKINGS;
-    } catch {
-      return INITIAL_USER_BOOKINGS;
+      return [];
     }
   });
 
@@ -47,19 +54,58 @@ export function WeddingProvider({ children }) {
   // Toasts
   const [toasts, setToasts] = useState([]);
 
-  const addToast = (message, type = 'success') => {
+  const addToast = useCallback((message, type = 'success') => {
     const id = Date.now() + Math.random().toString(36).substring(2, 6);
     setToasts((prev) => [...prev, { id, message, type }]);
     setTimeout(() => {
       setToasts((prev) => prev.filter((t) => t.id !== id));
     }, 4000);
-  };
+  }, []);
 
   const removeToast = (id) => {
     setToasts((prev) => prev.filter((t) => t.id !== id));
   };
 
-  // Sync to local storage
+  // Load ALL site data, inventory, bookings, and inquiries live from MongoDB Atlas
+  const refreshFromAtlas = useCallback(async () => {
+    setIsLoadingContent(true);
+    setContentError(null);
+    try {
+      const [contentRes, bookingsRes, inquiriesRes] = await Promise.all([
+        atlasApi.getContent(),
+        atlasApi.getBookings(),
+        atlasApi.getInquiries()
+      ]);
+
+      setServices(Array.isArray(contentRes?.services) ? contentRes.services : []);
+      setGalleryItems(Array.isArray(contentRes?.gallery) ? contentRes.gallery : []);
+      setCateringPackages(Array.isArray(contentRes?.cateringPackages) ? contentRes.cateringPackages : []);
+      setCateringChefs(Array.isArray(contentRes?.cateringChefs) ? contentRes.cateringChefs : []);
+      setWeddingPackages(Array.isArray(contentRes?.weddingPackages) ? contentRes.weddingPackages : []);
+      setTestimonials(Array.isArray(contentRes?.testimonials) ? contentRes.testimonials : []);
+      setRentalItems(Array.isArray(contentRes?.rentalItems) ? contentRes.rentalItems : []);
+      setRentalCategories(
+        Array.isArray(contentRes?.rentalCategories) && contentRes.rentalCategories.length > 0
+          ? contentRes.rentalCategories
+          : ['All Items']
+      );
+      setShopSettings(contentRes?.settings || null);
+      setBookings(Array.isArray(bookingsRes?.bookings) ? bookingsRes.bookings : []);
+      setInquiries(Array.isArray(inquiriesRes?.inquiries) ? inquiriesRes.inquiries : []);
+      setAtlasConnected(true);
+    } catch (err) {
+      setAtlasConnected(false);
+      setContentError(err?.message || 'Unable to load live data from MongoDB Atlas.');
+    } finally {
+      setIsLoadingContent(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    refreshFromAtlas();
+  }, [refreshFromAtlas]);
+
+  // Persist user's active cart & wishlist in browser storage
   useEffect(() => {
     try {
       localStorage.setItem('ombichayat_rental_cart', JSON.stringify(rentalCart));
@@ -71,12 +117,6 @@ export function WeddingProvider({ children }) {
       localStorage.setItem('ombichayat_wishlist', JSON.stringify(wishlist));
     } catch {}
   }, [wishlist]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('ombichayat_bookings', JSON.stringify(bookings));
-    } catch {}
-  }, [bookings]);
 
   // Cart operations
   const addToRentalCart = (product, qty = 1) => {
@@ -90,11 +130,10 @@ export function WeddingProvider({ children }) {
           quantity: updated[existingIndex].quantity + effectiveQty
         };
         return updated;
-      } else {
-        return [...prev, { ...product, quantity: effectiveQty }];
       }
+      return [...prev, { ...product, quantity: effectiveQty }];
     });
-    addToast(`Added "${product.name.slice(0, 32)}..." to Rental Cart`, 'success');
+    addToast(`Added "${(product.name || '').slice(0, 32)}..." to Rental Cart`, 'success');
   };
 
   const updateRentalCartQty = (productId, newQty) => {
@@ -118,54 +157,80 @@ export function WeddingProvider({ children }) {
   };
 
   const cartTotalItems = rentalCart.reduce((sum, item) => sum + item.quantity, 0);
-  const cartSubtotal = rentalCart.reduce((sum, item) => sum + item.price * item.quantity, 0);
-  const cartDeposit = Math.round(cartSubtotal * 0.25); // 25% refundable security deposit
+  const cartSubtotal = rentalCart.reduce((sum, item) => sum + (Number(item.price) || 0) * item.quantity, 0);
+  const cartDeposit = Math.round(cartSubtotal * 0.25);
   const cartGrandTotal = cartSubtotal + cartDeposit;
 
   // Wishlist operations
   const toggleWishlist = (item) => {
     const itemId = typeof item === 'string' ? item : item.id;
-    const title = typeof item === 'object' ? item.name || item.title : 'Item';
+    const title = typeof item === 'object' ? item.name || item.title || 'Item' : 'Item';
 
     setWishlist((prev) => {
       const exists = prev.includes(itemId);
       if (exists) {
         addToast(`Removed "${title.slice(0, 24)}..." from Wishlist`, 'info');
         return prev.filter((id) => id !== itemId);
-      } else {
-        addToast(`Saved "${title.slice(0, 24)}..." to Wishlist`, 'success');
-        return [...prev, itemId];
       }
+      addToast(`Saved "${title.slice(0, 24)}..." to Wishlist`, 'success');
+      return [...prev, itemId];
     });
   };
 
   const isWishlisted = (id) => wishlist.includes(id);
 
-  // Booking operations
-  const submitBooking = (bookingData) => {
+  // Booking operations (saves strictly to MongoDB Atlas)
+  const submitBooking = async (bookingData) => {
     const newId = `BK-${Math.floor(1000 + Math.random() * 9000)}`;
-    const newBooking = {
+    const payload = {
       id: newId,
       ...bookingData,
       status: 'Confirmed',
       createdDate: new Date().toISOString().split('T')[0],
-      paidAmount: 25000 // simulated booking token
+      paidAmount: Number(bookingData.paidAmount ?? 0)
     };
 
-    setBookings((prev) => [newBooking, ...prev]);
-
-    // Celebrate with confetti
     try {
-      confetti({
-        particleCount: 120,
-        spread: 80,
-        origin: { y: 0.6 },
-        colors: ['#701F35', '#C6A15B', '#DFBF7E', '#FFFDF9']
-      });
-    } catch {}
+      const res = await atlasApi.createBooking(payload);
+      const savedBooking = res?.booking || payload;
+      setAtlasConnected(true);
+      setBookings((prev) => [savedBooking, ...prev]);
 
-    addToast(`🎉 Booking request ${newId} submitted successfully!`, 'success');
-    return newBooking;
+      try {
+        confetti({
+          particleCount: 120,
+          spread: 80,
+          origin: { y: 0.6 },
+          colors: ['#701F35', '#C6A15B', '#DFBF7E', '#FFFDF9']
+        });
+      } catch {}
+
+      addToast(`🎉 Booking request ${savedBooking.id} saved to Atlas!`, 'success');
+      return savedBooking;
+    } catch (err) {
+      addToast(err?.message || 'Unable to save booking to Atlas. Please check connection.', 'error');
+      throw err;
+    }
+  };
+
+  const updateBookingStatus = async (id, status) => {
+    try {
+      await atlasApi.updateBookingStatus(id, status);
+      setAtlasConnected(true);
+      setBookings((prev) => prev.map((b) => (b.id === id ? { ...b, status } : b)));
+      addToast(`Booking ${id} status updated to "${status}"`, 'success');
+    } catch (err) {
+      addToast(err?.message || 'Failed to update booking status in Atlas.', 'error');
+    }
+  };
+
+  const submitInquiry = async (inquiryData) => {
+    const res = await atlasApi.createInquiry(inquiryData);
+    if (res?.inquiry) {
+      setInquiries((prev) => [res.inquiry, ...prev]);
+    }
+    setAtlasConnected(true);
+    return res?.inquiry;
   };
 
   const openBookingModalWithPackage = (pkg) => {
@@ -176,6 +241,25 @@ export function WeddingProvider({ children }) {
   return (
     <WeddingContext.Provider
       value={{
+        // Live Atlas data
+        services,
+        galleryItems,
+        cateringPackages,
+        cateringChefs,
+        weddingPackages,
+        testimonials,
+        rentalItems,
+        rentalCategories,
+        atlasItems: rentalItems,
+        shopSettings,
+        bookings,
+        inquiries,
+        atlasConnected,
+        isLoadingContent,
+        contentError,
+        refreshFromAtlas,
+
+        // Cart
         rentalCart,
         addToRentalCart,
         updateRentalCartQty,
@@ -188,13 +272,17 @@ export function WeddingProvider({ children }) {
         cartDeposit,
         cartGrandTotal,
 
+        // Wishlist
         wishlist,
         toggleWishlist,
         isWishlisted,
 
-        bookings,
+        // Actions
         submitBooking,
+        updateBookingStatus,
+        submitInquiry,
 
+        // Modals
         activeLightboxImage,
         setActiveLightboxImage,
         activeMenuPackage,
@@ -206,6 +294,7 @@ export function WeddingProvider({ children }) {
         prefilledBookingPackage,
         openBookingModalWithPackage,
 
+        // Toasts
         toasts,
         addToast,
         removeToast

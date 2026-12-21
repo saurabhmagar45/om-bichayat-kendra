@@ -17,11 +17,11 @@ import {
   Star
 } from 'lucide-react';
 import { SectionHeader } from '../components/SectionHeader';
-import { CATERING_PACKAGES, CATERING_CHEFS, BRAND_INFO } from '../data/weddingData';
+import { BRAND_INFO } from '../data/weddingData';
 import { useWedding } from '../context/WeddingContext';
 
 export function CateringPage() {
-  const { setActiveMenuPackage } = useWedding();
+  const { cateringPackages, cateringChefs, setActiveMenuPackage } = useWedding();
   const navigate = useNavigate();
 
   // Sub-option tab: 'packages' | 'chefs'
@@ -42,8 +42,8 @@ export function CateringPage() {
 
   const filteredPackages =
     selectedCuisine === 'All'
-      ? CATERING_PACKAGES
-      : CATERING_PACKAGES.filter((p) => p.cuisine === selectedCuisine);
+      ? cateringPackages
+      : cateringPackages.filter((p) => p.cuisine === selectedCuisine);
 
   const handleBookChef = (chef) => {
     navigate(`/booking?service=catering_chef&chef=${encodeURIComponent(chef.name)}`);
@@ -201,9 +201,9 @@ export function CateringPage() {
                           <button
                             onClick={() => {
                               const found =
-                                CATERING_CHEFS.find((c) => c.name.includes(pkg.assignedChef.name)) ||
-                                CATERING_CHEFS[0];
-                              setSelectedChefModal(found);
+                                cateringChefs.find((c) => c.name.includes(pkg.assignedChef.name)) ||
+                                cateringChefs[0];
+                              if (found) setSelectedChefModal(found);
                             }}
                             className="text-[10px] font-bold text-[#701F35] underline hover:text-[#8C2743] shrink-0 cursor-pointer"
                           >
@@ -351,7 +351,7 @@ export function CateringPage() {
 
           {/* Chefs Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {CATERING_CHEFS.map((chef, idx) => (
+            {cateringChefs.map((chef, idx) => (
               <motion.div
                 key={chef.id}
                 initial={{ opacity: 0, y: 20 }}

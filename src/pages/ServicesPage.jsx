@@ -6,19 +6,19 @@ import {
   PhoneCall
 } from 'lucide-react';
 import { SectionHeader } from '../components/SectionHeader';
-import { SERVICES_DATA, BRAND_INFO } from '../data/weddingData';
+import { BRAND_INFO } from '../data/weddingData';
 import { useWedding } from '../context/WeddingContext';
 
 export function ServicesPage() {
-  const { setActiveServiceDetail } = useWedding();
+  const { services, setActiveServiceDetail } = useWedding();
   const [selectedFilter, setSelectedFilter] = useState('All');
 
   const filterOptions = ['All', 'Decor', 'Hospitality', 'Rentals', 'Production', 'Turnkey'];
 
   const filteredServices =
     selectedFilter === 'All'
-      ? SERVICES_DATA
-      : SERVICES_DATA.filter((s) => s.category.toLowerCase() === selectedFilter.toLowerCase());
+      ? services
+      : services.filter((s) => s.category.toLowerCase() === selectedFilter.toLowerCase());
 
   return (
     <div className="py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto font-sans">
@@ -129,7 +129,11 @@ export function ServicesPage() {
             <span>Call Concierge</span>
           </a>
           <button
-            onClick={() => setActiveServiceDetail(SERVICES_DATA[7])}
+            onClick={() => {
+              const turnkey =
+                services.find((s) => s.id === 'full-wedding-management') || services[0];
+              if (turnkey) setActiveServiceDetail(turnkey);
+            }}
             className="px-6 py-2.5 rounded-xl bg-[#701F35] text-[#FAF7F2] text-xs uppercase tracking-wider font-semibold hover:bg-[#8C2743] transition-all cursor-pointer"
           >
             Request Custom Plan

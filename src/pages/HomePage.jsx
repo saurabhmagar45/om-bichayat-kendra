@@ -20,19 +20,16 @@ import {
 import { SectionHeader } from '../components/SectionHeader';
 import { AuspiciousSwastik } from '../components/AuspiciousSwastik';
 import { OmNamahShivaya } from '../components/OmNamahShivaya';
-import {
-  BRAND_INFO,
-  SERVICES_DATA,
-  RENTAL_PRODUCTS,
-  CATERING_PACKAGES,
-  GALLERY_ITEMS,
-  TESTIMONIALS
-} from '../data/weddingData';
+import { BRAND_INFO } from '../data/weddingData';
 import { useWedding } from '../context/WeddingContext';
 
 export function HomePage() {
   const {
-    addToRentalCart,
+    services,
+    galleryItems,
+    cateringPackages,
+    testimonials,
+    rentalItems,
     setActiveLightboxImage,
     setActiveMenuPackage,
     setActiveServiceDetail,
@@ -45,11 +42,11 @@ export function HomePage() {
   const decorTabs = ['All', 'Mandap decoration', 'Stage decoration', 'Floral decoration'];
   const filteredGallery =
     activeDecorTab === 'All'
-      ? GALLERY_ITEMS.slice(0, 6)
-      : GALLERY_ITEMS.filter((g) => g.category === activeDecorTab).slice(0, 6);
+      ? galleryItems.slice(0, 6)
+      : galleryItems.filter((g) => g.category === activeDecorTab).slice(0, 6);
 
-  const featuredRentals = RENTAL_PRODUCTS.slice(0, 6);
-  const featuredCatering = CATERING_PACKAGES.slice(0, 3);
+  const featuredRentals = rentalItems.slice(0, 6);
+  const featuredCatering = cateringPackages.slice(0, 3);
 
   return (
     <div className="font-sans">
@@ -195,7 +192,7 @@ export function HomePage() {
         />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          {SERVICES_DATA.slice(0, 4).map((service, idx) => (
+          {services.slice(0, 4).map((service, idx) => (
             <motion.div
               key={service.id}
               initial={{ opacity: 0, y: 20 }}
@@ -380,17 +377,26 @@ export function HomePage() {
               transition={{ duration: 0.4, delay: idx * 0.08 }}
               className="luxury-card rounded-2xl overflow-hidden flex flex-col justify-between"
             >
-              <div className="relative h-48 bg-stone-100 overflow-hidden">
-                <img
-                  src={prod.image}
-                  alt={prod.name}
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                />
+              <div className="relative h-48 bg-stone-100 overflow-hidden flex items-center justify-center">
+                {prod.image ? (
+                  <img
+                    src={prod.image}
+                    alt={prod.name}
+                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                  />
+                ) : (
+                  <div className="w-full h-full bg-gradient-to-br from-[#701F35] to-[#4A1222] flex flex-col items-center justify-center text-[#DFBF7E] p-4 text-center">
+                    <UtensilsCrossed className="w-10 h-10 mb-2 opacity-85" />
+                    <span className="text-[11px] font-semibold tracking-wide text-[#FAF7F2]/90">
+                      {prod.category}
+                    </span>
+                  </div>
+                )}
                 <span className="absolute top-3 left-3 px-2 py-0.5 rounded-full bg-white/90 text-[#701F35] text-[10px] font-bold border border-[#C6A15B]/30">
                   {prod.category}
                 </span>
                 <span className="absolute bottom-3 right-3 px-2 py-0.5 rounded-md bg-[#282321]/80 text-[#FAF7F2] text-[10px]">
-                  Stock: {prod.availableQty} units
+                  Stock: {prod.availableQty ?? prod.stock ?? 0} units
                 </span>
               </div>
 
@@ -398,7 +404,7 @@ export function HomePage() {
                 <div>
                   <h4 className="text-sm font-bold text-[#282321] line-clamp-1">{prod.name}</h4>
                   <p className="text-[11px] text-[#574F4A] line-clamp-2 mt-1">
-                    {prod.description}
+                    {prod.description || `Live inventory item from ${prod.category}`}
                   </p>
                 </div>
 
@@ -544,68 +550,28 @@ export function HomePage() {
           />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
-            <div className="dark-luxury-card rounded-2xl p-4 sm:p-5 space-y-3 sm:space-y-4">
-              <div className="h-44 sm:h-48 rounded-xl overflow-hidden">
-                <img
-                  src="/images/maharashtrian-wedding-mandap.jpg"
-                  alt="Vedic Mandap Wedding"
-                  className="w-full h-full object-cover hover:scale-105 transition-transform"
-                />
+            {galleryItems.slice(0, 3).map((item) => (
+              <div key={item.id} className="dark-luxury-card rounded-2xl p-4 sm:p-5 space-y-3 sm:space-y-4">
+                <div className="h-44 sm:h-48 rounded-xl overflow-hidden">
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className="w-full h-full object-cover hover:scale-105 transition-transform"
+                  />
+                </div>
+                <div>
+                  <span className="text-[10px] text-[#C6A15B] font-bold uppercase tracking-wider block">
+                    {item.location} • {item.category}
+                  </span>
+                  <h4 className="font-royal text-lg sm:text-xl font-bold text-[#FAF7F2] mt-1">
+                    {item.title}
+                  </h4>
+                  <p className="text-xs text-[#FAF7F2]/75 leading-relaxed mt-2">
+                    {item.description}
+                  </p>
+                </div>
               </div>
-              <div>
-                <span className="text-[10px] text-[#C6A15B] font-bold uppercase tracking-wider block">
-                  चिखली • शाही पॅलेस मंडप
-                </span>
-                <h4 className="font-royal text-lg sm:text-xl font-bold text-[#FAF7F2] mt-1">
-                  देशमुख शाही विवाह सोहळा
-                </h4>
-                <p className="text-xs text-[#FAF7F2]/75 leading-relaxed mt-2">
-                  पारंपारिक वैदिक विवाह मंडप, १०,००० झेंडू व मोगऱ्याची नक्षीदार आरास, आणि १००० पाहुण्यांसाठी शाही केटरिंग व बिछायत व्यवस्था.
-                </p>
-              </div>
-            </div>
-
-            <div className="dark-luxury-card rounded-2xl p-4 sm:p-5 space-y-3 sm:space-y-4">
-              <div className="h-44 sm:h-48 rounded-xl overflow-hidden">
-                <img
-                  src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80"
-                  alt="Royal Couple Wedding"
-                  className="w-full h-full object-cover hover:scale-105 transition-transform"
-                />
-              </div>
-              <div>
-                <span className="text-[10px] text-[#C6A15B] font-bold uppercase tracking-wider block">
-                  बुलढाणा • भव्य रिसेप्शन लॉन
-                </span>
-                <h4 className="font-royal text-lg sm:text-xl font-bold text-[#FAF7F2] mt-1">
-                  पाटील व कदम राजेशाही विवाह
-                </h4>
-                <p className="text-xs text-[#FAF7F2]/75 leading-relaxed mt-2">
-                  पारंपारिक मराठमोळा शाही पोशाख, भव्य प्रवेशद्वार कमान, शुद्ध पितळी-तांब्याची भांडी व भोजन व्यवस्था.
-                </p>
-              </div>
-            </div>
-
-            <div className="dark-luxury-card rounded-2xl p-4 sm:p-5 space-y-3 sm:space-y-4">
-              <div className="h-44 sm:h-48 rounded-xl overflow-hidden">
-                <img
-                  src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80"
-                  alt="Traditional Haldi Ceremony"
-                  className="w-full h-full object-cover hover:scale-105 transition-transform"
-                />
-              </div>
-              <div>
-                <span className="text-[10px] text-[#C6A15B] font-bold uppercase tracking-wider block">
-                  चिखली • पारंपारिक हळदी सोहळा
-                </span>
-                <h4 className="font-royal text-lg sm:text-xl font-bold text-[#FAF7F2] mt-1">
-                  जोशी परिवार हळदी व संगीत उत्सव
-                </h4>
-                <p className="text-xs text-[#FAF7F2]/75 leading-relaxed mt-2">
-                  पितळी उरळी, पिवळाधमक झेंडूच्या फुलांची सजावट, ढोल-ताशा गजर आणि खास बैठक बिछायत व्यवस्था.
-                </p>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
@@ -619,7 +585,7 @@ export function HomePage() {
         />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-8">
-          {TESTIMONIALS.map((t, idx) => (
+          {testimonials.map((t, idx) => (
             <motion.div
               key={t.id}
               initial={{ opacity: 0, y: 20 }}

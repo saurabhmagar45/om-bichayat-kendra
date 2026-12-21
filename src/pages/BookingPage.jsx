@@ -101,7 +101,7 @@ export function BookingPage() {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (!formData.customerName.trim() || !formData.phone.trim() || !formData.email.trim()) {
@@ -116,8 +116,8 @@ export function BookingPage() {
 
     setIsSubmitting(true);
 
-    setTimeout(() => {
-      const bookingRecord = submitBooking({
+    try {
+      const bookingRecord = await submitBooking({
         customerName: formData.customerName,
         phone: formData.phone,
         email: formData.email,
@@ -134,9 +134,12 @@ export function BookingPage() {
           formData.requiredServices.length * 65000
       });
 
-      setIsSubmitting(false);
       setSubmittedBooking(bookingRecord);
-    }, 700);
+    } catch {
+      // Error toast already displayed by WeddingContext
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -253,7 +256,7 @@ export function BookingPage() {
                       onChange={(e) =>
                         setFormData({ ...formData, customerName: e.target.value })
                       }
-                      placeholder="e.g. Siddharth Singhania"
+                      placeholder="Enter your full name"
                       className="w-full px-3.5 py-2.5 rounded-xl border border-[#C6A15B]/30 bg-[#FAF7F2] text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
                     />
                   </div>
@@ -269,7 +272,7 @@ export function BookingPage() {
                       onChange={(e) =>
                         setFormData({ ...formData, phone: e.target.value })
                       }
-                      placeholder="e.g. +91 98200 12345"
+                      placeholder="Enter phone number"
                       className="w-full px-3.5 py-2.5 rounded-xl border border-[#C6A15B]/30 bg-[#FAF7F2] text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
                     />
                   </div>
@@ -285,7 +288,7 @@ export function BookingPage() {
                       onChange={(e) =>
                         setFormData({ ...formData, email: e.target.value })
                       }
-                      placeholder="e.g. sid@singhania.com"
+                      placeholder="Enter email address"
                       className="w-full px-3.5 py-2.5 rounded-xl border border-[#C6A15B]/30 bg-[#FAF7F2] text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
                     />
                   </div>

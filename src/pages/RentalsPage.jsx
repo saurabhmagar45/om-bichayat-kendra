@@ -12,53 +12,28 @@ import {
   Phone
 } from 'lucide-react';
 import { SectionHeader } from '../components/SectionHeader';
-import { RENTAL_CATEGORIES, RENTAL_PRODUCTS } from '../data/weddingData';
 import { useWedding } from '../context/WeddingContext';
 
 export function RentalsPage() {
-  const { addToRentalCart, setIsCartDrawerOpen, cartTotalItems } = useWedding();
+  const { rentalItems, rentalCategories, isLoadingContent } = useWedding();
 
   const [selectedCategory, setSelectedCategory] = useState('All Items');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState('popular');
 
-  // Quantity state per product card: { [productId]: number }
-  const [quantities, setQuantities] = useState(() => {
-    const initial = {};
-    RENTAL_PRODUCTS.forEach((p) => {
-      initial[p.id] = p.minOrder || 10;
-    });
-    return initial;
-  });
-
-  const handleQtyChange = (id, delta, minOrder) => {
-    setQuantities((prev) => {
-      const current = prev[id] || minOrder || 10;
-      const step = minOrder >= 50 ? 25 : minOrder >= 10 ? 5 : 1;
-      const updated = Math.max(minOrder || 1, current + delta * step);
-      return { ...prev, [id]: updated };
-    });
-  };
-
   const filteredProducts = useMemo(() => {
-    return RENTAL_PRODUCTS.filter((prod) => {
+    return rentalItems.filter((prod) => {
       const matchesCategory =
         selectedCategory === 'All Items' || prod.category === selectedCategory;
       const matchesSearch =
-        prod.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        prod.material.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        prod.category.toLowerCase().includes(searchQuery.toLowerCase());
+        (prod.name || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
+        (prod.category || '').toLowerCase().includes(searchQuery.toLowerCase());
       return matchesCategory && matchesSearch;
     }).sort((a, b) => {
-      if (sortBy === 'name') return a.name.localeCompare(b.name);
-      return b.availableQty - a.availableQty;
+      if (sortBy === 'name') return (a.name || '').localeCompare(b.name || '');
+      return (Number(b.stock ?? b.availableQty ?? 0)) - (Number(a.stock ?? a.availableQty ?? 0));
     });
-  }, [selectedCategory, searchQuery, sortBy]);
-
-  const handleAddToCart = (product) => {
-    const qty = quantities[product.id] || product.minOrder || 1;
-    addToRentalCart(product, qty);
-  };
+  }, [rentalItems, selectedCategory, searchQuery, sortBy]);
 
   return (
     <div className="py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto font-sans">
@@ -123,7 +98,7 @@ export function RentalsPage() {
 
         {/* Category Pills (Horizontal Scrollable) */}
         <div className="pt-2 border-t border-[#C6A15B]/20 flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
-          {RENTAL_CATEGORIES.map((cat) => (
+          {rentalCategories.map((cat) => (
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
@@ -148,7 +123,11 @@ export function RentalsPage() {
       </div>
 
       {/* Products Grid */}
-      {filteredProducts.length === 0 ? (
+      {isLoadingContent ? (
+        <div className="p-16 text-center bg-white rounded-2xl border border-[#C6A15B]/30 text-sm text-[#574F4A]">
+          Loading live inventory from MongoDB Atlas...
+        </div>
+      ) : filteredProducts.length === 0 ? (
         <div className="p-16 text-center bg-white rounded-2xl border border-[#C6A15B]/30 space-y-3">
           <p className="text-sm font-bold text-[#701F35]">No rental equipment matches your filters</p>
           <p className="text-xs text-[#574F4A]">Try adjusting your search keywords or selecting another category.</p>
@@ -165,44 +144,54 @@ export function RentalsPage() {
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {filteredProducts.map((prod, idx) => {
-            const currentQty = quantities[prod.id] || prod.minOrder || 10;
-            const lineTotal = prod.price * currentQty;
-
             return (
               <motion.div
                 key={prod.id}
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: idx * 0.05 }}
+                transition={{ duration: 0.4, delay: idx * 0.03 }}
                 className="luxury-card rounded-2xl overflow-hidden flex flex-col justify-between"
               >
-                {/* Product Image */}
-                <div className="relative h-48 bg-stone-100 overflow-hidden">
-                  <img
-                    src={prod.image}
-                    alt={prod.name}
-                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                  />
+                {/* Product Header */}
+                <div className="relative h-44 bg-stone-100 overflow-hidden flex items-center justify-center">
+                  {prod.image ? (
+                    <img
+                      src={prod.image}
+                      alt={prod.name}
+                      className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                    />
+                  ) : (
+                    <div className="w-full h-full bg-gradient-to-br from-[#701F35] to-[#4A1222] flex flex-col items-center justify-center text-[#DFBF7E] p-4 text-center">
+                      <ShoppingBag className="w-9 h-9 mb-2 opacity-90" />
+                      <span className="text-[11px] font-semibold tracking-wide text-[#FAF7F2]/90">
+                        {prod.category}
+                      </span>
+                    </div>
+                  )}
                   <span className="absolute top-3 left-3 px-2 py-0.5 rounded-full bg-white/95 text-[#701F35] text-[10px] font-bold border border-[#C6A15B]/30 shadow-xs">
                     {prod.category}
                   </span>
                   <span className="absolute bottom-3 right-3 px-2 py-0.5 rounded-md bg-[#282321]/80 text-[#FAF7F2] text-[10px]">
-                    {prod.availableQty} units available
+                    {prod.stock ?? prod.availableQty ?? 0} units available
                   </span>
                 </div>
 
                 {/* Product Info */}
                 <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
                   <div>
-                    <h4 className="text-sm font-bold text-[#282321] line-clamp-1" title={prod.name}>
+                    <h4 className="text-sm font-bold text-[#282321] line-clamp-2" title={prod.name}>
                       {prod.name}
                     </h4>
-                    <p className="text-[11px] text-[#574F4A] line-clamp-2 mt-1">
-                      {prod.description}
-                    </p>
-                    <p className="text-[10px] text-[#C6A15B] font-semibold mt-1">
-                      Material: {prod.material}
-                    </p>
+                    {prod.description && (
+                      <p className="text-[11px] text-[#574F4A] line-clamp-2 mt-1">
+                        {prod.description}
+                      </p>
+                    )}
+                    {prod.price > 0 && (
+                      <p className="text-xs text-[#701F35] font-bold mt-2">
+                        ₹{prod.price} / day
+                      </p>
+                    )}
                   </div>
 
                   <div className="pt-3 border-t border-[#C6A15B]/20">

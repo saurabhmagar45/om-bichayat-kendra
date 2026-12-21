@@ -10,10 +10,11 @@ import {
   Sliders
 } from 'lucide-react';
 import { SectionHeader } from '../components/SectionHeader';
-import { WEDDING_PACKAGES } from '../data/weddingData';
+import { useWedding } from '../context/WeddingContext';
 
 export function PackagesPage() {
   const navigate = useNavigate();
+  const { weddingPackages } = useWedding();
 
   const handleBookPackage = (pkg) => {
     navigate(`/booking?package=${encodeURIComponent(pkg.name)}&tier=${pkg.tier}`);
@@ -29,7 +30,7 @@ export function PackagesPage() {
 
       {/* Packages Cards Grid (3 Packages) */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 mb-12 sm:mb-20 items-stretch">
-        {WEDDING_PACKAGES.map((pkg, idx) => {
+        {weddingPackages.map((pkg, idx) => {
           return (
             <motion.div
               key={pkg.id}
