@@ -242,6 +242,83 @@ export function HomePage() {
           ))}
         </div>
 
+        {/* Seating & Furniture Showcase (Above "सर्व ८ वैशिष्ट्यपूर्ण विवाह सेवा पहा") */}
+        <div className="mt-10 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+          {[
+            {
+              id: 'gal-09',
+              title: 'पांढरा लाउंज सोफा सेट व बैठक',
+              category: 'व्हीआयपी बैठक व्यवस्था',
+              image: '/images/white-lounge-sofa-set.jpg',
+              location: 'चिखली, जि. बुलढाणा',
+              guestCapacity: 'व्हीआयपी पाहुण्यांसाठी',
+              description:
+                'लग्न समारंभ, रिसेप्शन व प्रमुख पाहुण्यांसाठी आकर्षक पांढऱ्या रंगाचा लाउंज सोफा सेट व सेंटर टेबल बैठक व्यवस्था.'
+            },
+            {
+              id: 'gal-10',
+              title: 'कव्हरसह शाही खुर्च्यांची बैठक',
+              category: 'लग्नकार्य बैठक',
+              image: '/images/white-banquet-chairs.jpg',
+              location: 'चिखली, जि. बुलढाणा',
+              guestCapacity: '५०० - २००० खुर्च्या उपलब्ध',
+              description:
+                'विवाह सोहळा, साखरपुडा, हळद व मंगल कार्यक्रमासाठी स्वच्छ पांढऱ्या कव्हरसह सुसज्ज शाही खुर्च्यांची बैठक व्यवस्था.'
+            },
+            {
+              id: 'gal-11',
+              title: 'स्टील फ्रेम लाल सोफा सेट',
+              category: 'मंच व व्हीआयपी सोफा',
+              image: '/images/red-steel-sofa-set.jpg',
+              location: 'चिखली, जि. बुलढाणा',
+              guestCapacity: 'वर-वधू व मंच सेट',
+              description:
+                'वर-वधू मंच, साखरपुडा व प्रमुख पाहुण्यांसाठी मजबूत स्टील फ्रेममधील आकर्षक लाल मखमली सोफा सेट.'
+            }
+          ].map((item, idx) => (
+            <motion.div
+              key={item.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: idx * 0.1 }}
+              onClick={() => setActiveLightboxImage(item)}
+              className="luxury-card rounded-2xl overflow-hidden flex flex-col justify-between group cursor-pointer shadow-sm hover:shadow-xl transition-all"
+            >
+              <div className="relative h-52 sm:h-56 overflow-hidden bg-stone-900">
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+                <span className="absolute bottom-3 left-3 px-2.5 py-0.5 rounded-full bg-[#701F35]/90 text-[#DFBF7E] text-[10px] font-bold border border-[#C6A15B]/40">
+                  {item.category}
+                </span>
+              </div>
+
+              <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-2.5 bg-white">
+                <div>
+                  <h3 className="font-royal text-lg sm:text-xl font-bold text-[#701F35] mb-1.5 leading-snug group-hover:text-[#8C2743] transition-colors">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-[#574F4A] line-clamp-2 leading-relaxed">
+                    {item.description}
+                  </p>
+                </div>
+
+                <div className="pt-2.5 border-t border-[#C6A15B]/20 flex items-center justify-between text-[11px] text-[#574F4A]">
+                  <span>{item.guestCapacity}</span>
+                  <span className="inline-flex items-center gap-1 font-semibold text-[#701F35]">
+                    <Eye className="w-3.5 h-3.5" />
+                    <span>फोटो पहा</span>
+                  </span>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
         <div className="text-center mt-8 sm:mt-10">
           <Link
             to="/services"
