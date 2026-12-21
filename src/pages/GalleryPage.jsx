@@ -4,6 +4,86 @@ import { Eye, Heart, MapPin, Search } from 'lucide-react';
 import { SectionHeader } from '../components/SectionHeader';
 import { useWedding } from '../context/WeddingContext';
 
+const UPLOADED_GALLERY_ITEMS = [
+  {
+    id: 'gal-09',
+    title: 'पांढरा लाउंज सोफा सेट व बैठक',
+    category: 'Stage decoration',
+    image: '/images/white-lounge-sofa-set.jpg',
+    location: 'चिखली, जि. बुलढाणा',
+    guestCapacity: 'व्हीआयपी बैठक व्यवस्था',
+    description:
+      'लग्न समारंभ, रिसेप्शन व व्हीआयपी पाहुण्यांसाठी आकर्षक पांढऱ्या रंगाचा लाउंज सोफा सेट व सेंटर टेबल बैठक व्यवस्था.',
+    tags: ['लाउंज सोफा', 'व्हीआयपी बैठक', 'पांढरा सोफा', 'बिछायत']
+  },
+  {
+    id: 'gal-10',
+    title: 'कव्हरसह शाही खुर्च्यांची बैठक',
+    category: 'Royal wedding decoration',
+    image: '/images/white-banquet-chairs.jpg',
+    location: 'चिखली, जि. बुलढाणा',
+    guestCapacity: '५०० - २००० खुर्च्या उपलब्ध',
+    description:
+      'विवाह सोहळा, साखरपुडा, हळद व मंगल कार्यक्रमासाठी स्वच्छ पांढऱ्या कव्हरसह सुसज्ज शाही खुर्च्यांची बैठक व्यवस्था.',
+    tags: ['शाही खुर्च्या', 'पांढरे कव्हर', 'बैठक व्यवस्था', 'लग्नकार्य']
+  },
+  {
+    id: 'gal-11',
+    title: 'स्टील फ्रेम लाल सोफा सेट',
+    category: 'Stage decoration',
+    image: '/images/red-steel-sofa-set.jpg',
+    location: 'चिखली, जि. बुलढाणा',
+    guestCapacity: 'मंच व व्हीआयपी सेट',
+    description:
+      'वर-वधू मंच, साखरपुडा व प्रमुख पाहुण्यांसाठी मजबूत स्टील फ्रेममधील आकर्षक लाल मखमली सोफा सेट.',
+    tags: ['लाल सोफा सेट', 'स्टील फ्रेम सोफा', 'मंच बैठक', 'वर-वधू सोफा']
+  },
+  {
+    id: 'gal-12',
+    title: 'भव्य सभागृह, एलईडी मंच व खुर्च्यांची बैठक',
+    category: 'Stage decoration',
+    image: '/images/event-hall-led-stage.jpg',
+    location: 'चिखली, जि. बुलढाणा',
+    guestCapacity: '१०००+ पाहुणे',
+    description:
+      'मोठे सभागृह, भव्य एलईडी स्क्रीन मंच, रेड कार्पेट व पांढऱ्या कव्हरसह सुसज्ज खुर्च्यांची बैठक व्यवस्था.',
+    tags: ['भव्य सभागृह', 'एलईडी मंच', 'खुर्च्यांची बैठक', 'इव्हेंट सेटअप']
+  },
+  {
+    id: 'gal-13',
+    title: 'राऊंड टेबल व लाल क्लॉथ मंच व्यवस्था',
+    category: 'Reception decoration',
+    image: '/images/banquet-round-table-red.jpg',
+    location: 'चिखली, जि. बुलढाणा',
+    guestCapacity: '३०० - ८०० पाहुणे',
+    description:
+      'शाही कार्यक्रम व रिसेप्शनसाठी लाल क्लॉथसह गोल टेबल, पांढऱ्या कव्हर खुर्च्या आणि आधुनिक एलईडी मंच व्यवस्था.',
+    tags: ['राऊंड टेबल', 'लाल क्लॉथ', 'मंच व्यवस्था', 'रिसेप्शन']
+  },
+  {
+    id: 'gal-14',
+    title: 'हॉलमधील थिएटर स्टाईल खुर्च्यांची बैठक',
+    category: 'Royal wedding decoration',
+    image: '/images/chandelier-hall-seating.jpg',
+    location: 'चिखली, जि. बुलढाणा',
+    guestCapacity: '५०० - १५०० पाहुणे',
+    description:
+      'झुंबर असलेल्या भव्य हॉलमध्ये शुभ कार्य व समारंभासाठी स्वच्छ पांढऱ्या कव्हरसह थिएटर स्टाईल खुर्च्यांची सुबक मांडणी.',
+    tags: ['थिएटर बैठक', 'पांढऱ्या खुर्च्या', 'सभागृह सेटअप', 'समारंभ']
+  },
+  {
+    id: 'gal-15',
+    title: 'लॉनवरील पिवळे राऊंड टेबल व पांढऱ्या खुर्च्या',
+    category: 'Reception decoration',
+    image: '/images/lawn-yellow-round-tables.jpg',
+    location: 'चिखली, जि. बुलढाणा',
+    guestCapacity: '२५० - १००० पाहुणे',
+    description:
+      'खुल्या लॉनवरील विवाह व स्नेहसंमेलनासाठी पिवळ्या क्लॉथसह गोल टेबल्स आणि पांढऱ्या कव्हर खुर्च्यांची आकर्षक मांडणी.',
+    tags: ['लॉन बैठक', 'पिवळे राऊंड टेबल', 'पांढऱ्या खुर्च्या', 'आउटडोअर इव्हेंट']
+  }
+];
+
 export function GalleryPage() {
   const { galleryItems, setActiveLightboxImage, toggleWishlist, isWishlisted } = useWedding();
 
@@ -22,7 +102,12 @@ export function GalleryPage() {
     'Reception decoration'
   ];
 
-  const filteredItems = galleryItems.filter((item) => {
+  const mergedGallery = [
+    ...UPLOADED_GALLERY_ITEMS,
+    ...galleryItems.filter((item) => !UPLOADED_GALLERY_ITEMS.some((u) => u.id === item.id))
+  ];
+
+  const filteredItems = mergedGallery.filter((item) => {
     const matchesCat = selectedCategory === 'All' || item.category === selectedCategory;
     const matchesSearch =
       item.title.toLowerCase().includes(searchKeyword.toLowerCase()) ||
