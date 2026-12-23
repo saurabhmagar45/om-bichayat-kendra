@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { SectionHeader } from '../components/SectionHeader';
 import { useWedding } from '../context/WeddingContext';
+import { getRentalImage, getFallbackRentalImage } from '../utils/rentalImages';
 
 export function RentalsPage() {
   const { rentalItems, rentalCategories, isLoadingContent } = useWedding();
@@ -154,20 +155,18 @@ export function RentalsPage() {
               >
                 {/* Product Header */}
                 <div className="relative h-44 bg-stone-100 overflow-hidden flex items-center justify-center">
-                  {prod.image ? (
-                    <img
-                      src={prod.image}
-                      alt={prod.name}
-                      className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                    />
-                  ) : (
-                    <div className="w-full h-full bg-gradient-to-br from-[#701F35] to-[#4A1222] flex flex-col items-center justify-center text-[#DFBF7E] p-4 text-center">
-                      <ShoppingBag className="w-9 h-9 mb-2 opacity-90" />
-                      <span className="text-[11px] font-semibold tracking-wide text-[#FAF7F2]/90">
-                        {prod.category}
-                      </span>
-                    </div>
-                  )}
+                  <img
+                    src={getRentalImage(prod)}
+                    alt={prod.name}
+                    loading="lazy"
+                    onError={(e) => {
+                      const fallback = getFallbackRentalImage(prod.category);
+                      if (e.currentTarget.src !== window.location.origin + fallback) {
+                        e.currentTarget.src = fallback;
+                      }
+                    }}
+                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                  />
                   <span className="absolute top-3 left-3 px-2 py-0.5 rounded-full bg-white/95 text-[#701F35] text-[10px] font-bold border border-[#C6A15B]/30 shadow-xs">
                     {prod.category}
                   </span>

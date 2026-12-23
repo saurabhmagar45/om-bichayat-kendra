@@ -29,6 +29,7 @@ export default async function handler(req, res) {
         category: item.category,
         price: Number(item.price ?? 0),
         stock: Number(item.stock ?? 0),
+        image: item.image || '',
         updatedAt: item.updatedAt || null
       })),
       totalItems: items.length,
