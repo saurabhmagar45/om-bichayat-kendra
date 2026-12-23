@@ -136,13 +136,29 @@ export default async function handler(req, res) {
     if (req.method === 'PATCH') {
       const body = await readJsonBody(req);
       const id = String(body.id || '').trim();
-      const status = String(body.status || '').trim();
+      const hasStatus = body.status !== undefined && body.status !== '';
+      const hasAmount = body.total !== undefined || body.estimatedTotal !== undefined;
 
-      if (!id || !ALLOWED_STATUSES.has(status)) {
+      if (!id || (!hasStatus && !hasAmount)) {
         return res.status(400).json({
           ok: false,
-          error: 'Valid id and status (Pending, Confirmed, Completed, Cancelled) are required.'
+          error: 'Valid id and at least one of status or total/estimatedTotal are required.'
         });
+      }
+
+      const updates = { updatedAt: new Date() };
+      const responsePayload = { ok: true, id };
+
+      if (hasStatus) {
+        const status = String(body.status || '').trim();
+        if (!ALLOWED_STATUSES.has(status)) {
+          return res.status(400).json({
+            ok: false,
+            error: 'Status must be one of: Pending, Confirmed, Completed, Cancelled.'
+          });
+        }
+        updates.status = status;
+        responsePayload.status = status;
       }
 
       const orFilters = [{ bookingCode: id }, { id }];
@@ -150,16 +166,39 @@ export default async function handler(req, res) {
         orFilters.push({ _id: new ObjectId(id) });
       }
 
+      if (hasAmount) {
+        const rawAmount = body.total !== undefined ? body.total : body.estimatedTotal;
+        const amount = Number(rawAmount);
+        if (!Number.isFinite(amount) || amount < 0) {
+          return res.status(400).json({
+            ok: false,
+            error: 'Custom amount must be a valid non-negative number.'
+          });
+        }
+        const existingDoc = await collection.findOne({ $or: orFilters });
+        if (!existingDoc) {
+          return res.status(404).json({ ok: false, error: 'Booking not found.' });
+        }
+        const rounded = Math.round((amount + Number.EPSILON) * 100) / 100;
+        const advancePaid = Number(existingDoc.advancePaid ?? 0) || 0;
+        updates.total = rounded;
+        updates.estimatedTotal = rounded;
+        updates.balanceDue = Math.max(0, Math.round((rounded - advancePaid + Number.EPSILON) * 100) / 100);
+        responsePayload.total = rounded;
+        responsePayload.estimatedTotal = rounded;
+        responsePayload.balanceDue = updates.balanceDue;
+      }
+
       const result = await collection.updateOne(
         { $or: orFilters },
-        { $set: { status, updatedAt: new Date() } }
+        { $set: updates }
       );
 
       if (result.matchedCount === 0) {
         return res.status(404).json({ ok: false, error: 'Booking not found.' });
       }
 
-      return res.status(200).json({ ok: true, id, status });
+      return res.status(200).json(responsePayload);
     }
 
     return res.status(405).json({ ok: false, error: 'Method not allowed' });

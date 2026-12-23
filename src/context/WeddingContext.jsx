@@ -224,6 +224,26 @@ export function WeddingProvider({ children }) {
     }
   };
 
+  const updateBookingAmount = async (id, amount) => {
+    const res = await atlasApi.updateBookingAmount(id, amount);
+    const updatedTotal = Number(res?.total ?? amount);
+    setAtlasConnected(true);
+    setBookings((prev) =>
+      prev.map((b) =>
+        b.id === id
+          ? {
+              ...b,
+              total: updatedTotal,
+              estimatedTotal: updatedTotal,
+              balanceDue: res?.balanceDue ?? b.balanceDue
+            }
+          : b
+      )
+    );
+    addToast(`Booking ${id} amount updated to ₹${updatedTotal.toLocaleString('en-IN')}`, 'success');
+    return res;
+  };
+
   const submitInquiry = async (inquiryData) => {
     const res = await atlasApi.createInquiry(inquiryData);
     if (res?.inquiry) {
@@ -280,6 +300,7 @@ export function WeddingProvider({ children }) {
         // Actions
         submitBooking,
         updateBookingStatus,
+        updateBookingAmount,
         submitInquiry,
 
         // Modals

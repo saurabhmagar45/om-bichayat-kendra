@@ -7,7 +7,10 @@ import {
   Search,
   RefreshCw,
   Mail,
-  Phone
+  Phone,
+  Pencil,
+  Check,
+  X
 } from 'lucide-react';
 import { useWedding } from '../context/WeddingContext';
 
@@ -21,12 +24,16 @@ export function AdminDashboardPage() {
     cateringPackages,
     galleryItems,
     updateBookingStatus,
+    updateBookingAmount,
     atlasConnected,
     isLoadingContent,
     refreshFromAtlas
   } = useWedding();
   const [adminTab, setAdminTab] = useState('bookings');
   const [searchBooking, setSearchBooking] = useState('');
+  const [editingAmountId, setEditingAmountId] = useState(null);
+  const [customAmountInput, setCustomAmountInput] = useState('');
+  const [savingAmountId, setSavingAmountId] = useState(null);
 
   // Normalize strictly live Atlas bookings (no static/mock rows)
   const bookingsList = useMemo(
@@ -75,6 +82,34 @@ export function AdminDashboardPage() {
   // Status changer for bookings (persists to MongoDB Atlas)
   const handleUpdateStatus = (id, newStatus) => {
     updateBookingStatus(id, newStatus);
+  };
+
+  // Inline custom amount editor for bookings (persists to MongoDB Atlas)
+  const startEditAmount = (booking) => {
+    setEditingAmountId(booking.id);
+    setCustomAmountInput(String(booking.total ?? 0));
+  };
+
+  const cancelEditAmount = () => {
+    setEditingAmountId(null);
+    setCustomAmountInput('');
+  };
+
+  const handleSaveAmount = async (id) => {
+    const parsed = Number(customAmountInput);
+    if (customAmountInput.trim() === '' || !Number.isFinite(parsed) || parsed < 0) {
+      addToast('Enter a valid non-negative amount (₹).', 'error');
+      return;
+    }
+    setSavingAmountId(id);
+    try {
+      await updateBookingAmount(id, parsed);
+      cancelEditAmount();
+    } catch (err) {
+      addToast(err?.message || 'Failed to update amount in Atlas.', 'error');
+    } finally {
+      setSavingAmountId(null);
+    }
   };
 
   const filteredBookings = bookingsList.filter((b) => {
@@ -271,7 +306,57 @@ export function AdminDashboardPage() {
                       <td className="py-3 px-4 text-[#574F4A]">{b.eventDate}</td>
                       <td className="py-3 px-4 text-[#574F4A]">{b.guests}</td>
                       <td className="py-3 px-4 font-bold text-[#282321]">
-                        ₹{b.total.toLocaleString('en-IN')}
+                        {editingAmountId === b.id ? (
+                          <div className="flex items-center gap-1.5">
+                            <span className="text-[#701F35] text-xs">₹</span>
+                            <input
+                              type="number"
+                              min="0"
+                              step="any"
+                              autoFocus
+                              value={customAmountInput}
+                              onChange={(e) => setCustomAmountInput(e.target.value)}
+                              onKeyDown={(e) => {
+                                if (e.key === 'Enter') handleSaveAmount(b.id);
+                                if (e.key === 'Escape') cancelEditAmount();
+                              }}
+                              disabled={savingAmountId === b.id}
+                              placeholder="Amount"
+                              className="w-28 px-2 py-1 rounded-lg border border-[#701F35] bg-[#FAF7F2] text-xs font-bold text-[#282321] focus:outline-none"
+                            />
+                            <button
+                              type="button"
+                              onClick={() => handleSaveAmount(b.id)}
+                              disabled={savingAmountId === b.id}
+                              title="Save custom amount"
+                              className="p-1 rounded bg-emerald-700 text-white hover:bg-emerald-800 cursor-pointer disabled:opacity-50"
+                            >
+                              <Check className="w-3.5 h-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={cancelEditAmount}
+                              disabled={savingAmountId === b.id}
+                              title="Cancel"
+                              className="p-1 rounded bg-stone-200 text-[#282321] hover:bg-stone-300 cursor-pointer"
+                            >
+                              <X className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        ) : (
+                          <div className="flex items-center gap-2 whitespace-nowrap">
+                            <span>₹{b.total.toLocaleString('en-IN')}</span>
+                            <button
+                              type="button"
+                              onClick={() => startEditAmount(b)}
+                              title="Set custom amount"
+                              className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border border-[#C6A15B]/40 text-[10px] font-semibold text-[#701F35] hover:bg-[#FAF7F2] cursor-pointer"
+                            >
+                              <Pencil className="w-2.5 h-2.5" />
+                              <span>Edit</span>
+                            </button>
+                          </div>
+                        )}
                       </td>
                       <td className="py-3 px-4">
                         <span

@@ -51,6 +51,13 @@ export const atlasApi = {
     });
   },
 
+  updateBookingAmount(id, amount) {
+    return requestJson('/bookings', {
+      method: 'PATCH',
+      body: JSON.stringify({ id, total: amount, estimatedTotal: amount })
+    });
+  },
+
   getInquiries() {
     return requestJson('/inquiries');
   },
