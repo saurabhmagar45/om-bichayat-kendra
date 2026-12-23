@@ -17,11 +17,11 @@ export function SectionHeader({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1 sm:px-4 sm:py-1.5 rounded-full mb-3 text-[11px] sm:text-xs md:text-sm font-semibold tracking-wide uppercase border border-[#C6A15B]/40 bg-[#C6A15B]/10 text-[#701F35]"
+          className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1 sm:px-4 sm:py-1.5 rounded-full mb-3 text-[11px] sm:text-xs md:text-sm font-semibold tracking-wide uppercase border border-[#A8B0BA]/40 bg-[#A8B0BA]/10 text-[#701F35]"
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-[#C6A15B]" />
+          <span className="w-1.5 h-1.5 rounded-full bg-[#A8B0BA]" />
           <span>{badge}</span>
-          <span className="w-1.5 h-1.5 rounded-full bg-[#C6A15B]" />
+          <span className="w-1.5 h-1.5 rounded-full bg-[#A8B0BA]" />
         </motion.div>
       )}
 
@@ -39,9 +39,9 @@ export function SectionHeader({
 
       {/* Decorative Gold Filigree Divider with Traditional Swastik */}
       <div className={`flex items-center gap-2 sm:gap-3 my-3 sm:my-4 ${centered ? 'justify-center' : 'justify-start'}`}>
-        <span className="h-[1px] w-8 sm:w-14 bg-gradient-to-r from-transparent to-[#C6A15B]" />
-        <span className="text-[#C6A15B] text-sm sm:text-base font-bold select-none drop-shadow">卐</span>
-        <span className="h-[1px] w-8 sm:w-14 bg-gradient-to-l from-transparent to-[#C6A15B]" />
+        <span className="h-[1px] w-8 sm:w-14 bg-gradient-to-r from-transparent to-[#A8B0BA]" />
+        <span className="text-[#A8B0BA] text-sm sm:text-base font-bold select-none drop-shadow">卐</span>
+        <span className="h-[1px] w-8 sm:w-14 bg-gradient-to-l from-transparent to-[#A8B0BA]" />
       </div>
 
       {subtitle && (

@@ -8,10 +8,10 @@
   --color-burgundy-dark: #4A1222;
   --color-burgundy-light: #8C2743;
   --color-burgundy-muted: #5C1D2E;
-  --color-gold: #C6A15B;
-  --color-gold-light: #DFBF7E;
-  --color-gold-pale: #F3E5C8;
-  --color-gold-dark: #9A7733;
+  --color-gold: #A8B0BA;
+  --color-gold-light: #D1D6DD;
+  --color-gold-pale: #E8EBF0;
+  --color-gold-dark: #747C87;
   --color-charcoal: #282321;
   --color-charcoal-muted: #574F4A;
   --color-charcoal-light: #7E746F;
@@ -57,7 +57,7 @@
   background: #FAF7F2;
 }
 ::-webkit-scrollbar-thumb {
-  background: #C6A15B;
+  background: #A8B0BA;
   border-radius: 6px;
   border: 2px solid #FAF7F2;
 }
@@ -67,13 +67,13 @@
 
 /* Gold Gradient Text */
 .gold-text-gradient {
-  background: linear-gradient(135deg, #701F35 0%, #C6A15B 50%, #9A7733 100%);
+  background: linear-gradient(135deg, #701F35 0%, #A8B0BA 50%, #747C87 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .gold-shimmer-text {
-  background: linear-gradient(135deg, #DFBF7E 0%, #C6A15B 50%, #FAF7F2 100%);
+  background: linear-gradient(135deg, #D1D6DD 0%, #A8B0BA 50%, #FAF7F2 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -83,19 +83,19 @@
 }
 
 .gold-gradient {
-  background: linear-gradient(135deg, #DFBF7E 0%, #C6A15B 60%, #9A7733 100%);
+  background: linear-gradient(135deg, #D1D6DD 0%, #A8B0BA 60%, #747C87 100%);
 }
 
 /* Luxury Cards & Glassmorphism */
 .luxury-card {
   background: #FFFFFF;
-  border: 1px solid rgba(198, 161, 91, 0.22);
+  border: 1px solid rgba(168, 176, 186, 0.22);
   box-shadow: 0 10px 30px -10px rgba(112, 31, 53, 0.07);
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .luxury-card:hover {
-  border-color: rgba(198, 161, 91, 0.55);
+  border-color: rgba(168, 176, 186, 0.55);
   box-shadow: 0 20px 40px -12px rgba(112, 31, 53, 0.15);
   transform: translateY(-4px);
 }
@@ -104,28 +104,28 @@
   background: rgba(255, 253, 249, 0.88);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(198, 161, 91, 0.25);
+  border: 1px solid rgba(168, 176, 186, 0.25);
 }
 
 .dark-luxury-card {
   background: linear-gradient(145deg, #4A1222 0%, #282321 100%);
-  border: 1px solid rgba(198, 161, 91, 0.3);
+  border: 1px solid rgba(168, 176, 186, 0.3);
   color: #FAF7F2;
 }
 
 /* Gold Button Glow */
 .gold-btn {
-  background: linear-gradient(135deg, #DFBF7E 0%, #C6A15B 65%, #A88339 100%);
+  background: linear-gradient(135deg, #D1D6DD 0%, #A8B0BA 65%, #868E99 100%);
   color: #282321;
   font-weight: 600;
   transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 4px 18px rgba(198, 161, 91, 0.35);
+  box-shadow: 0 4px 18px rgba(168, 176, 186, 0.35);
 }
 
 .gold-btn:hover {
-  box-shadow: 0 6px 24px rgba(198, 161, 91, 0.55);
+  box-shadow: 0 6px 24px rgba(168, 176, 186, 0.55);
   transform: translateY(-1px);
 }
 
@@ -146,17 +146,17 @@
 
 /* Ornamental Pattern & Royal Textures */
 .royal-jali-texture {
-  background-image: url("data:image/svg+xml,%3Csvg width='48' height='48' viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C6A15B' stroke-width='0.75' opacity='0.22'%3E%3Cpath d='M24 0 C24 12 12 24 0 24 C12 24 24 36 24 48 C24 36 36 24 48 24 C36 24 24 12 24 0 Z'/%3E%3Ccircle cx='24' cy='24' r='3.5'/%3E%3Cpath d='M0 0 L10 10 M38 10 L48 0 M48 48 L38 38 M10 38 L0 48' stroke-width='0.5'/%3E%3Ccircle cx='0' cy='0' r='2'/%3E%3Ccircle cx='48' cy='0' r='2'/%3E%3Ccircle cx='0' cy='48' r='2'/%3E%3Ccircle cx='48' cy='48' r='2'/%3E%3C/g%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg width='48' height='48' viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23A8B0BA' stroke-width='0.75' opacity='0.22'%3E%3Cpath d='M24 0 C24 12 12 24 0 24 C12 24 24 36 24 48 C24 36 36 24 48 24 C36 24 24 12 24 0 Z'/%3E%3Ccircle cx='24' cy='24' r='3.5'/%3E%3Cpath d='M0 0 L10 10 M38 10 L48 0 M48 48 L38 38 M10 38 L0 48' stroke-width='0.5'/%3E%3Ccircle cx='0' cy='0' r='2'/%3E%3Ccircle cx='48' cy='0' r='2'/%3E%3Ccircle cx='0' cy='48' r='2'/%3E%3Ccircle cx='48' cy='48' r='2'/%3E%3C/g%3E%3C/svg%3E");
   background-repeat: repeat;
 }
 
 .royal-jali-texture-dark {
-  background-image: url("data:image/svg+xml,%3Csvg width='48' height='48' viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23DFBF7E' stroke-width='0.75' opacity='0.16'%3E%3Cpath d='M24 0 C24 12 12 24 0 24 C12 24 24 36 24 48 C24 36 36 24 48 24 C36 24 24 12 24 0 Z'/%3E%3Ccircle cx='24' cy='24' r='3.5'/%3E%3Cpath d='M0 0 L10 10 M38 10 L48 0 M48 48 L38 38 M10 38 L0 48' stroke-width='0.5'/%3E%3Ccircle cx='0' cy='0' r='2'/%3E%3Ccircle cx='48' cy='0' r='2'/%3E%3Ccircle cx='0' cy='48' r='2'/%3E%3Ccircle cx='48' cy='48' r='2'/%3E%3C/g%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg width='48' height='48' viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23D1D6DD' stroke-width='0.75' opacity='0.16'%3E%3Cpath d='M24 0 C24 12 12 24 0 24 C12 24 24 36 24 48 C24 36 36 24 48 24 C36 24 24 12 24 0 Z'/%3E%3Ccircle cx='24' cy='24' r='3.5'/%3E%3Cpath d='M0 0 L10 10 M38 10 L48 0 M48 48 L38 38 M10 38 L0 48' stroke-width='0.5'/%3E%3Ccircle cx='0' cy='0' r='2'/%3E%3Ccircle cx='48' cy='0' r='2'/%3E%3Ccircle cx='0' cy='48' r='2'/%3E%3Ccircle cx='48' cy='48' r='2'/%3E%3C/g%3E%3C/svg%3E");
   background-repeat: repeat;
 }
 
 .royal-silk-texture {
-  background-image: radial-gradient(rgba(198, 161, 91, 0.18) 0.8px, transparent 0.8px),
+  background-image: radial-gradient(rgba(168, 176, 186, 0.18) 0.8px, transparent 0.8px),
                     radial-gradient(rgba(112, 31, 53, 0.10) 0.8px, transparent 0.8px);
   background-size: 20px 20px;
   background-position: 0 0, 10px 10px;
@@ -164,14 +164,14 @@
 
 .mandala-pattern {
   background-color: #FAF7F2;
-  background-image: radial-gradient(rgba(198, 161, 91, 0.15) 1px, transparent 1px), radial-gradient(rgba(112, 31, 53, 0.08) 1px, #FAF7F2 1px);
+  background-image: radial-gradient(rgba(168, 176, 186, 0.15) 1px, transparent 1px), radial-gradient(rgba(112, 31, 53, 0.08) 1px, #FAF7F2 1px);
   background-size: 40px 40px;
   background-position: 0 0, 20px 20px;
 }
 
 .mandala-pattern-dark {
   background-color: #380E1B;
-  background-image: radial-gradient(rgba(198, 161, 91, 0.18) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(168, 176, 186, 0.18) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 

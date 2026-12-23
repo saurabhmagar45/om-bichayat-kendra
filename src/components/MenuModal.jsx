@@ -35,11 +35,11 @@ export function MenuModal() {
       />
 
       {/* Modal Dialog */}
-      <div className="relative w-full max-w-3xl max-h-[92vh] flex flex-col bg-[#FAF7F2] rounded-2xl overflow-hidden shadow-2xl border border-[#C6A15B]/40 z-10 animate-in zoom-in-95 duration-200">
+      <div className="relative w-full max-w-3xl max-h-[92vh] flex flex-col bg-[#FAF7F2] rounded-2xl overflow-hidden shadow-2xl border border-[#A8B0BA]/40 z-10 animate-in zoom-in-95 duration-200">
         {/* Header Bar */}
-        <div className="bg-[#701F35] text-[#FAF7F2] px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between border-b border-[#C6A15B]/30 shrink-0">
+        <div className="bg-[#701F35] text-[#FAF7F2] px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between border-b border-[#A8B0BA]/30 shrink-0">
           <div className="flex items-center gap-2 pr-2">
-            <UtensilsCrossed className="w-4 h-4 sm:w-5 sm:h-5 text-[#C6A15B] shrink-0" />
+            <UtensilsCrossed className="w-4 h-4 sm:w-5 sm:h-5 text-[#A8B0BA] shrink-0" />
             <h3 className="font-cinzel text-base sm:text-lg font-bold tracking-wide line-clamp-1">
               {pkg.title}
             </h3>
@@ -55,9 +55,9 @@ export function MenuModal() {
         {/* Content Body */}
         <div className="overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-6">
           {/* Quick Stats Banner */}
-          <div className="p-4 bg-white rounded-xl border border-[#C6A15B]/25 flex flex-wrap items-center justify-between gap-4">
+          <div className="p-4 bg-white rounded-xl border border-[#A8B0BA]/25 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <span className="text-[10px] uppercase font-bold text-[#C6A15B] tracking-wider block">
+              <span className="text-[10px] uppercase font-bold text-[#A8B0BA] tracking-wider block">
                 Cuisine Style
               </span>
               <span className="text-sm font-bold text-[#701F35]">{pkg.cuisine}</span>
@@ -78,13 +78,13 @@ export function MenuModal() {
 
           {/* Assigned Catering Chef Sub-Option Card */}
           {pkg.assignedChef && (
-            <div className="p-3.5 bg-gradient-to-r from-[#FFFDF9] to-white rounded-xl border border-[#C6A15B]/35 flex items-center justify-between gap-3 shadow-2xs">
+            <div className="p-3.5 bg-gradient-to-r from-[#FFFDF9] to-white rounded-xl border border-[#A8B0BA]/35 flex items-center justify-between gap-3 shadow-2xs">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-[#701F35] text-[#FAF7F2] flex items-center justify-center shrink-0 border border-[#C6A15B]/40">
-                  <ChefHat className="w-5 h-5 text-[#C6A15B]" />
+                <div className="w-10 h-10 rounded-full bg-[#701F35] text-[#FAF7F2] flex items-center justify-center shrink-0 border border-[#A8B0BA]/40">
+                  <ChefHat className="w-5 h-5 text-[#A8B0BA]" />
                 </div>
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-[#C6A15B] tracking-wider block">
+                  <span className="text-[10px] uppercase font-bold text-[#A8B0BA] tracking-wider block">
                     या मेनूचे मुख्य आचारी / केटरिंग शेफ (Master Chef)
                   </span>
                   <span className="text-sm font-bold text-[#701F35] block">
@@ -102,13 +102,13 @@ export function MenuModal() {
           )}
 
           {/* Interactive Guest Count Planner */}
-          <div className="p-4 bg-[#FFFDF9] rounded-xl border border-[#C6A15B]/30 space-y-2">
+          <div className="p-4 bg-[#FFFDF9] rounded-xl border border-[#A8B0BA]/30 space-y-2">
             <div className="flex items-center justify-between text-xs">
               <span className="font-bold text-[#701F35] flex items-center gap-1.5">
-                <Users className="w-4 h-4 text-[#C6A15B]" />
+                <Users className="w-4 h-4 text-[#A8B0BA]" />
                 अपेक्षित पाहुण्यांची संख्या निवडा
               </span>
-              <span className="font-bold text-[#282321] text-sm bg-white px-3 py-1 rounded-lg border border-[#C6A15B]/30">
+              <span className="font-bold text-[#282321] text-sm bg-white px-3 py-1 rounded-lg border border-[#A8B0BA]/30">
                 {guests} पाहुणे
               </span>
             </div>
@@ -121,7 +121,7 @@ export function MenuModal() {
               onChange={(e) => setGuests(Number(e.target.value))}
               className="w-full accent-[#701F35] cursor-pointer"
             />
-            <div className="flex items-center justify-between text-xs pt-1 border-t border-[#C6A15B]/20">
+            <div className="flex items-center justify-between text-xs pt-1 border-t border-[#A8B0BA]/20">
               <span className="text-[#574F4A]">
                 {guests} पाहुण्यांसाठी सविस्तर मेनू व अधिकृत कोटेशन उपलब्ध
               </span>
@@ -133,15 +133,15 @@ export function MenuModal() {
 
           {/* Multi-Course Menu Grid */}
           <div className="space-y-4">
-            <h4 className="font-royal text-lg font-bold text-[#701F35] border-b border-[#C6A15B]/30 pb-2">
+            <h4 className="font-royal text-lg font-bold text-[#701F35] border-b border-[#A8B0BA]/30 pb-2">
               Curated Multi-Course Spread
             </h4>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {/* Welcome Drinks */}
               {pkg.menuBreakdown?.welcomeDrinks && (
-                <div className="p-4 bg-white rounded-xl border border-[#C6A15B]/20">
-                  <h5 className="font-cinzel text-xs font-bold text-[#C6A15B] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                <div className="p-4 bg-white rounded-xl border border-[#A8B0BA]/20">
+                  <h5 className="font-cinzel text-xs font-bold text-[#A8B0BA] uppercase tracking-wider mb-2 flex items-center gap-1.5">
                     <span>✦ Welcome Elixirs</span>
                   </h5>
                   <ul className="space-y-1 text-xs text-[#282321]">
@@ -157,8 +157,8 @@ export function MenuModal() {
 
               {/* Appetizers */}
               {pkg.menuBreakdown?.appetizers && (
-                <div className="p-4 bg-white rounded-xl border border-[#C6A15B]/20">
-                  <h5 className="font-cinzel text-xs font-bold text-[#C6A15B] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                <div className="p-4 bg-white rounded-xl border border-[#A8B0BA]/20">
+                  <h5 className="font-cinzel text-xs font-bold text-[#A8B0BA] uppercase tracking-wider mb-2 flex items-center gap-1.5">
                     <span>✦ Starters &amp; Kebabs</span>
                   </h5>
                   <ul className="space-y-1 text-xs text-[#282321]">
@@ -174,8 +174,8 @@ export function MenuModal() {
 
               {/* Main Course */}
               {pkg.menuBreakdown?.mainCourse && (
-                <div className="p-4 bg-white rounded-xl border border-[#C6A15B]/20">
-                  <h5 className="font-cinzel text-xs font-bold text-[#C6A15B] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                <div className="p-4 bg-white rounded-xl border border-[#A8B0BA]/20">
+                  <h5 className="font-cinzel text-xs font-bold text-[#A8B0BA] uppercase tracking-wider mb-2 flex items-center gap-1.5">
                     <span>✦ Royal Main Course Gravies</span>
                   </h5>
                   <ul className="space-y-1 text-xs text-[#282321]">
@@ -191,8 +191,8 @@ export function MenuModal() {
 
               {/* Breads & Rice */}
               {pkg.menuBreakdown?.breadsRice && (
-                <div className="p-4 bg-white rounded-xl border border-[#C6A15B]/20">
-                  <h5 className="font-cinzel text-xs font-bold text-[#C6A15B] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                <div className="p-4 bg-white rounded-xl border border-[#A8B0BA]/20">
+                  <h5 className="font-cinzel text-xs font-bold text-[#A8B0BA] uppercase tracking-wider mb-2 flex items-center gap-1.5">
                     <span>✦ Artisanal Breads &amp; Dum Rice</span>
                   </h5>
                   <ul className="space-y-1 text-xs text-[#282321]">
@@ -208,8 +208,8 @@ export function MenuModal() {
 
               {/* Desserts */}
               {pkg.menuBreakdown?.desserts && (
-                <div className="p-4 bg-white rounded-xl border border-[#C6A15B]/20">
-                  <h5 className="font-cinzel text-xs font-bold text-[#C6A15B] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                <div className="p-4 bg-white rounded-xl border border-[#A8B0BA]/20">
+                  <h5 className="font-cinzel text-xs font-bold text-[#A8B0BA] uppercase tracking-wider mb-2 flex items-center gap-1.5">
                     <span>✦ Shahi Mithai &amp; Desserts</span>
                   </h5>
                   <ul className="space-y-1 text-xs text-[#282321]">
@@ -225,8 +225,8 @@ export function MenuModal() {
 
               {/* Live Counters */}
               {pkg.menuBreakdown?.liveCounters && (
-                <div className="p-4 bg-white rounded-xl border border-[#C6A15B]/20">
-                  <h5 className="font-cinzel text-xs font-bold text-[#C6A15B] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                <div className="p-4 bg-white rounded-xl border border-[#A8B0BA]/20">
+                  <h5 className="font-cinzel text-xs font-bold text-[#A8B0BA] uppercase tracking-wider mb-2 flex items-center gap-1.5">
                     <span>✦ Interactive Live Counters</span>
                   </h5>
                   <ul className="space-y-1 text-xs text-[#282321]">
@@ -244,7 +244,7 @@ export function MenuModal() {
         </div>
 
         {/* Footer Actions */}
-        <div className="p-4 bg-white border-t border-[#C6A15B]/25 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="p-4 bg-white border-t border-[#A8B0BA]/25 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="text-xs text-[#574F4A]">
             Includes uniformed royal stewards, copper chafing setups &amp; garbage management.
           </div>
@@ -253,7 +253,7 @@ export function MenuModal() {
             className="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-[#701F35] to-[#4A1222] text-[#FAF7F2] font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 hover:shadow-lg transition-all cursor-pointer"
           >
             <span>Request Catering For {guests} Guests</span>
-            <ArrowRight className="w-4 h-4 text-[#C6A15B]" />
+            <ArrowRight className="w-4 h-4 text-[#A8B0BA]" />
           </button>
         </div>
       </div>

@@ -45,7 +45,7 @@ export function AboutPage() {
       {/* Story Hero Two-Column */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-center mb-12 sm:mb-20">
         <div className="lg:col-span-6 space-y-5 text-sm sm:text-base text-[#574F4A] leading-relaxed">
-          <span className="text-xs uppercase font-bold text-[#C6A15B] tracking-widest block">
+          <span className="text-xs uppercase font-bold text-[#A8B0BA] tracking-widest block">
             शुभ सुरुवात व अखंड परंपरा
           </span>
 
@@ -70,7 +70,7 @@ export function AboutPage() {
             </Link>
             <Link
               to="/gallery"
-              className="px-6 py-3 rounded-xl border border-[#C6A15B]/50 text-xs font-semibold text-[#701F35] hover:bg-[#C6A15B]/10"
+              className="px-6 py-3 rounded-xl border border-[#A8B0BA]/50 text-xs font-semibold text-[#701F35] hover:bg-[#A8B0BA]/10"
             >
               आमची कामे पहा
             </Link>
@@ -116,11 +116,11 @@ export function AboutPage() {
       </div>
 
       {/* Mission & Vision Section */}
-      <div className="bg-[#FAF7F2] p-8 sm:p-12 rounded-3xl border border-[#C6A15B]/30 mb-20 shadow-xs relative overflow-hidden">
+      <div className="bg-[#FAF7F2] p-8 sm:p-12 rounded-3xl border border-[#A8B0BA]/30 mb-20 shadow-xs relative overflow-hidden">
         <div className="absolute inset-0 royal-jali-texture opacity-25 pointer-events-none" />
         <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
           <div className="space-y-3">
-            <span className="text-xs font-bold text-[#C6A15B] uppercase tracking-wider block">
+            <span className="text-xs font-bold text-[#A8B0BA] uppercase tracking-wider block">
               आमचे मुख्य ध्येय
             </span>
             <h4 className="font-royal text-2xl sm:text-3xl font-bold text-[#701F35]">
@@ -131,8 +131,8 @@ export function AboutPage() {
             </p>
           </div>
 
-          <div className="space-y-3 p-6 bg-white rounded-2xl border border-[#C6A15B]/25 shadow-xs">
-            <h5 className="font-cinzel text-xs font-bold text-[#C6A15B] uppercase tracking-wider">
+          <div className="space-y-3 p-6 bg-white rounded-2xl border border-[#A8B0BA]/25 shadow-xs">
+            <h5 className="font-cinzel text-xs font-bold text-[#A8B0BA] uppercase tracking-wider">
               ओम बिछायत केंद्राचे तीन सुवर्ण नियम
             </h5>
             <ul className="space-y-2 text-xs text-[#282321]">
@@ -156,7 +156,7 @@ export function AboutPage() {
       {/* Why Choose Us: 4 Heritage Pillars */}
       <div className="mb-20">
         <div className="text-center mb-12">
-          <span className="text-xs font-bold text-[#C6A15B] uppercase tracking-wider block">
+          <span className="text-xs font-bold text-[#A8B0BA] uppercase tracking-wider block">
             हजारो कुटुंबे आम्हालाच का निवडतात?
           </span>
           <h3 className="font-royal text-3xl font-bold text-[#701F35] mt-1">
@@ -175,7 +175,7 @@ export function AboutPage() {
               className="luxury-card rounded-2xl p-6 space-y-3 bg-white"
             >
               <div className="w-10 h-10 rounded-xl bg-[#701F35]/10 text-[#701F35] flex items-center justify-center">
-                <Sparkles className="w-5 h-5 text-[#C6A15B]" />
+                <Sparkles className="w-5 h-5 text-[#A8B0BA]" />
               </div>
               <h4 className="font-royal text-lg font-bold text-[#701F35]">{p.title}</h4>
               <p className="text-xs text-[#574F4A] leading-relaxed">{p.desc}</p>
@@ -185,10 +185,10 @@ export function AboutPage() {
       </div>
 
       {/* Heritage Journey Timeline */}
-      <div className="bg-[#380E1B] text-[#FAF7F2] rounded-3xl p-8 sm:p-12 relative overflow-hidden border border-[#C6A15B]/30">
+      <div className="bg-[#380E1B] text-[#FAF7F2] rounded-3xl p-8 sm:p-12 relative overflow-hidden border border-[#A8B0BA]/30">
         <div className="absolute inset-0 royal-jali-texture-dark opacity-20 pointer-events-none" />
         <div className="relative z-10 max-w-2xl mb-8">
-          <span className="text-xs font-bold text-[#DFBF7E] uppercase tracking-wider block">
+          <span className="text-xs font-bold text-[#D1D6DD] uppercase tracking-wider block">
             २५ वर्षांचा अखंड विश्वास
           </span>
           <h3 className="font-royal text-2xl sm:text-3xl font-bold text-[#FAF7F2] mt-1">
@@ -199,7 +199,7 @@ export function AboutPage() {
         <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {milestones.map((m, idx) => (
             <div key={idx} className="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2 backdrop-blur-xs">
-              <span className="font-cinzel text-2xl font-bold text-[#DFBF7E] block">
+              <span className="font-cinzel text-2xl font-bold text-[#D1D6DD] block">
                 {m.year}
               </span>
               <p className="text-xs text-[#FAF7F2]/85 leading-relaxed">{m.event}</p>

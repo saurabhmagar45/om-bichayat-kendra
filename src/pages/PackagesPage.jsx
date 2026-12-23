@@ -39,13 +39,13 @@ export function PackagesPage() {
               transition={{ duration: 0.5, delay: idx * 0.12 }}
               className={`rounded-2xl sm:rounded-3xl p-5 sm:p-7 flex flex-col justify-between relative transition-all duration-300 ${
                 pkg.popular
-                  ? 'bg-gradient-to-b from-[#FAF7F2] to-[#FFFDF9] border-2 border-[#C6A15B] shadow-2xl scale-102 lg:-translate-y-2'
-                  : 'bg-white border border-[#C6A15B]/30 shadow-md'
+                  ? 'bg-gradient-to-b from-[#FAF7F2] to-[#FFFDF9] border-2 border-[#A8B0BA] shadow-2xl scale-102 lg:-translate-y-2'
+                  : 'bg-white border border-[#A8B0BA]/30 shadow-md'
               }`}
             >
               {/* Most Popular Floating Tag */}
               {pkg.popular && (
-                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-[#701F35] to-[#4A1222] text-[#DFBF7E] text-xs font-bold uppercase tracking-widest border border-[#C6A15B] shadow-md flex items-center gap-1.5">
+                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-[#701F35] to-[#4A1222] text-[#D1D6DD] text-xs font-bold uppercase tracking-widest border border-[#A8B0BA] shadow-md flex items-center gap-1.5">
                   <Star className="w-3.5 h-3.5 fill-current" />
                   <span>Most Selected Collection</span>
                 </div>
@@ -54,26 +54,26 @@ export function PackagesPage() {
               {/* Top Details */}
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="px-3 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase bg-[#C6A15B]/15 text-[#701F35] border border-[#C6A15B]/30">
+                  <span className="px-3 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase bg-[#A8B0BA]/15 text-[#701F35] border border-[#A8B0BA]/30">
                     {pkg.tier} Tier Collection
                   </span>
                   <div className="flex items-center gap-1 text-xs text-[#574F4A]">
-                    <Clock className="w-3.5 h-3.5 text-[#C6A15B]" />
+                    <Clock className="w-3.5 h-3.5 text-[#A8B0BA]" />
                     <span>{pkg.duration}</span>
                   </div>
                 </div>
 
                 <div>
                   <h3 className="font-royal text-2xl font-bold text-[#701F35]">{pkg.name}</h3>
-                  <p className="text-xs text-[#C6A15B] font-semibold mt-0.5">{pkg.tag}</p>
+                  <p className="text-xs text-[#A8B0BA] font-semibold mt-0.5">{pkg.tag}</p>
                 </div>
 
-                <div className="pt-2 pb-1 border-b border-[#C6A15B]/20">
+                <div className="pt-2 pb-1 border-b border-[#A8B0BA]/20">
                   <span className="text-[10px] text-[#574F4A] uppercase font-bold tracking-wider block">
                     सोहळा पॅकेज नियोजन
                   </span>
                   <span className="block text-[11px] text-[#574F4A] mt-1 flex items-center gap-1">
-                    <Users className="w-3 h-3 text-[#C6A15B]" />
+                    <Users className="w-3 h-3 text-[#A8B0BA]" />
                     <span>पाहुण्यांची क्षमता: {pkg.guestRange}</span>
                   </span>
                 </div>
@@ -99,8 +99,8 @@ export function PackagesPage() {
 
                 {/* Customization Options */}
                 {pkg.customizationOptions && (
-                  <div className="pt-4 border-t border-[#C6A15B]/20">
-                    <span className="block text-[10px] font-bold uppercase tracking-wider text-[#C6A15B] mb-2 flex items-center gap-1">
+                  <div className="pt-4 border-t border-[#A8B0BA]/20">
+                    <span className="block text-[10px] font-bold uppercase tracking-wider text-[#A8B0BA] mb-2 flex items-center gap-1">
                       <Sliders className="w-3 h-3" />
                       <span>Customization Add-ons:</span>
                     </span>
@@ -108,7 +108,7 @@ export function PackagesPage() {
                       {pkg.customizationOptions.map((opt, oIdx) => (
                         <span
                           key={oIdx}
-                          className="text-[10px] px-2 py-0.5 rounded-md bg-[#FAF7F2] text-[#574F4A] border border-[#C6A15B]/25 font-medium"
+                          className="text-[10px] px-2 py-0.5 rounded-md bg-[#FAF7F2] text-[#574F4A] border border-[#A8B0BA]/25 font-medium"
                         >
                           + {opt}
                         </span>
@@ -119,7 +119,7 @@ export function PackagesPage() {
               </div>
 
               {/* Action Button */}
-              <div className="pt-6 mt-4 border-t border-[#C6A15B]/25">
+              <div className="pt-6 mt-4 border-t border-[#A8B0BA]/25">
                 <button
                   onClick={() => handleBookPackage(pkg)}
                   className={`w-full py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md ${
@@ -138,7 +138,7 @@ export function PackagesPage() {
       </div>
 
       {/* Detailed Feature Comparison Table */}
-      <div className="bg-white rounded-3xl border border-[#C6A15B]/30 p-6 sm:p-8 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-3xl border border-[#A8B0BA]/30 p-6 sm:p-8 shadow-sm overflow-hidden">
         <h3 className="font-royal text-2xl font-bold text-[#701F35] mb-2 text-center">
           Compare Wedding Package Inclusions
         </h3>
@@ -149,48 +149,48 @@ export function PackagesPage() {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="border-b-2 border-[#C6A15B]/40 bg-[#FAF7F2]">
+              <tr className="border-b-2 border-[#A8B0BA]/40 bg-[#FAF7F2]">
                 <th className="py-3 px-4 font-bold text-[#701F35] uppercase tracking-wider">Features</th>
                 <th className="py-3 px-4 font-bold text-[#701F35] text-center">Basic (Shubh)</th>
-                <th className="py-3 px-4 font-bold text-[#701F35] text-center bg-[#C6A15B]/10">Premium (Mangal)</th>
+                <th className="py-3 px-4 font-bold text-[#701F35] text-center bg-[#A8B0BA]/10">Premium (Mangal)</th>
                 <th className="py-3 px-4 font-bold text-[#701F35] text-center">Royal (Rajwada)</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#C6A15B]/20 text-[#282321]">
+            <tbody className="divide-y divide-[#A8B0BA]/20 text-[#282321]">
               <tr>
                 <td className="py-3 px-4 font-semibold">Events Covered</td>
                 <td className="py-3 px-4 text-center">1 Function (Wedding Day)</td>
-                <td className="py-3 px-4 text-center bg-[#C6A15B]/5 font-medium">2 Functions (Haldi + Wedding)</td>
+                <td className="py-3 px-4 text-center bg-[#A8B0BA]/5 font-medium">2 Functions (Haldi + Wedding)</td>
                 <td className="py-3 px-4 text-center font-bold text-[#701F35]">3-4 Functions (Turnkey)</td>
               </tr>
               <tr>
                 <td className="py-3 px-4 font-semibold">Mandap Setup</td>
                 <td className="py-3 px-4 text-center">4-Pillar Floral Setup</td>
-                <td className="py-3 px-4 text-center bg-[#C6A15B]/5 font-medium">8-Pillar Dome with Fresh Exotics</td>
+                <td className="py-3 px-4 text-center bg-[#A8B0BA]/5 font-medium">8-Pillar Dome with Fresh Exotics</td>
                 <td className="py-3 px-4 text-center font-bold text-[#701F35]">Architectural Palace / Lake Mandap</td>
               </tr>
               <tr>
                 <td className="py-3 px-4 font-semibold">Seating &amp; Furniture</td>
                 <td className="py-3 px-4 text-center">150 Banquet Chairs + Linens</td>
-                <td className="py-3 px-4 text-center bg-[#C6A15B]/5 font-medium">400 Gold Chiavari Chairs + Sofas</td>
+                <td className="py-3 px-4 text-center bg-[#A8B0BA]/5 font-medium">400 Gold Chiavari Chairs + Sofas</td>
                 <td className="py-3 px-4 text-center font-bold text-[#701F35]">800+ Chiavari, Maharaja Thrones</td>
               </tr>
               <tr>
                 <td className="py-3 px-4 font-semibold">Sound &amp; Lighting System</td>
                 <td className="py-3 px-4 text-center">Standard JBL Sound + Ambient Par</td>
-                <td className="py-3 px-4 text-center bg-[#C6A15B]/5 font-medium">Line Array Audio + Sharpies + LED Wall</td>
+                <td className="py-3 px-4 text-center bg-[#A8B0BA]/5 font-medium">Line Array Audio + Sharpies + LED Wall</td>
                 <td className="py-3 px-4 text-center font-bold text-[#701F35]">Concert Arena Line Array + Laser SFX</td>
               </tr>
               <tr>
                 <td className="py-3 px-4 font-semibold">Utensils &amp; Buffet Setup</td>
                 <td className="py-3 px-4 text-center">Tableware + Basic Warmers</td>
-                <td className="py-3 px-4 text-center bg-[#C6A15B]/5 font-medium">Copper Roll-Top Chafing Dishes</td>
+                <td className="py-3 px-4 text-center bg-[#A8B0BA]/5 font-medium">Copper Roll-Top Chafing Dishes</td>
                 <td className="py-3 px-4 text-center font-bold text-[#701F35]">Onyx Buffet Bars + Silver Thalis</td>
               </tr>
               <tr>
                 <td className="py-3 px-4 font-semibold">On-site Coordination Team</td>
                 <td className="py-3 px-4 text-center">1 Day Lead Coordinator</td>
-                <td className="py-3 px-4 text-center bg-[#C6A15B]/5 font-medium">Senior Planner + 3 Coordinators</td>
+                <td className="py-3 px-4 text-center bg-[#A8B0BA]/5 font-medium">Senior Planner + 3 Coordinators</td>
                 <td className="py-3 px-4 text-center font-bold text-[#701F35]">8 Event Managers + Bride/Groom Shadows</td>
               </tr>
             </tbody>

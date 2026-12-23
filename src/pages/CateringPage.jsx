@@ -58,24 +58,24 @@ export function CateringPage() {
       />
 
       {/* Culinary Pillars Banner */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4 mb-8 p-3 sm:p-5 bg-[#FFFDF9] rounded-2xl border border-[#C6A15B]/30 text-center">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4 mb-8 p-3 sm:p-5 bg-[#FFFDF9] rounded-2xl border border-[#A8B0BA]/30 text-center">
         <div className="space-y-1">
-          <Flame className="w-5 h-5 text-[#C6A15B] mx-auto" />
+          <Flame className="w-5 h-5 text-[#A8B0BA] mx-auto" />
           <span className="block text-xs font-bold text-[#701F35]">अस्सल मंद चूल व दम स्वयंपाक</span>
           <span className="block text-[10px] text-[#574F4A]">तांब्याच्या हंडीत पारंपारिक मंद विस्तवावर</span>
         </div>
         <div className="space-y-1">
-          <ShieldCheck className="w-5 h-5 text-[#C6A15B] mx-auto" />
+          <ShieldCheck className="w-5 h-5 text-[#A8B0BA] mx-auto" />
           <span className="block text-xs font-bold text-[#701F35]">१००% शुद्ध गावरान तूप व मसाले</span>
           <span className="block text-[10px] text-[#574F4A]">घरगुती पद्धतीने कुटलेले अस्सल विदर्भ मसाले</span>
         </div>
         <div className="space-y-1">
-          <Award className="w-5 h-5 text-[#C6A15B] mx-auto" />
+          <Award className="w-5 h-5 text-[#A8B0BA] mx-auto" />
           <span className="block text-xs font-bold text-[#701F35]">खानदानी मुख्य आचारी व महाराज</span>
           <span className="block text-[10px] text-[#574F4A]">पेशवाई पंगत, वऱ्हाडी व मिठाई तज्ज्ञ</span>
         </div>
         <div className="space-y-1">
-          <Coffee className="w-5 h-5 text-[#C6A15B] mx-auto" />
+          <Coffee className="w-5 h-5 text-[#A8B0BA] mx-auto" />
           <span className="block text-xs font-bold text-[#701F35]">लाईव्ह पक्वान्न काउंटर्स</span>
           <span className="block text-[10px] text-[#574F4A]">गरम पुरणपोळी, जिलबी-रबडी व चाट आयलँड</span>
         </div>
@@ -83,7 +83,7 @@ export function CateringPage() {
 
       {/* Sub-Option Switcher: Packages vs Catering Chef */}
       <div className="flex items-center justify-center mb-10">
-        <div className="inline-flex p-1.5 bg-white rounded-2xl border border-[#C6A15B]/40 shadow-sm max-w-full overflow-x-auto">
+        <div className="inline-flex p-1.5 bg-white rounded-2xl border border-[#A8B0BA]/40 shadow-sm max-w-full overflow-x-auto">
           <button
             onClick={() => setActiveSubTab('packages')}
             className={`px-5 sm:px-7 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap ${
@@ -92,7 +92,7 @@ export function CateringPage() {
                 : 'text-[#282321] hover:text-[#701F35]'
             }`}
           >
-            <UtensilsCrossed className="w-4 h-4 text-[#C6A15B]" />
+            <UtensilsCrossed className="w-4 h-4 text-[#A8B0BA]" />
             <span>शाही केटरिंग पॅकेजेस (Catering Packages)</span>
           </button>
 
@@ -104,9 +104,9 @@ export function CateringPage() {
                 : 'text-[#282321] hover:text-[#701F35]'
             }`}
           >
-            <ChefHat className="w-4 h-4 text-[#C6A15B]" />
+            <ChefHat className="w-4 h-4 text-[#A8B0BA]" />
             <span>केटरिंग शेफ व मुख्य आचारी (Catering Chefs)</span>
-            <span className="ml-1 px-2 py-0.5 rounded-full text-[10px] bg-[#C6A15B] text-[#701F35] font-extrabold uppercase">
+            <span className="ml-1 px-2 py-0.5 rounded-full text-[10px] bg-[#A8B0BA] text-[#701F35] font-extrabold uppercase">
               उपलब्ध
             </span>
           </button>
@@ -125,7 +125,7 @@ export function CateringPage() {
                 className={`px-4 py-2 rounded-full text-xs font-semibold tracking-wide transition-all cursor-pointer ${
                   selectedCuisine === cat
                     ? 'bg-[#701F35] text-[#FAF7F2] shadow-md border border-[#701F35]'
-                    : 'bg-white text-[#282321] border border-[#C6A15B]/30 hover:border-[#701F35]'
+                    : 'bg-white text-[#282321] border border-[#A8B0BA]/30 hover:border-[#701F35]'
                 }`}
               >
                 {cat}
@@ -154,7 +154,7 @@ export function CateringPage() {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
 
                     <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
-                      <span className="px-3 py-1 rounded-full bg-[#701F35] text-[#FAF7F2] text-[10px] font-bold tracking-wider uppercase border border-[#C6A15B]/40">
+                      <span className="px-3 py-1 rounded-full bg-[#701F35] text-[#FAF7F2] text-[10px] font-bold tracking-wider uppercase border border-[#A8B0BA]/40">
                         {pkg.cuisine}
                       </span>
                       <span className="px-2.5 py-0.5 rounded-full bg-white text-[#701F35] text-[10px] font-bold">
@@ -164,7 +164,7 @@ export function CateringPage() {
 
                     <div className="absolute bottom-3 left-4 right-4 text-white flex items-end justify-between">
                       <div>
-                        <span className="inline-block text-xs font-bold text-[#DFBF7E] bg-black/60 px-3 py-1 rounded-full backdrop-blur-xs border border-[#C6A15B]/40">
+                        <span className="inline-block text-xs font-bold text-[#D1D6DD] bg-black/60 px-3 py-1 rounded-full backdrop-blur-xs border border-[#A8B0BA]/40">
                           कस्टम शाही मेनू
                         </span>
                       </div>
@@ -186,11 +186,11 @@ export function CateringPage() {
 
                       {/* Dedicated Master Chef Badge */}
                       {pkg.assignedChef && (
-                        <div className="mb-4 p-3 rounded-xl bg-[#FFFDF9] border border-[#C6A15B]/35 flex items-center justify-between gap-2">
+                        <div className="mb-4 p-3 rounded-xl bg-[#FFFDF9] border border-[#A8B0BA]/35 flex items-center justify-between gap-2">
                           <div className="flex items-center gap-2">
                             <ChefHat className="w-4 h-4 text-[#701F35] shrink-0" />
                             <div>
-                              <span className="block text-[9px] uppercase font-bold text-[#C6A15B] tracking-wider">
+                              <span className="block text-[9px] uppercase font-bold text-[#A8B0BA] tracking-wider">
                                 नियुक्त मुख्य आचारी / महाराज
                               </span>
                               <span className="block text-xs font-bold text-[#701F35]">
@@ -213,13 +213,13 @@ export function CateringPage() {
                       )}
 
                       {/* Highlights */}
-                      <div className="space-y-1.5 text-xs bg-[#FAF7F2] p-3.5 rounded-xl border border-[#C6A15B]/25">
-                        <span className="text-[10px] uppercase font-bold text-[#C6A15B] tracking-wider block mb-1">
+                      <div className="space-y-1.5 text-xs bg-[#FAF7F2] p-3.5 rounded-xl border border-[#A8B0BA]/25">
+                        <span className="text-[10px] uppercase font-bold text-[#A8B0BA] tracking-wider block mb-1">
                           Menu Inclusions:
                         </span>
                         {pkg.highlights.map((h, i) => (
                           <div key={i} className="flex items-center gap-1.5 text-[#282321]">
-                            <CheckCircle className="w-3.5 h-3.5 text-[#C6A15B] shrink-0" />
+                            <CheckCircle className="w-3.5 h-3.5 text-[#A8B0BA] shrink-0" />
                             <span>{h}</span>
                           </div>
                         ))}
@@ -227,7 +227,7 @@ export function CateringPage() {
                     </div>
 
                     {/* Actions */}
-                    <div className="pt-4 border-t border-[#C6A15B]/20 flex flex-col gap-2">
+                    <div className="pt-4 border-t border-[#A8B0BA]/20 flex flex-col gap-2">
                       <button
                         onClick={() => setActiveMenuPackage(pkg)}
                         className="w-full py-2.5 rounded-xl border border-[#701F35] text-[#701F35] text-xs font-semibold hover:bg-[#701F35] hover:text-[#FAF7F2] transition-colors cursor-pointer"
@@ -240,7 +240,7 @@ export function CateringPage() {
                         className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#701F35] to-[#4A1222] text-[#FAF7F2] text-xs font-semibold hover:shadow-md transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                       >
                         <span>Request Catering Quote</span>
-                        <ArrowRight className="w-3.5 h-3.5 text-[#C6A15B]" />
+                        <ArrowRight className="w-3.5 h-3.5 text-[#A8B0BA]" />
                       </button>
                     </div>
                   </div>
@@ -250,9 +250,9 @@ export function CateringPage() {
           </div>
 
           {/* Interactive Guest Count Estimator Section */}
-          <div className="p-8 bg-gradient-to-r from-[#4A1222] to-[#280A12] text-[#FAF7F2] rounded-3xl border border-[#C6A15B]/40 shadow-xl space-y-6">
+          <div className="p-8 bg-gradient-to-r from-[#4A1222] to-[#280A12] text-[#FAF7F2] rounded-3xl border border-[#A8B0BA]/40 shadow-xl space-y-6">
             <div className="max-w-2xl">
-              <span className="text-[10px] uppercase font-bold text-[#C6A15B] tracking-wider block mb-1">
+              <span className="text-[10px] uppercase font-bold text-[#A8B0BA] tracking-wider block mb-1">
                 Budget Planning &amp; Custom Menus
               </span>
               <h3 className="font-royal text-2xl sm:text-3xl font-bold text-[#FAF7F2]">
@@ -264,7 +264,7 @@ export function CateringPage() {
             </div>
 
             <div className="space-y-2">
-              <div className="flex justify-between text-xs text-[#DFBF7E]">
+              <div className="flex justify-between text-xs text-[#D1D6DD]">
                 <span>Expected Guest Count:</span>
                 <strong className="text-base text-[#FAF7F2]">{guestCountCalc} Guests</strong>
               </div>
@@ -275,27 +275,27 @@ export function CateringPage() {
                 step="25"
                 value={guestCountCalc}
                 onChange={(e) => setGuestCountCalc(Number(e.target.value))}
-                className="w-full accent-[#DFBF7E] cursor-pointer"
+                className="w-full accent-[#D1D6DD] cursor-pointer"
               />
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-[#C6A15B]/30 text-center">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-[#A8B0BA]/30 text-center">
               <div className="p-3 bg-white/5 rounded-xl border border-white/10">
-                <span className="text-[10px] text-[#DFBF7E] block uppercase">पारंपरिक महाराष्ट्रीयन पंगत</span>
+                <span className="text-[10px] text-[#D1D6DD] block uppercase">पारंपरिक महाराष्ट्रीयन पंगत</span>
                 <span className="text-sm font-semibold text-[#FAF7F2] mt-1 block">
                   १००% शुद्ध शाकाहारी • अमर्यादित पंगत
                 </span>
               </div>
 
-              <div className="p-3 bg-[#701F35]/70 rounded-xl border border-[#C6A15B]/40">
-                <span className="text-[10px] text-[#DFBF7E] block uppercase">शाही राजवाडा रॉयल बुफे</span>
-                <span className="text-base font-bold text-[#DFBF7E] mt-1 block">
+              <div className="p-3 bg-[#701F35]/70 rounded-xl border border-[#A8B0BA]/40">
+                <span className="text-[10px] text-[#D1D6DD] block uppercase">शाही राजवाडा रॉयल बुफे</span>
+                <span className="text-base font-bold text-[#D1D6DD] mt-1 block">
                   पंचपक्वान्न • लाइव्ह काउंटर्स • मुख्य आचारी
                 </span>
               </div>
 
               <div className="p-3 bg-white/5 rounded-xl border border-white/10">
-                <span className="text-[10px] text-[#DFBF7E] block uppercase">विदर्भ सावजी व मटन सोहळा</span>
+                <span className="text-[10px] text-[#D1D6DD] block uppercase">विदर्भ सावजी व मटन सोहळा</span>
                 <span className="text-sm font-semibold text-[#FAF7F2] mt-1 block">
                   दम बिर्याणी • अस्सल काळा मसाला
                 </span>
@@ -319,9 +319,9 @@ export function CateringPage() {
       {activeSubTab === 'chefs' && (
         <div className="space-y-12">
           {/* Chef Section Header Intro */}
-          <div className="p-5 sm:p-8 bg-gradient-to-r from-[#FFFDF9] via-white to-[#FAF7F2] rounded-2xl sm:rounded-3xl border border-[#C6A15B]/30 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="p-5 sm:p-8 bg-gradient-to-r from-[#FFFDF9] via-white to-[#FAF7F2] rounded-2xl sm:rounded-3xl border border-[#A8B0BA]/30 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="space-y-2 text-center md:text-left max-w-2xl">
-              <span className="px-3 py-1 rounded-full bg-[#701F35] text-[#FAF7F2] text-[10px] font-bold tracking-wider uppercase border border-[#C6A15B]/40">
+              <span className="px-3 py-1 rounded-full bg-[#701F35] text-[#FAF7F2] text-[10px] font-bold tracking-wider uppercase border border-[#A8B0BA]/40">
                 खानदानी आचारी परंपरा (Master Culinary Artists)
               </span>
               <h3 className="font-royal text-xl sm:text-3xl font-bold text-[#701F35]">
@@ -337,7 +337,7 @@ export function CateringPage() {
                 href={`tel:${BRAND_INFO.phone}`}
                 className="px-5 py-2.5 rounded-xl border border-[#701F35] text-[#701F35] text-xs font-bold hover:bg-[#701F35]/10 flex items-center justify-center gap-2 text-center"
               >
-                <Phone className="w-4 h-4 text-[#C6A15B]" />
+                <Phone className="w-4 h-4 text-[#A8B0BA]" />
                 <span>शेफ समुपदेशन: 9881392562</span>
               </a>
               <Link
@@ -370,18 +370,18 @@ export function CateringPage() {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
 
                     {/* Experience Tag */}
-                    <div className="absolute top-3 left-3 bg-[#701F35]/90 text-[#FAF7F2] text-[10px] font-bold px-3 py-1 rounded-full border border-[#C6A15B]/40 flex items-center gap-1.5 shadow-sm">
-                      <Star className="w-3 h-3 text-[#DFBF7E] fill-current" />
+                    <div className="absolute top-3 left-3 bg-[#701F35]/90 text-[#FAF7F2] text-[10px] font-bold px-3 py-1 rounded-full border border-[#A8B0BA]/40 flex items-center gap-1.5 shadow-sm">
+                      <Star className="w-3 h-3 text-[#D1D6DD] fill-current" />
                       <span>{chef.experience}</span>
                     </div>
 
                     {/* Scale Tag */}
-                    <div className="absolute top-3 right-3 bg-black/60 text-[#DFBF7E] text-[10px] font-bold px-2.5 py-1 rounded-full backdrop-blur-xs border border-white/20">
+                    <div className="absolute top-3 right-3 bg-black/60 text-[#D1D6DD] text-[10px] font-bold px-2.5 py-1 rounded-full backdrop-blur-xs border border-white/20">
                       {chef.eventsHandled}
                     </div>
 
                     <div className="absolute bottom-3 left-4 right-4 text-white">
-                      <span className="text-[10px] uppercase font-bold text-[#C6A15B] tracking-wider block mb-0.5">
+                      <span className="text-[10px] uppercase font-bold text-[#A8B0BA] tracking-wider block mb-0.5">
                         {chef.cuisine}
                       </span>
                       <h4 className="font-royal text-xl font-bold leading-tight">
@@ -396,8 +396,8 @@ export function CateringPage() {
                   {/* Chef Bio Body */}
                   <div className="p-5 space-y-4">
                     {/* Speciality Badge */}
-                    <div className="p-3 bg-[#FFFDF9] rounded-xl border border-[#C6A15B]/25">
-                      <span className="text-[9px] uppercase font-bold text-[#C6A15B] tracking-wider block mb-1">
+                    <div className="p-3 bg-[#FFFDF9] rounded-xl border border-[#A8B0BA]/25">
+                      <span className="text-[9px] uppercase font-bold text-[#A8B0BA] tracking-wider block mb-1">
                         पाककला वैशिष्ट्य (Culinary Craft):
                       </span>
                       <p className="text-xs text-[#282321] font-medium leading-relaxed">
@@ -406,8 +406,8 @@ export function CateringPage() {
                     </div>
 
                     {/* Team Strength Info */}
-                    <div className="flex items-center gap-2 text-xs text-[#574F4A] bg-[#FAF7F2] p-2.5 rounded-lg border border-[#C6A15B]/20">
-                      <Users className="w-4 h-4 text-[#C6A15B] shrink-0" />
+                    <div className="flex items-center gap-2 text-xs text-[#574F4A] bg-[#FAF7F2] p-2.5 rounded-lg border border-[#A8B0BA]/20">
+                      <Users className="w-4 h-4 text-[#A8B0BA] shrink-0" />
                       <span>
                         पथक सामर्थ्य: <strong className="text-[#701F35]">{chef.teamStrength}</strong>
                       </span>
@@ -422,9 +422,9 @@ export function CateringPage() {
                         {chef.signatureDishes.map((dish, i) => (
                           <span
                             key={i}
-                            className="px-2.5 py-1 rounded-lg bg-white border border-[#C6A15B]/30 text-[11px] text-[#282321] font-medium flex items-center gap-1 shadow-2xs"
+                            className="px-2.5 py-1 rounded-lg bg-white border border-[#A8B0BA]/30 text-[11px] text-[#282321] font-medium flex items-center gap-1 shadow-2xs"
                           >
-                            <Sparkles className="w-3 h-3 text-[#C6A15B]" />
+                            <Sparkles className="w-3 h-3 text-[#A8B0BA]" />
                             <span>{dish}</span>
                           </span>
                         ))}
@@ -444,9 +444,9 @@ export function CateringPage() {
                     </button>
                     <a
                       href={`tel:${chef.phone}`}
-                      className="py-2 rounded-xl bg-white border border-[#C6A15B]/40 text-[#701F35] text-xs font-bold hover:bg-[#FAF7F2] transition-colors flex items-center justify-center gap-1.5 shadow-2xs"
+                      className="py-2 rounded-xl bg-white border border-[#A8B0BA]/40 text-[#701F35] text-xs font-bold hover:bg-[#FAF7F2] transition-colors flex items-center justify-center gap-1.5 shadow-2xs"
                     >
-                      <Phone className="w-3.5 h-3.5 text-[#C6A15B]" />
+                      <Phone className="w-3.5 h-3.5 text-[#A8B0BA]" />
                       <span>कॉल करा</span>
                     </a>
                   </div>
@@ -456,7 +456,7 @@ export function CateringPage() {
                     className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#701F35] to-[#4A1222] text-[#FAF7F2] text-xs font-bold tracking-wider uppercase hover:shadow-md transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <span>हा शेफ / आचारी संघ बुक करा</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#C6A15B]" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#A8B0BA]" />
                   </button>
                 </div>
               </motion.div>
@@ -464,7 +464,7 @@ export function CateringPage() {
           </div>
 
           {/* Chef Team Commitment Strip */}
-          <div className="p-8 bg-[#FFFDF9] rounded-2xl border border-[#C6A15B]/30 text-center max-w-3xl mx-auto space-y-4 shadow-sm">
+          <div className="p-8 bg-[#FFFDF9] rounded-2xl border border-[#A8B0BA]/30 text-center max-w-3xl mx-auto space-y-4 shadow-sm">
             <h4 className="font-royal text-xl font-bold text-[#701F35]">
               आपल्या विवाह सोहळ्यासाठी स्वतंत्र मुख्य आचारी संघ का निवडावा?
             </h4>
@@ -476,7 +476,7 @@ export function CateringPage() {
                 href="tel:9881392562"
                 className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#701F35] text-[#FAF7F2] text-xs font-bold uppercase tracking-wider hover:bg-[#8C2743] shadow-md transition-all"
               >
-                <Phone className="w-3.5 h-3.5 text-[#C6A15B]" />
+                <Phone className="w-3.5 h-3.5 text-[#A8B0BA]" />
                 <span>थेट मुख्य व्यवस्थापकांशी बोला: 9881392562</span>
               </a>
             </div>
@@ -492,7 +492,7 @@ export function CateringPage() {
             className="fixed inset-0 bg-black/85 backdrop-blur-sm transition-opacity"
           />
 
-          <div className="relative w-full max-w-2xl bg-[#FAF7F2] rounded-2xl overflow-hidden shadow-2xl border border-[#C6A15B]/40 z-10 animate-in zoom-in-95 duration-200">
+          <div className="relative w-full max-w-2xl bg-[#FAF7F2] rounded-2xl overflow-hidden shadow-2xl border border-[#A8B0BA]/40 z-10 animate-in zoom-in-95 duration-200">
             {/* Header Image */}
             <div className="relative h-60 bg-stone-900">
               <img
@@ -510,7 +510,7 @@ export function CateringPage() {
               </button>
 
               <div className="absolute bottom-4 left-6 right-6 text-white">
-                <span className="text-[10px] uppercase tracking-wider font-bold text-[#C6A15B] mb-1 block">
+                <span className="text-[10px] uppercase tracking-wider font-bold text-[#A8B0BA] mb-1 block">
                   {selectedChefModal.cuisine}
                 </span>
                 <h3 className="font-royal text-2xl font-bold">{selectedChefModal.name}</h3>
@@ -521,11 +521,11 @@ export function CateringPage() {
             {/* Modal Body */}
             <div className="p-6 space-y-5">
               <div className="grid grid-cols-2 gap-3 text-center">
-                <div className="p-3 bg-white rounded-xl border border-[#C6A15B]/25">
+                <div className="p-3 bg-white rounded-xl border border-[#A8B0BA]/25">
                   <span className="text-[10px] text-[#574F4A] uppercase font-bold block">अनुभव</span>
                   <strong className="text-sm text-[#701F35] font-bold mt-0.5 block">{selectedChefModal.experience}</strong>
                 </div>
-                <div className="p-3 bg-white rounded-xl border border-[#C6A15B]/25">
+                <div className="p-3 bg-white rounded-xl border border-[#A8B0BA]/25">
                   <span className="text-[10px] text-[#574F4A] uppercase font-bold block">यशस्वी सोहळे</span>
                   <strong className="text-sm text-[#701F35] font-bold mt-0.5 block">{selectedChefModal.eventsHandled}</strong>
                 </div>
@@ -535,7 +535,7 @@ export function CateringPage() {
                 <h4 className="text-xs uppercase font-bold text-[#282321] tracking-wider mb-2">
                   आचारी पथकाचे विशेष कौशल्य
                 </h4>
-                <p className="text-xs sm:text-sm text-[#574F4A] leading-relaxed bg-white p-3.5 rounded-xl border border-[#C6A15B]/20">
+                <p className="text-xs sm:text-sm text-[#574F4A] leading-relaxed bg-white p-3.5 rounded-xl border border-[#A8B0BA]/20">
                   {selectedChefModal.speciality}
                 </p>
               </div>
@@ -548,9 +548,9 @@ export function CateringPage() {
                   {selectedChefModal.signatureDishes.map((dish, i) => (
                     <div
                       key={i}
-                      className="p-2.5 bg-white rounded-lg border border-[#C6A15B]/25 flex items-center gap-2 text-xs text-[#282321]"
+                      className="p-2.5 bg-white rounded-lg border border-[#A8B0BA]/25 flex items-center gap-2 text-xs text-[#282321]"
                     >
-                      <CheckCircle className="w-4 h-4 text-[#C6A15B] shrink-0" />
+                      <CheckCircle className="w-4 h-4 text-[#A8B0BA] shrink-0" />
                       <span>{dish}</span>
                     </div>
                   ))}
@@ -562,7 +562,7 @@ export function CateringPage() {
                   href={`tel:${selectedChefModal.phone}`}
                   className="sm:w-1/2 py-2.5 rounded-xl border border-[#701F35] text-[#701F35] text-xs font-bold flex items-center justify-center gap-2 hover:bg-[#701F35]/10"
                 >
-                  <Phone className="w-4 h-4 text-[#C6A15B]" />
+                  <Phone className="w-4 h-4 text-[#A8B0BA]" />
                   <span>थेट फोन करा: {selectedChefModal.phone}</span>
                 </a>
                 <button
@@ -574,7 +574,7 @@ export function CateringPage() {
                   className="sm:w-1/2 py-2.5 rounded-xl bg-gradient-to-r from-[#701F35] to-[#4A1222] text-[#FAF7F2] text-xs font-bold uppercase tracking-wider hover:shadow-lg transition-all cursor-pointer flex items-center justify-center gap-2"
                 >
                   <span>हा शेफ बुक करा</span>
-                  <ArrowRight className="w-4 h-4 text-[#C6A15B]" />
+                  <ArrowRight className="w-4 h-4 text-[#A8B0BA]" />
                 </button>
               </div>
             </div>

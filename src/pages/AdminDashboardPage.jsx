@@ -108,7 +108,7 @@ export function AdminDashboardPage() {
                 atlasConnected ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500'
               }`}
             />
-            <span className="text-[10px] font-bold uppercase tracking-widest text-[#C6A15B]">
+            <span className="text-[10px] font-bold uppercase tracking-widest text-[#A8B0BA]">
               ओम बिछायत केंद्र • LIVE ATLAS OPERATIONS
             </span>
           </div>
@@ -146,7 +146,7 @@ export function AdminDashboardPage() {
         <div className="luxury-card rounded-2xl p-5 bg-white space-y-2">
           <div className="flex items-center justify-between text-[#574F4A]">
             <span className="text-xs font-semibold">Live Bookings</span>
-            <CalendarCheck className="w-4 h-4 text-[#C6A15B]" />
+            <CalendarCheck className="w-4 h-4 text-[#A8B0BA]" />
           </div>
           <div className="text-2xl font-black text-[#701F35]">{bookingsList.length}</div>
           <div className="text-[11px] text-[#574F4A]">
@@ -157,7 +157,7 @@ export function AdminDashboardPage() {
         <div className="luxury-card rounded-2xl p-5 bg-white space-y-2">
           <div className="flex items-center justify-between text-[#574F4A]">
             <span className="text-xs font-semibold">Active Inquiries</span>
-            <Mail className="w-4 h-4 text-[#C6A15B]" />
+            <Mail className="w-4 h-4 text-[#A8B0BA]" />
           </div>
           <div className="text-2xl font-black text-[#701F35]">{inquiries.length}</div>
           <div className="text-[11px] text-[#574F4A]">
@@ -168,7 +168,7 @@ export function AdminDashboardPage() {
         <div className="luxury-card rounded-2xl p-5 bg-white space-y-2">
           <div className="flex items-center justify-between text-[#574F4A]">
             <span className="text-xs font-semibold">Rental Inventory Units</span>
-            <ShoppingBag className="w-4 h-4 text-[#C6A15B]" />
+            <ShoppingBag className="w-4 h-4 text-[#A8B0BA]" />
           </div>
           <div className="text-2xl font-black text-[#701F35]">
             {totalStockUnits.toLocaleString('en-IN')}
@@ -181,7 +181,7 @@ export function AdminDashboardPage() {
         <div className="luxury-card rounded-2xl p-5 bg-white space-y-2">
           <div className="flex items-center justify-between text-[#574F4A]">
             <span className="text-xs font-semibold">Booking Pipeline Value</span>
-            <TrendingUp className="w-4 h-4 text-[#C6A15B]" />
+            <TrendingUp className="w-4 h-4 text-[#A8B0BA]" />
           </div>
           <div className="text-2xl font-black text-[#701F35]">
             ₹{totalPipeline.toLocaleString('en-IN')}
@@ -193,7 +193,7 @@ export function AdminDashboardPage() {
       </div>
 
       {/* Admin Sub-Tabs Navigation */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-2 mb-6 border-b border-[#C6A15B]/25 scrollbar-none">
+      <div className="flex items-center gap-2 overflow-x-auto pb-2 mb-6 border-b border-[#A8B0BA]/25 scrollbar-none">
         {tabs.map((tab) => {
           const isActive = adminTab === tab.id;
           return (
@@ -203,13 +203,13 @@ export function AdminDashboardPage() {
               className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                 isActive
                   ? 'bg-[#701F35] text-[#FAF7F2] shadow-sm'
-                  : 'bg-white text-[#282321] border border-[#C6A15B]/25 hover:border-[#701F35]'
+                  : 'bg-white text-[#282321] border border-[#A8B0BA]/25 hover:border-[#701F35]'
               }`}
             >
               <span>{tab.label}</span>
               <span
                 className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
-                  isActive ? 'bg-[#C6A15B] text-[#701F35]' : 'bg-[#701F35]/15 text-[#701F35]'
+                  isActive ? 'bg-[#A8B0BA] text-[#701F35]' : 'bg-[#701F35]/15 text-[#701F35]'
                 }`}
               >
                 {tab.count}
@@ -221,7 +221,7 @@ export function AdminDashboardPage() {
 
       {/* Tab 1: MANAGE BOOKINGS */}
       {adminTab === 'bookings' && (
-        <div className="bg-white p-6 rounded-3xl border border-[#C6A15B]/30 space-y-4 shadow-sm">
+        <div className="bg-white p-6 rounded-3xl border border-[#A8B0BA]/30 space-y-4 shadow-sm">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
             <h3 className="font-royal text-lg font-bold text-[#701F35]">
               Live Atlas Bookings ({filteredBookings.length})
@@ -233,20 +233,20 @@ export function AdminDashboardPage() {
                 value={searchBooking}
                 onChange={(e) => setSearchBooking(e.target.value)}
                 placeholder="Search booking ID, client, city..."
-                className="w-full pl-8 pr-3 py-1.5 rounded-xl border border-[#C6A15B]/30 bg-[#FAF7F2] text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
+                className="w-full pl-8 pr-3 py-1.5 rounded-xl border border-[#A8B0BA]/30 bg-[#FAF7F2] text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
               />
             </div>
           </div>
 
           {filteredBookings.length === 0 ? (
-            <div className="p-10 text-center text-xs text-[#574F4A] bg-[#FAF7F2] rounded-2xl border border-[#C6A15B]/20">
+            <div className="p-10 text-center text-xs text-[#574F4A] bg-[#FAF7F2] rounded-2xl border border-[#A8B0BA]/20">
               No bookings in Atlas yet. New submissions from the Booking Page or Rental Cart will appear here live.
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-[#C6A15B]/30 bg-[#FAF7F2]">
+                  <tr className="border-b border-[#A8B0BA]/30 bg-[#FAF7F2]">
                     <th className="py-3 px-4 font-bold text-[#701F35]">Booking ID</th>
                     <th className="py-3 px-4 font-bold text-[#701F35]">Customer</th>
                     <th className="py-3 px-4 font-bold text-[#701F35]">Event Type</th>
@@ -258,7 +258,7 @@ export function AdminDashboardPage() {
                     <th className="py-3 px-4 font-bold text-[#701F35] text-right">Quick Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#C6A15B]/20">
+                <tbody className="divide-y divide-[#A8B0BA]/20">
                   {filteredBookings.map((b) => (
                     <tr key={b.id} className="hover:bg-[#FAF7F2]/50">
                       <td className="py-3 px-4 font-mono font-bold text-[#701F35]">{b.id}</td>
@@ -317,12 +317,12 @@ export function AdminDashboardPage() {
 
       {/* Tab 2: INQUIRIES */}
       {adminTab === 'inquiries' && (
-        <div className="bg-white p-6 rounded-3xl border border-[#C6A15B]/30 space-y-4 shadow-sm">
+        <div className="bg-white p-6 rounded-3xl border border-[#A8B0BA]/30 space-y-4 shadow-sm">
           <h3 className="font-royal text-lg font-bold text-[#701F35]">
             Live Contact Inquiries ({inquiries.length})
           </h3>
           {inquiries.length === 0 ? (
-            <div className="p-10 text-center text-xs text-[#574F4A] bg-[#FAF7F2] rounded-2xl border border-[#C6A15B]/20">
+            <div className="p-10 text-center text-xs text-[#574F4A] bg-[#FAF7F2] rounded-2xl border border-[#A8B0BA]/20">
               No inquiries received yet. Submissions from the Contact Page are stored directly in `shop_management.inquiries`.
             </div>
           ) : (
@@ -330,7 +330,7 @@ export function AdminDashboardPage() {
               {inquiries.map((inq) => (
                 <div
                   key={inq.id}
-                  className="p-4 rounded-xl border border-[#C6A15B]/25 bg-[#FAF7F2] space-y-2"
+                  className="p-4 rounded-xl border border-[#A8B0BA]/25 bg-[#FAF7F2] space-y-2"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
@@ -344,12 +344,12 @@ export function AdminDashboardPage() {
                   {inq.message && (
                     <p className="text-xs text-[#282321] leading-relaxed">{inq.message}</p>
                   )}
-                  <div className="pt-2 border-t border-[#C6A15B]/20 flex flex-wrap gap-4 text-[11px] text-[#574F4A]">
+                  <div className="pt-2 border-t border-[#A8B0BA]/20 flex flex-wrap gap-4 text-[11px] text-[#574F4A]">
                     <a href={`tel:${inq.phone}`} className="inline-flex items-center gap-1 hover:text-[#701F35]">
-                      <Phone className="w-3 h-3 text-[#C6A15B]" /> {inq.phone}
+                      <Phone className="w-3 h-3 text-[#A8B0BA]" /> {inq.phone}
                     </a>
                     <a href={`mailto:${inq.email}`} className="inline-flex items-center gap-1 hover:text-[#701F35]">
-                      <Mail className="w-3 h-3 text-[#C6A15B]" /> {inq.email}
+                      <Mail className="w-3 h-3 text-[#A8B0BA]" /> {inq.email}
                     </a>
                   </div>
                 </div>
@@ -361,7 +361,7 @@ export function AdminDashboardPage() {
 
       {/* Tab 3: MANAGE SERVICES */}
       {adminTab === 'services' && (
-        <div className="bg-white p-6 rounded-3xl border border-[#C6A15B]/30 space-y-4 shadow-sm">
+        <div className="bg-white p-6 rounded-3xl border border-[#A8B0BA]/30 space-y-4 shadow-sm">
           <h3 className="font-royal text-lg font-bold text-[#701F35]">
             Active Services Catalog ({services.length})
           </h3>
@@ -372,16 +372,16 @@ export function AdminDashboardPage() {
               {services.map((s) => (
                 <div
                   key={s.id}
-                  className="p-4 rounded-xl border border-[#C6A15B]/25 flex items-center justify-between gap-3 bg-[#FAF7F2]"
+                  className="p-4 rounded-xl border border-[#A8B0BA]/25 flex items-center justify-between gap-3 bg-[#FAF7F2]"
                 >
                   <div className="flex items-center gap-3">
                     <img
                       src={s.image}
                       alt={s.title}
-                      className="w-14 h-14 rounded-lg object-cover border border-[#C6A15B]/30"
+                      className="w-14 h-14 rounded-lg object-cover border border-[#A8B0BA]/30"
                     />
                     <div>
-                      <span className="text-[10px] font-bold uppercase text-[#C6A15B]">{s.category}</span>
+                      <span className="text-[10px] font-bold uppercase text-[#A8B0BA]">{s.category}</span>
                       <h4 className="text-xs font-bold text-[#282321]">{s.title}</h4>
                     </div>
                   </div>
@@ -397,7 +397,7 @@ export function AdminDashboardPage() {
 
       {/* Tab 4: LIVE INVENTORY */}
       {adminTab === 'utensils' && (
-        <div className="bg-white p-6 rounded-3xl border border-[#C6A15B]/30 space-y-4 shadow-sm">
+        <div className="bg-white p-6 rounded-3xl border border-[#A8B0BA]/30 space-y-4 shadow-sm">
           <h3 className="font-royal text-lg font-bold text-[#701F35]">
             Live Atlas Inventory (`shop_management.items` — {rentalItems.length})
           </h3>
@@ -407,7 +407,7 @@ export function AdminDashboardPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-[#C6A15B]/30 bg-[#FAF7F2]">
+                  <tr className="border-b border-[#A8B0BA]/30 bg-[#FAF7F2]">
                     <th className="py-3 px-4 font-bold text-[#701F35]">Item Name</th>
                     <th className="py-3 px-4 font-bold text-[#701F35]">Category</th>
                     <th className="py-3 px-4 font-bold text-[#701F35]">Price / Day</th>
@@ -415,7 +415,7 @@ export function AdminDashboardPage() {
                     <th className="py-3 px-4 font-bold text-[#701F35]">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#C6A15B]/20">
+                <tbody className="divide-y divide-[#A8B0BA]/20">
                   {rentalItems.map((r) => (
                     <tr key={r.id}>
                       <td className="py-3 px-4 font-semibold text-[#282321]">{r.name}</td>
@@ -448,7 +448,7 @@ export function AdminDashboardPage() {
 
       {/* Tab 5: MANAGE CATERING */}
       {adminTab === 'catering' && (
-        <div className="bg-white p-6 rounded-3xl border border-[#C6A15B]/30 space-y-4 shadow-sm">
+        <div className="bg-white p-6 rounded-3xl border border-[#A8B0BA]/30 space-y-4 shadow-sm">
           <h3 className="font-royal text-lg font-bold text-[#701F35]">
             Catering Packages from Atlas ({cateringPackages.length})
           </h3>
@@ -456,10 +456,10 @@ export function AdminDashboardPage() {
             {cateringPackages.map((c) => (
               <div
                 key={c.id}
-                className="p-4 rounded-xl border border-[#C6A15B]/25 bg-[#FAF7F2] flex items-center justify-between"
+                className="p-4 rounded-xl border border-[#A8B0BA]/25 bg-[#FAF7F2] flex items-center justify-between"
               >
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-[#C6A15B]">{c.cuisine}</span>
+                  <span className="text-[10px] uppercase font-bold text-[#A8B0BA]">{c.cuisine}</span>
                   <h4 className="text-sm font-bold text-[#282321]">{c.title}</h4>
                   <span className="text-xs font-bold text-[#701F35]">₹{c.pricePerPerson} / plate</span>
                   <span className="text-[10px] text-[#574F4A] block">Min Guests: {c.minGuests}</span>
@@ -475,17 +475,17 @@ export function AdminDashboardPage() {
 
       {/* Tab 6: MANAGE GALLERY */}
       {adminTab === 'gallery' && (
-        <div className="bg-white p-6 rounded-3xl border border-[#C6A15B]/30 space-y-4 shadow-sm">
+        <div className="bg-white p-6 rounded-3xl border border-[#A8B0BA]/30 space-y-4 shadow-sm">
           <h3 className="font-royal text-lg font-bold text-[#701F35]">
             Decor Showcase Portfolio from Atlas ({galleryItems.length})
           </h3>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {galleryItems.map((g) => (
-              <div key={g.id} className="rounded-xl overflow-hidden border border-[#C6A15B]/30 space-y-1.5 p-2 bg-[#FAF7F2]">
+              <div key={g.id} className="rounded-xl overflow-hidden border border-[#A8B0BA]/30 space-y-1.5 p-2 bg-[#FAF7F2]">
                 <div className="h-28 rounded-lg overflow-hidden bg-stone-900">
                   <img src={g.image} alt={g.title} className="w-full h-full object-cover" />
                 </div>
-                <span className="text-[9px] uppercase font-bold text-[#C6A15B] block">{g.category}</span>
+                <span className="text-[9px] uppercase font-bold text-[#A8B0BA] block">{g.category}</span>
                 <h5 className="text-xs font-bold text-[#282321] truncate">{g.title}</h5>
                 <span className="text-[10px] text-[#574F4A] block truncate">{g.location}</span>
               </div>
@@ -496,19 +496,19 @@ export function AdminDashboardPage() {
 
       {/* Tab 7: CUSTOMERS */}
       {adminTab === 'customers' && (
-        <div className="bg-white p-6 rounded-3xl border border-[#C6A15B]/30 space-y-4 shadow-sm">
+        <div className="bg-white p-6 rounded-3xl border border-[#A8B0BA]/30 space-y-4 shadow-sm">
           <h3 className="font-royal text-lg font-bold text-[#701F35]">
             Live Booking Customers ({customersList.length})
           </h3>
           {customersList.length === 0 ? (
-            <div className="p-10 text-center text-xs text-[#574F4A] bg-[#FAF7F2] rounded-2xl border border-[#C6A15B]/20">
+            <div className="p-10 text-center text-xs text-[#574F4A] bg-[#FAF7F2] rounded-2xl border border-[#A8B0BA]/20">
               No customers yet. Customer rows are automatically derived from live Atlas bookings.
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-[#C6A15B]/30 bg-[#FAF7F2]">
+                  <tr className="border-b border-[#A8B0BA]/30 bg-[#FAF7F2]">
                     <th className="py-3 px-4 font-bold text-[#701F35]">Customer Name</th>
                     <th className="py-3 px-4 font-bold text-[#701F35]">Phone</th>
                     <th className="py-3 px-4 font-bold text-[#701F35]">City / Venue</th>
@@ -517,7 +517,7 @@ export function AdminDashboardPage() {
                     <th className="py-3 px-4 font-bold text-[#701F35]">Total Value</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#C6A15B]/20">
+                <tbody className="divide-y divide-[#A8B0BA]/20">
                   {customersList.map((c, idx) => (
                     <tr key={idx}>
                       <td className="py-3 px-4 font-bold text-[#282321]">{c.name}</td>

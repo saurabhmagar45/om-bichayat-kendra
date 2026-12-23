@@ -20,10 +20,10 @@ export function OmNamahShivaya({ className = '', glow = true }) {
       <defs>
         {/* Shimmering 24K Royal Gold Gradient */}
         <linearGradient id="shivayaGold" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#FFF5DE" />
-          <stop offset="30%" stopColor="#DFBF7E" />
-          <stop offset="70%" stopColor="#C6A15B" />
-          <stop offset="100%" stopColor="#E6C88A" />
+          <stop offset="0%" stopColor="#F1F4F7" />
+          <stop offset="30%" stopColor="#D1D6DD" />
+          <stop offset="70%" stopColor="#A8B0BA" />
+          <stop offset="100%" stopColor="#D5DAE2" />
         </linearGradient>
 
         {/* Sacred Vermilion / Sindoor Red Gradient */}

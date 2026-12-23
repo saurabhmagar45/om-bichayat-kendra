@@ -85,10 +85,10 @@ export function ContactPage() {
               Direct assistance with date availability, rental inventory, and wedding consultations.
             </p>
           </div>
-          <div className="pt-3 border-t border-[#C6A15B]/20">
+          <div className="pt-3 border-t border-[#A8B0BA]/20">
             <a
               href={`tel:${BRAND_INFO.phone}`}
-              className="font-bold text-sm text-[#701F35] hover:text-[#C6A15B] transition-colors block"
+              className="font-bold text-sm text-[#701F35] hover:text-[#A8B0BA] transition-colors block"
             >
               {BRAND_INFO.phone}
             </a>
@@ -107,7 +107,7 @@ export function ContactPage() {
               Receive quick PDF brochures, rental catalog price sheets, and venue video tours.
             </p>
           </div>
-          <div className="pt-3 border-t border-[#C6A15B]/20">
+          <div className="pt-3 border-t border-[#A8B0BA]/20">
             <a
               href={`https://wa.me/${BRAND_INFO.whatsapp}?text=नमस्कार%20ओम%20बिछायत%20केंद्र,%20मला%20लग्नकार्य%20व%20साहित्य%20चौकशी%20करायची%20आहे.`}
               target="_blank"
@@ -131,10 +131,10 @@ export function ContactPage() {
               Send detailed RFPs, floor plans, and customized event briefs directly to our directors.
             </p>
           </div>
-          <div className="pt-3 border-t border-[#C6A15B]/20">
+          <div className="pt-3 border-t border-[#A8B0BA]/20">
             <a
               href={`mailto:${BRAND_INFO.email}`}
-              className="font-bold text-xs text-[#701F35] hover:text-[#C6A15B] transition-colors block truncate"
+              className="font-bold text-xs text-[#701F35] hover:text-[#A8B0BA] transition-colors block truncate"
             >
               {BRAND_INFO.email}
             </a>
@@ -146,9 +146,9 @@ export function ContactPage() {
       {/* Main Form & Map/Branches Section */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-20">
         {/* Form (7 cols) */}
-        <div className="lg:col-span-7 bg-white p-6 sm:p-10 rounded-3xl border border-[#C6A15B]/30 shadow-sm">
+        <div className="lg:col-span-7 bg-white p-6 sm:p-10 rounded-3xl border border-[#A8B0BA]/30 shadow-sm">
           <div className="mb-6">
-            <span className="text-xs font-bold text-[#C6A15B] uppercase tracking-wider block">
+            <span className="text-xs font-bold text-[#A8B0BA] uppercase tracking-wider block">
               Inquiry Form
             </span>
             <h3 className="font-royal text-2xl font-bold text-[#701F35]">
@@ -197,7 +197,7 @@ export function ContactPage() {
                     value={contactForm.name}
                     onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
                     placeholder="Enter your name"
-                    className="w-full px-3 py-2 rounded-xl bg-[#FAF7F2] border border-[#C6A15B]/30 text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
+                    className="w-full px-3 py-2 rounded-xl bg-[#FAF7F2] border border-[#A8B0BA]/30 text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
                   />
                 </div>
 
@@ -211,7 +211,7 @@ export function ContactPage() {
                     value={contactForm.phone}
                     onChange={(e) => setContactForm({ ...contactForm, phone: e.target.value })}
                     placeholder="Enter phone number"
-                    className="w-full px-3 py-2 rounded-xl bg-[#FAF7F2] border border-[#C6A15B]/30 text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
+                    className="w-full px-3 py-2 rounded-xl bg-[#FAF7F2] border border-[#A8B0BA]/30 text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
                   />
                 </div>
               </div>
@@ -227,7 +227,7 @@ export function ContactPage() {
                     value={contactForm.email}
                     onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
                     placeholder="Enter email address"
-                    className="w-full px-3 py-2 rounded-xl bg-[#FAF7F2] border border-[#C6A15B]/30 text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
+                    className="w-full px-3 py-2 rounded-xl bg-[#FAF7F2] border border-[#A8B0BA]/30 text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
                   />
                 </div>
 
@@ -238,7 +238,7 @@ export function ContactPage() {
                   <select
                     value={contactForm.city}
                     onChange={(e) => setContactForm({ ...contactForm, city: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-[#FAF7F2] border border-[#C6A15B]/30 text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
+                    className="w-full px-3 py-2 rounded-xl bg-[#FAF7F2] border border-[#A8B0BA]/30 text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
                   >
                     <option>Mumbai</option>
                     <option>Pune</option>
@@ -257,7 +257,7 @@ export function ContactPage() {
                   type="text"
                   value={contactForm.eventType}
                   onChange={(e) => setContactForm({ ...contactForm, eventType: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl bg-[#FAF7F2] border border-[#C6A15B]/30 text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
+                  className="w-full px-3 py-2 rounded-xl bg-[#FAF7F2] border border-[#A8B0BA]/30 text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
                 />
               </div>
 
@@ -270,7 +270,7 @@ export function ContactPage() {
                   value={contactForm.message}
                   onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
                   placeholder="Tell us about your wedding vision, venue choice, dates, or rental requirements..."
-                  className="w-full p-3 rounded-xl bg-[#FAF7F2] border border-[#C6A15B]/30 text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
+                  className="w-full p-3 rounded-xl bg-[#FAF7F2] border border-[#A8B0BA]/30 text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
                 />
               </div>
 
@@ -278,7 +278,7 @@ export function ContactPage() {
                 type="submit"
                 className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#701F35] to-[#4A1222] text-[#FAF7F2] text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 hover:shadow-lg transition-all cursor-pointer"
               >
-                <Send className="w-3.5 h-3.5 text-[#C6A15B]" />
+                <Send className="w-3.5 h-3.5 text-[#A8B0BA]" />
                 <span>Submit Inquiry to Concierge</span>
               </button>
             </form>
@@ -288,15 +288,15 @@ export function ContactPage() {
         {/* Studios & Map Placeholder (5 cols) */}
         <div className="lg:col-span-5 space-y-6">
           {/* Main Headquarters Address */}
-          <div className="p-6 bg-[#FFFDF9] rounded-3xl border border-[#C6A15B]/30 space-y-3">
-            <span className="text-[10px] font-bold text-[#C6A15B] uppercase tracking-wider block">
+          <div className="p-6 bg-[#FFFDF9] rounded-3xl border border-[#A8B0BA]/30 space-y-3">
+            <span className="text-[10px] font-bold text-[#A8B0BA] uppercase tracking-wider block">
               Flagship Design Studio
             </span>
             <h4 className="font-royal text-xl font-bold text-[#701F35]">
               चिखली, जि. बुलढाणा, महाराष्ट्र (Chikhli, Dist. Buldhana, Maharashtra)
             </h4>
             <div className="flex items-start gap-2 text-xs text-[#574F4A] leading-relaxed">
-              <MapPin className="w-4 h-4 text-[#C6A15B] shrink-0 mt-0.5" />
+              <MapPin className="w-4 h-4 text-[#A8B0BA] shrink-0 mt-0.5" />
               <span>मुख्य कार्यालय व मध्यवर्ती कोठार, चिखली (Main Office &amp; Central Warehouse)</span>
             </div>
             <div className="pt-2 text-xs text-[#574F4A]">
@@ -305,11 +305,11 @@ export function ContactPage() {
           </div>
 
           {/* Regional Branches */}
-          <div className="p-6 bg-white rounded-3xl border border-[#C6A15B]/25 space-y-3">
+          <div className="p-6 bg-white rounded-3xl border border-[#A8B0BA]/25 space-y-3">
             <h4 className="font-cinzel text-xs font-bold text-[#701F35] uppercase tracking-wider">
               Regional Experience Studios
             </h4>
-            <div className="divide-y divide-[#C6A15B]/20 text-xs">
+            <div className="divide-y divide-[#A8B0BA]/20 text-xs">
               {BRAND_INFO.branches.map((b, i) => (
                 <div key={i} className="py-2.5 flex items-center justify-between">
                   <div>
@@ -325,10 +325,10 @@ export function ContactPage() {
           </div>
 
           {/* Map Placeholder Graphic */}
-          <div className="h-48 rounded-3xl overflow-hidden border border-[#C6A15B]/30 bg-[#280A12] relative flex items-center justify-center text-center p-6 text-[#FAF7F2]">
+          <div className="h-48 rounded-3xl overflow-hidden border border-[#A8B0BA]/30 bg-[#280A12] relative flex items-center justify-center text-center p-6 text-[#FAF7F2]">
             <div className="space-y-2">
-              <MapPin className="w-8 h-8 text-[#C6A15B] mx-auto animate-bounce" />
-              <span className="font-cinzel text-sm font-bold text-[#DFBF7E] block">
+              <MapPin className="w-8 h-8 text-[#A8B0BA] mx-auto animate-bounce" />
+              <span className="font-cinzel text-sm font-bold text-[#D1D6DD] block">
                 Interactive Map &amp; Studio Directions
               </span>
               <p className="text-[10px] text-[#FAF7F2]/70 max-w-xs mx-auto">
@@ -342,7 +342,7 @@ export function ContactPage() {
       {/* Frequently Asked Questions */}
       <div className="max-w-4xl mx-auto pt-8">
         <div className="text-center mb-8">
-          <span className="text-xs font-bold text-[#C6A15B] uppercase tracking-wider block">
+          <span className="text-xs font-bold text-[#A8B0BA] uppercase tracking-wider block">
             Common Inquiries
           </span>
           <h3 className="font-royal text-2xl sm:text-3xl font-bold text-[#701F35] mt-1">
@@ -356,7 +356,7 @@ export function ContactPage() {
             return (
               <div
                 key={idx}
-                className="bg-white rounded-2xl border border-[#C6A15B]/30 overflow-hidden transition-colors"
+                className="bg-white rounded-2xl border border-[#A8B0BA]/30 overflow-hidden transition-colors"
               >
                 <button
                   onClick={() => setActiveFaq(isOpen ? -1 : idx)}
@@ -364,13 +364,13 @@ export function ContactPage() {
                 >
                   <span>{faq.q}</span>
                   {isOpen ? (
-                    <ChevronUp className="w-4 h-4 text-[#C6A15B] shrink-0" />
+                    <ChevronUp className="w-4 h-4 text-[#A8B0BA] shrink-0" />
                   ) : (
-                    <ChevronDown className="w-4 h-4 text-[#C6A15B] shrink-0" />
+                    <ChevronDown className="w-4 h-4 text-[#A8B0BA] shrink-0" />
                   )}
                 </button>
                 {isOpen && (
-                  <div className="px-5 pb-5 text-xs text-[#574F4A] leading-relaxed border-t border-[#C6A15B]/20 pt-3">
+                  <div className="px-5 pb-5 text-xs text-[#574F4A] leading-relaxed border-t border-[#A8B0BA]/20 pt-3">
                     {faq.a}
                   </div>
                 )}

@@ -37,7 +37,7 @@ export function ServicesPage() {
             className={`px-3.5 py-1.5 sm:px-5 sm:py-2 rounded-full text-[11px] sm:text-xs font-semibold tracking-wider transition-all cursor-pointer ${
               selectedFilter === opt
                 ? 'bg-[#701F35] text-[#FAF7F2] shadow-md border border-[#701F35]'
-                : 'bg-white text-[#282321] border border-[#C6A15B]/30 hover:border-[#701F35]'
+                : 'bg-white text-[#282321] border border-[#A8B0BA]/30 hover:border-[#701F35]'
             }`}
           >
             {opt}
@@ -63,11 +63,11 @@ export function ServicesPage() {
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-black/70 to-transparent" />
-              <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#701F35]/90 text-[#FAF7F2] text-[10px] font-bold border border-[#C6A15B]/40">
+              <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#701F35]/90 text-[#FAF7F2] text-[10px] font-bold border border-[#A8B0BA]/40">
                 {service.category}
               </span>
               {service.popular && (
-                <span className="absolute bottom-3 left-3 px-2 py-0.5 rounded-md bg-[#C6A15B] text-[#701F35] text-[10px] font-bold">
+                <span className="absolute bottom-3 left-3 px-2 py-0.5 rounded-md bg-[#A8B0BA] text-[#701F35] text-[10px] font-bold">
                   Signature
                 </span>
               )}
@@ -87,7 +87,7 @@ export function ServicesPage() {
                 <div className="space-y-1.5">
                   {service.features.slice(0, 3).map((f, i) => (
                     <div key={i} className="flex items-center gap-1.5 text-xs text-[#282321]">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#C6A15B] shrink-0" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#A8B0BA] shrink-0" />
                       <span className="truncate">{f}</span>
                     </div>
                   ))}
@@ -95,7 +95,7 @@ export function ServicesPage() {
               </div>
 
               {/* Action */}
-              <div className="pt-3 sm:pt-4 border-t border-[#C6A15B]/25 flex items-center justify-end">
+              <div className="pt-3 sm:pt-4 border-t border-[#A8B0BA]/25 flex items-center justify-end">
                 <button
                   onClick={() => setActiveServiceDetail(service)}
                   className="w-full sm:w-auto justify-center px-4 py-2.5 sm:py-2 rounded-xl bg-[#701F35] hover:bg-[#8C2743] text-[#FAF7F2] text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer shadow-xs"
@@ -110,7 +110,7 @@ export function ServicesPage() {
       </div>
 
       {/* Bottom Consultation Strip */}
-      <div className="mt-16 p-8 bg-[#FFFDF9] rounded-2xl border border-[#C6A15B]/30 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
+      <div className="mt-16 p-8 bg-[#FFFDF9] rounded-2xl border border-[#A8B0BA]/30 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
         <div className="space-y-1 text-center md:text-left">
           <h4 className="font-royal text-xl font-bold text-[#701F35]">
             Need a Bespoke Combination of Services?
@@ -125,7 +125,7 @@ export function ServicesPage() {
             href={`tel:${BRAND_INFO.phone}`}
             className="px-5 py-2.5 rounded-xl border border-[#701F35] text-[#701F35] text-xs font-semibold hover:bg-[#701F35]/10 flex items-center gap-2"
           >
-            <PhoneCall className="w-3.5 h-3.5 text-[#C6A15B]" />
+            <PhoneCall className="w-3.5 h-3.5 text-[#A8B0BA]" />
             <span>Call Concierge</span>
           </a>
           <button

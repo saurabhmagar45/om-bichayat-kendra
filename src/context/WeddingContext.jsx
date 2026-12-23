@@ -201,7 +201,7 @@ export function WeddingProvider({ children }) {
           particleCount: 120,
           spread: 80,
           origin: { y: 0.6 },
-          colors: ['#701F35', '#C6A15B', '#DFBF7E', '#FFFDF9']
+          colors: ['#701F35', '#A8B0BA', '#D1D6DD', '#FFFDF9']
         });
       } catch {}
 

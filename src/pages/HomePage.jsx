@@ -70,7 +70,7 @@ export function HomePage() {
         <div className="absolute top-0 left-0 right-0 h-16 sm:h-20 bg-gradient-to-b from-[#FAF7F2] via-[#FAF7F2]/30 to-transparent z-10 pointer-events-none" />
 
         {/* Floating Decorative Gold Sparkles / Ring Accents */}
-        <div className="absolute top-1/4 left-10 w-72 h-72 rounded-full bg-[#C6A15B]/10 blur-3xl pointer-events-none" />
+        <div className="absolute top-1/4 left-10 w-72 h-72 rounded-full bg-[#A8B0BA]/10 blur-3xl pointer-events-none" />
         <div className="absolute bottom-1/3 right-10 w-96 h-96 rounded-full bg-[#701F35]/25 blur-3xl pointer-events-none" />
 
         {/* HIGH-GRAPHIC SACRED VEDIC SWASTIK IN BACKGROUND WITH TRANSPARENCY */}
@@ -105,11 +105,11 @@ export function HomePage() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
-            className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 py-1.5 sm:px-5 sm:py-2 rounded-full border border-[#DFBF7E]/50 bg-[#380E1B]/80 backdrop-blur-md text-[#DFBF7E] text-[10px] sm:text-xs font-semibold tracking-wider sm:tracking-widest uppercase mb-4 sm:mb-6 shadow-lg shadow-black/25"
+            className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 py-1.5 sm:px-5 sm:py-2 rounded-full border border-[#D1D6DD]/50 bg-[#380E1B]/80 backdrop-blur-md text-[#D1D6DD] text-[10px] sm:text-xs font-semibold tracking-wider sm:tracking-widest uppercase mb-4 sm:mb-6 shadow-lg shadow-black/25"
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#C6A15B]" />
+            <Sparkles className="w-3.5 h-3.5 text-[#A8B0BA]" />
             <span>ओम बिछायत केंद्र • OM BICHAYAT KENDRA</span>
-            <Sparkles className="w-3.5 h-3.5 text-[#C6A15B]" />
+            <Sparkles className="w-3.5 h-3.5 text-[#A8B0BA]" />
           </motion.div>
 
           {/* Master Heading */}
@@ -150,9 +150,9 @@ export function HomePage() {
 
             <Link
               to="/booking"
-              className="w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl bg-[#FAF7F2]/10 hover:bg-[#FAF7F2]/20 text-[#FAF7F2] border border-[#DFBF7E]/50 backdrop-blur-md text-xs sm:text-sm uppercase tracking-wider font-semibold transition-all flex items-center justify-center gap-2 shadow-lg"
+              className="w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl bg-[#FAF7F2]/10 hover:bg-[#FAF7F2]/20 text-[#FAF7F2] border border-[#D1D6DD]/50 backdrop-blur-md text-xs sm:text-sm uppercase tracking-wider font-semibold transition-all flex items-center justify-center gap-2 shadow-lg"
             >
-              <CalendarCheck className="w-4 h-4 text-[#C6A15B]" />
+              <CalendarCheck className="w-4 h-4 text-[#A8B0BA]" />
               <span>Plan Your Wedding</span>
             </Link>
           </motion.div>
@@ -162,11 +162,11 @@ export function HomePage() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.6 }}
-            className="mt-10 sm:mt-16 pt-6 sm:pt-8 border-t border-[#DFBF7E]/30 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6 text-[#FAF7F2]"
+            className="mt-10 sm:mt-16 pt-6 sm:pt-8 border-t border-[#D1D6DD]/30 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6 text-[#FAF7F2]"
           >
             {BRAND_INFO.stats.map((stat, idx) => (
               <div key={idx} className="text-center p-2 rounded-xl bg-black/15 sm:bg-transparent">
-                <span className="block font-cinzel text-2xl sm:text-3xl md:text-4xl font-bold text-[#DFBF7E] drop-shadow-sm">
+                <span className="block font-cinzel text-2xl sm:text-3xl md:text-4xl font-bold text-[#D1D6DD] drop-shadow-sm">
                   {stat.value}
                 </span>
                 <span className="block text-[11px] sm:text-xs md:text-sm text-[#FAF7F2]/85 font-medium mt-1 leading-snug">
@@ -208,11 +208,11 @@ export function HomePage() {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                <span className="absolute bottom-3 left-3 text-xs uppercase font-bold text-[#C6A15B] tracking-wider drop-shadow">
+                <span className="absolute bottom-3 left-3 text-xs uppercase font-bold text-[#A8B0BA] tracking-wider drop-shadow">
                   {service.category}
                 </span>
                 {service.popular && (
-                  <span className="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-[#701F35] text-[#FAF7F2] text-[10px] font-bold border border-[#C6A15B]/40 shadow-xs">
+                  <span className="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-[#701F35] text-[#FAF7F2] text-[10px] font-bold border border-[#A8B0BA]/40 shadow-xs">
                     High Demand
                   </span>
                 )}
@@ -228,10 +228,10 @@ export function HomePage() {
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-[#C6A15B]/20 flex items-center justify-end">
+                <div className="pt-3 border-t border-[#A8B0BA]/20 flex items-center justify-end">
                   <button
                     onClick={() => setActiveServiceDetail(service)}
-                    className="w-full sm:w-auto justify-center px-4 py-2 sm:py-1.5 rounded-lg border border-[#C6A15B]/50 text-xs font-semibold text-[#701F35] hover:bg-[#701F35] hover:text-[#FAF7F2] transition-colors cursor-pointer flex items-center gap-1"
+                    className="w-full sm:w-auto justify-center px-4 py-2 sm:py-1.5 rounded-lg border border-[#A8B0BA]/50 text-xs font-semibold text-[#701F35] hover:bg-[#701F35] hover:text-[#FAF7F2] transition-colors cursor-pointer flex items-center gap-1"
                   >
                     <span>View Details</span>
                     <ChevronRight className="w-3.5 h-3.5" />
@@ -292,7 +292,7 @@ export function HomePage() {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
-                <span className="absolute bottom-3 left-3 px-2.5 py-0.5 rounded-full bg-[#701F35]/90 text-[#DFBF7E] text-[10px] font-bold border border-[#C6A15B]/40">
+                <span className="absolute bottom-3 left-3 px-2.5 py-0.5 rounded-full bg-[#701F35]/90 text-[#D1D6DD] text-[10px] font-bold border border-[#A8B0BA]/40">
                   {item.category}
                 </span>
               </div>
@@ -307,7 +307,7 @@ export function HomePage() {
                   </p>
                 </div>
 
-                <div className="pt-2.5 border-t border-[#C6A15B]/20 flex items-center justify-between text-[11px] text-[#574F4A]">
+                <div className="pt-2.5 border-t border-[#A8B0BA]/20 flex items-center justify-between text-[11px] text-[#574F4A]">
                   <span>{item.guestCapacity}</span>
                   <span className="inline-flex items-center gap-1 font-semibold text-[#701F35]">
                     <Eye className="w-3.5 h-3.5" />
@@ -331,7 +331,7 @@ export function HomePage() {
       </section>
 
       {/* 3. FEATURED DECORATIONS WITH TAB FILTER */}
-      <section className="py-12 sm:py-20 bg-[#F5EFEB] border-y border-[#C6A15B]/20">
+      <section className="py-12 sm:py-20 bg-[#F5EFEB] border-y border-[#A8B0BA]/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeader
             badge="पारंपारिक विवाह दालन"
@@ -348,7 +348,7 @@ export function HomePage() {
                 className={`px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-[11px] sm:text-xs font-semibold tracking-wide transition-all cursor-pointer ${
                   activeDecorTab === tab
                     ? 'bg-[#701F35] text-[#FAF7F2] shadow-md border border-[#701F35]'
-                    : 'bg-white text-[#282321] border border-[#C6A15B]/30 hover:border-[#701F35]'
+                    : 'bg-white text-[#282321] border border-[#A8B0BA]/30 hover:border-[#701F35]'
                 }`}
               >
                 {tab}
@@ -379,7 +379,7 @@ export function HomePage() {
 
                     {/* Top Action Pills */}
                     <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
-                      <span className="px-2.5 py-1 rounded-full bg-[#701F35]/85 text-[#FAF7F2] text-[10px] font-semibold tracking-wide border border-[#C6A15B]/30">
+                      <span className="px-2.5 py-1 rounded-full bg-[#701F35]/85 text-[#FAF7F2] text-[10px] font-semibold tracking-wide border border-[#A8B0BA]/30">
                         {item.category}
                       </span>
                       <button
@@ -405,14 +405,14 @@ export function HomePage() {
                           {item.title}
                         </h4>
                         <p className="text-[11px] text-[#FAF7F2]/80 flex items-center gap-1 mt-0.5">
-                          <MapPin className="w-3 h-3 text-[#C6A15B]" />
+                          <MapPin className="w-3 h-3 text-[#A8B0BA]" />
                           <span>{item.location}</span>
                         </p>
                       </div>
 
                       <button
                         onClick={() => setActiveLightboxImage(item)}
-                        className="p-2 rounded-full bg-[#C6A15B] text-[#701F35] hover:bg-[#DFBF7E] transition-colors cursor-pointer shadow-lg"
+                        className="p-2 rounded-full bg-[#A8B0BA] text-[#701F35] hover:bg-[#D1D6DD] transition-colors cursor-pointer shadow-lg"
                         title="View Full Showcase"
                       >
                         <Eye className="w-4 h-4" />
@@ -462,14 +462,14 @@ export function HomePage() {
                     className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                   />
                 ) : (
-                  <div className="w-full h-full bg-gradient-to-br from-[#701F35] to-[#4A1222] flex flex-col items-center justify-center text-[#DFBF7E] p-4 text-center">
+                  <div className="w-full h-full bg-gradient-to-br from-[#701F35] to-[#4A1222] flex flex-col items-center justify-center text-[#D1D6DD] p-4 text-center">
                     <UtensilsCrossed className="w-10 h-10 mb-2 opacity-85" />
                     <span className="text-[11px] font-semibold tracking-wide text-[#FAF7F2]/90">
                       {prod.category}
                     </span>
                   </div>
                 )}
-                <span className="absolute top-3 left-3 px-2 py-0.5 rounded-full bg-white/90 text-[#701F35] text-[10px] font-bold border border-[#C6A15B]/30">
+                <span className="absolute top-3 left-3 px-2 py-0.5 rounded-full bg-white/90 text-[#701F35] text-[10px] font-bold border border-[#A8B0BA]/30">
                   {prod.category}
                 </span>
                 <span className="absolute bottom-3 right-3 px-2 py-0.5 rounded-md bg-[#282321]/80 text-[#FAF7F2] text-[10px]">
@@ -485,12 +485,12 @@ export function HomePage() {
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-[#C6A15B]/20">
+                <div className="pt-3 border-t border-[#A8B0BA]/20">
                   <a
                     href="tel:9881392562"
                     className="w-full py-2.5 rounded-lg bg-[#701F35] hover:bg-[#8C2743] text-[#FAF7F2] text-xs font-semibold flex items-center justify-center gap-1.5 transition-all shadow-xs"
                   >
-                    <Phone className="w-3.5 h-3.5 text-[#C6A15B]" />
+                    <Phone className="w-3.5 h-3.5 text-[#A8B0BA]" />
                     <span>चौकशी: 9881392562</span>
                   </a>
                 </div>
@@ -511,7 +511,7 @@ export function HomePage() {
       </section>
 
       {/* 5. POPULAR CATERING PACKAGES SPOTLIGHT */}
-      <section className="py-12 sm:py-20 bg-[#FAF7F2] border-t border-[#C6A15B]/25">
+      <section className="py-12 sm:py-20 bg-[#FAF7F2] border-t border-[#A8B0BA]/25">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeader
             badge="अस्सल मराठमोळी चव"
@@ -536,11 +536,11 @@ export function HomePage() {
                     className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                  <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#701F35] text-[#FAF7F2] text-[10px] font-bold border border-[#C6A15B]/30">
+                  <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#701F35] text-[#FAF7F2] text-[10px] font-bold border border-[#A8B0BA]/30">
                     {pkg.cuisine}
                   </span>
                   <div className="absolute bottom-3 left-4 right-4 text-white">
-                    <span className="inline-block text-xs font-bold text-[#DFBF7E] bg-black/50 px-3 py-1 rounded-full backdrop-blur-xs border border-[#C6A15B]/40">
+                    <span className="inline-block text-xs font-bold text-[#D1D6DD] bg-black/50 px-3 py-1 rounded-full backdrop-blur-xs border border-[#A8B0BA]/40">
                       शाही मेनू
                     </span>
                   </div>
@@ -556,26 +556,26 @@ export function HomePage() {
                     </p>
 
                     {pkg.assignedChef && (
-                      <div className="flex items-center gap-1.5 text-xs text-[#701F35] font-semibold mb-3 bg-[#FAF7F2] p-2 rounded-lg border border-[#C6A15B]/20">
-                        <ChefHat className="w-3.5 h-3.5 text-[#C6A15B] shrink-0" />
+                      <div className="flex items-center gap-1.5 text-xs text-[#701F35] font-semibold mb-3 bg-[#FAF7F2] p-2 rounded-lg border border-[#A8B0BA]/20">
+                        <ChefHat className="w-3.5 h-3.5 text-[#A8B0BA] shrink-0" />
                         <span className="truncate">मुख्य आचारी: {pkg.assignedChef.name}</span>
                       </div>
                     )}
 
                     <div className="space-y-1.5 text-xs">
-                      <span className="text-[10px] uppercase font-bold text-[#C6A15B] tracking-wider block">
+                      <span className="text-[10px] uppercase font-bold text-[#A8B0BA] tracking-wider block">
                         Signature Highlights:
                       </span>
                       {pkg.highlights.map((h, i) => (
                         <div key={i} className="flex items-center gap-1.5 text-[#282321]">
-                          <CheckCircle className="w-3.5 h-3.5 text-[#C6A15B] shrink-0" />
+                          <CheckCircle className="w-3.5 h-3.5 text-[#A8B0BA] shrink-0" />
                           <span>{h}</span>
                         </div>
                       ))}
                     </div>
                   </div>
 
-                  <div className="pt-4 border-t border-[#C6A15B]/20 flex gap-2">
+                  <div className="pt-4 border-t border-[#A8B0BA]/20 flex gap-2">
                     <button
                       onClick={() => setActiveMenuPackage(pkg)}
                       className="flex-1 py-2.5 rounded-xl border border-[#701F35] text-[#701F35] text-xs font-semibold hover:bg-[#701F35] hover:text-[#FAF7F2] transition-colors cursor-pointer"
@@ -600,7 +600,7 @@ export function HomePage() {
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#701F35] text-[#FAF7F2] font-semibold text-xs uppercase tracking-wider hover:bg-[#8C2743] transition-all"
             >
               <span>सर्व केटरिंग पॅकेजेस व मुख्य आचारी (महाराज) संघ पहा</span>
-              <ChefHat className="w-4 h-4 text-[#C6A15B]" />
+              <ChefHat className="w-4 h-4 text-[#A8B0BA]" />
             </Link>
           </div>
         </div>
@@ -637,7 +637,7 @@ export function HomePage() {
                   />
                 </div>
                 <div>
-                  <span className="text-[10px] text-[#C6A15B] font-bold uppercase tracking-wider block">
+                  <span className="text-[10px] text-[#A8B0BA] font-bold uppercase tracking-wider block">
                     {item.location} • {item.category}
                   </span>
                   <h4 className="font-royal text-lg sm:text-xl font-bold text-[#FAF7F2] mt-1">
@@ -672,7 +672,7 @@ export function HomePage() {
               className="luxury-card rounded-2xl p-5 sm:p-7 flex flex-col justify-between space-y-5 sm:space-y-6 relative"
             >
               <div className="space-y-3 sm:space-y-4">
-                <div className="flex items-center gap-1 text-[#C6A15B]">
+                <div className="flex items-center gap-1 text-[#A8B0BA]">
                   {[...Array(t.rating)].map((_, i) => (
                     <Star key={i} className="w-4 h-4 fill-current" />
                   ))}
@@ -683,11 +683,11 @@ export function HomePage() {
                 </p>
               </div>
 
-              <div className="flex items-center gap-3 pt-4 border-t border-[#C6A15B]/20">
+              <div className="flex items-center gap-3 pt-4 border-t border-[#A8B0BA]/20">
                 <img
                   src={t.image}
                   alt={t.couple}
-                  className="w-10 h-10 sm:w-12 sm:h-12 rounded-full object-cover border-2 border-[#C6A15B]"
+                  className="w-10 h-10 sm:w-12 sm:h-12 rounded-full object-cover border-2 border-[#A8B0BA]"
                 />
                 <div>
                   <h4 className="text-xs sm:text-sm font-bold text-[#701F35]">{t.couple}</h4>
@@ -701,11 +701,11 @@ export function HomePage() {
 
       {/* 8. GRAND CALL TO ACTION BANNER */}
       <section className="pb-12 sm:pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-gradient-to-r from-[#701F35] via-[#4A1222] to-[#380E1B] text-[#FAF7F2] p-6 sm:p-14 border border-[#C6A15B]/50 shadow-2xl">
-          <div className="absolute top-0 right-0 -mr-16 -mt-16 w-80 h-80 rounded-full bg-[#C6A15B]/15 blur-3xl pointer-events-none" />
+        <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-gradient-to-r from-[#701F35] via-[#4A1222] to-[#380E1B] text-[#FAF7F2] p-6 sm:p-14 border border-[#A8B0BA]/50 shadow-2xl">
+          <div className="absolute top-0 right-0 -mr-16 -mt-16 w-80 h-80 rounded-full bg-[#A8B0BA]/15 blur-3xl pointer-events-none" />
 
           <div className="relative z-10 max-w-2xl space-y-4 sm:space-y-6">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF7F2]/10 text-[#C6A15B] text-[10px] sm:text-xs font-semibold tracking-wider uppercase border border-[#C6A15B]/30">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF7F2]/10 text-[#A8B0BA] text-[10px] sm:text-xs font-semibold tracking-wider uppercase border border-[#A8B0BA]/30">
               <Sparkles className="w-3.5 h-3.5" />
               विवाह तारखांची आगाऊ नोंदणी सुरू (२०२६ – २०२७)
             </span>
@@ -727,7 +727,7 @@ export function HomePage() {
               </Link>
               <Link
                 to="/contact"
-                className="px-6 py-3.5 rounded-xl border border-[#DFBF7E]/60 text-[#FAF7F2] hover:bg-[#FAF7F2]/10 text-xs uppercase tracking-wider font-semibold text-center transition-all"
+                className="px-6 py-3.5 rounded-xl border border-[#D1D6DD]/60 text-[#FAF7F2] hover:bg-[#FAF7F2]/10 text-xs uppercase tracking-wider font-semibold text-center transition-all"
               >
                 Contact Concierge Desk
               </Link>

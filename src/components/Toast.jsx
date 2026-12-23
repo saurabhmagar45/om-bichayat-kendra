@@ -14,19 +14,19 @@ export function Toast() {
           key={toast.id}
           className={`pointer-events-auto flex items-start gap-3 p-4 rounded-xl shadow-xl border backdrop-blur-md transition-all duration-300 animate-in slide-in-from-bottom-5 ${
             toast.type === 'success'
-              ? 'bg-[#701F35] text-[#FAF7F2] border-[#C6A15B]/50'
+              ? 'bg-[#701F35] text-[#FAF7F2] border-[#A8B0BA]/50'
               : toast.type === 'error'
               ? 'bg-rose-900 text-white border-rose-700'
-              : 'bg-[#4A1222] text-[#FAF7F2] border-[#C6A15B]/40'
+              : 'bg-[#4A1222] text-[#FAF7F2] border-[#A8B0BA]/40'
           }`}
         >
           <div className="shrink-0 mt-0.5">
             {toast.type === 'success' ? (
-              <CheckCircle2 className="w-4 h-4 text-[#C6A15B]" />
+              <CheckCircle2 className="w-4 h-4 text-[#A8B0BA]" />
             ) : toast.type === 'error' ? (
               <AlertCircle className="w-4 h-4 text-rose-300" />
             ) : (
-              <Info className="w-4 h-4 text-[#C6A15B]" />
+              <Info className="w-4 h-4 text-[#A8B0BA]" />
             )}
           </div>
           <div className="flex-1 text-xs font-medium leading-relaxed">{toast.message}</div>

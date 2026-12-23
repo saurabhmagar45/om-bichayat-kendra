@@ -45,31 +45,31 @@ export function RentalsPage() {
       />
 
       {/* Trust Badges Banner */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4 mb-8 sm:mb-10 p-3 sm:p-5 bg-[#FFFDF9] rounded-2xl border border-[#C6A15B]/25 text-center">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4 mb-8 sm:mb-10 p-3 sm:p-5 bg-[#FFFDF9] rounded-2xl border border-[#A8B0BA]/25 text-center">
         <div className="space-y-1">
-          <ShieldCheck className="w-5 h-5 text-[#C6A15B] mx-auto" />
+          <ShieldCheck className="w-5 h-5 text-[#A8B0BA] mx-auto" />
           <span className="block text-xs font-bold text-[#701F35]">100% Food-Grade &amp; Sanitized</span>
           <span className="block text-[10px] text-[#574F4A]">Steam-cleaned before every dispatch</span>
         </div>
         <div className="space-y-1">
-          <Sparkles className="w-5 h-5 text-[#C6A15B] mx-auto" />
+          <Sparkles className="w-5 h-5 text-[#A8B0BA] mx-auto" />
           <span className="block text-xs font-bold text-[#701F35]">Authentic Brass &amp; Copper</span>
           <span className="block text-[10px] text-[#574F4A]">Real kalai-coated traditional vessels</span>
         </div>
         <div className="space-y-1">
-          <RotateCcw className="w-5 h-5 text-[#C6A15B] mx-auto" />
+          <RotateCcw className="w-5 h-5 text-[#A8B0BA] mx-auto" />
           <span className="block text-xs font-bold text-[#701F35]">Refundable Security Deposit</span>
           <span className="block text-[10px] text-[#574F4A]">Instant return post event inspection</span>
         </div>
         <div className="space-y-1">
-          <ShoppingBag className="w-5 h-5 text-[#C6A15B] mx-auto" />
+          <ShoppingBag className="w-5 h-5 text-[#A8B0BA] mx-auto" />
           <span className="block text-xs font-bold text-[#701F35]">Logistics &amp; Onsite Setup</span>
           <span className="block text-[10px] text-[#574F4A]">Delivered directly to your venue</span>
         </div>
       </div>
 
       {/* Control Panel: Search & Filters */}
-      <div className="bg-white p-5 rounded-2xl border border-[#C6A15B]/30 mb-8 shadow-sm space-y-4">
+      <div className="bg-white p-5 rounded-2xl border border-[#A8B0BA]/30 mb-8 shadow-sm space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
           {/* Search Input (8 cols) */}
           <div className="md:col-span-8 relative">
@@ -79,17 +79,17 @@ export function RentalsPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="भांडी, तांबे, पितळ, प्लेट्स किंवा साहित्याचे नाव शोधा..."
-              className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-[#FAF7F2] border border-[#C6A15B]/30 text-xs text-[#282321] placeholder-[#574F4A]/60 focus:outline-none focus:border-[#701F35]"
+              className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-[#FAF7F2] border border-[#A8B0BA]/30 text-xs text-[#282321] placeholder-[#574F4A]/60 focus:outline-none focus:border-[#701F35]"
             />
           </div>
 
           {/* Sort Selector (4 cols) */}
           <div className="md:col-span-4 flex items-center justify-end gap-2">
-            <SlidersHorizontal className="w-4 h-4 text-[#C6A15B]" />
+            <SlidersHorizontal className="w-4 h-4 text-[#A8B0BA]" />
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="px-3 py-2.5 rounded-xl bg-[#FAF7F2] border border-[#C6A15B]/30 text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
+              className="px-3 py-2.5 rounded-xl bg-[#FAF7F2] border border-[#A8B0BA]/30 text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
             >
               <option value="popular">उपलब्धतेनुसार (Most Available)</option>
               <option value="name">नावानुसार (A to Z)</option>
@@ -98,7 +98,7 @@ export function RentalsPage() {
         </div>
 
         {/* Category Pills (Horizontal Scrollable) */}
-        <div className="pt-2 border-t border-[#C6A15B]/20 flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+        <div className="pt-2 border-t border-[#A8B0BA]/20 flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
           {rentalCategories.map((cat) => (
             <button
               key={cat}
@@ -106,7 +106,7 @@ export function RentalsPage() {
               className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                 selectedCategory === cat
                   ? 'bg-[#701F35] text-[#FAF7F2] shadow-xs'
-                  : 'bg-[#FAF7F2] text-[#282321] border border-[#C6A15B]/30 hover:bg-[#C6A15B]/15'
+                  : 'bg-[#FAF7F2] text-[#282321] border border-[#A8B0BA]/30 hover:bg-[#A8B0BA]/15'
               }`}
             >
               {cat}
@@ -125,11 +125,11 @@ export function RentalsPage() {
 
       {/* Products Grid */}
       {isLoadingContent ? (
-        <div className="p-16 text-center bg-white rounded-2xl border border-[#C6A15B]/30 text-sm text-[#574F4A]">
+        <div className="p-16 text-center bg-white rounded-2xl border border-[#A8B0BA]/30 text-sm text-[#574F4A]">
           Loading live inventory from MongoDB Atlas...
         </div>
       ) : filteredProducts.length === 0 ? (
-        <div className="p-16 text-center bg-white rounded-2xl border border-[#C6A15B]/30 space-y-3">
+        <div className="p-16 text-center bg-white rounded-2xl border border-[#A8B0BA]/30 space-y-3">
           <p className="text-sm font-bold text-[#701F35]">No rental equipment matches your filters</p>
           <p className="text-xs text-[#574F4A]">Try adjusting your search keywords or selecting another category.</p>
           <button
@@ -167,7 +167,7 @@ export function RentalsPage() {
                     }}
                     className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                   />
-                  <span className="absolute top-3 left-3 px-2 py-0.5 rounded-full bg-white/95 text-[#701F35] text-[10px] font-bold border border-[#C6A15B]/30 shadow-xs">
+                  <span className="absolute top-3 left-3 px-2 py-0.5 rounded-full bg-white/95 text-[#701F35] text-[10px] font-bold border border-[#A8B0BA]/30 shadow-xs">
                     {prod.category}
                   </span>
                   <span className="absolute bottom-3 right-3 px-2 py-0.5 rounded-md bg-[#282321]/80 text-[#FAF7F2] text-[10px]">
@@ -193,12 +193,12 @@ export function RentalsPage() {
                     )}
                   </div>
 
-                  <div className="pt-3 border-t border-[#C6A15B]/20">
+                  <div className="pt-3 border-t border-[#A8B0BA]/20">
                     <a
                       href="tel:9881392562"
                       className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#701F35] to-[#4A1222] text-[#FAF7F2] text-xs font-semibold flex items-center justify-center gap-2 hover:shadow-md transition-all cursor-pointer"
                     >
-                      <Phone className="w-3.5 h-3.5 text-[#C6A15B]" />
+                      <Phone className="w-3.5 h-3.5 text-[#A8B0BA]" />
                       <span>चौकशी व बुकिंग: 9881392562</span>
                     </a>
                   </div>
