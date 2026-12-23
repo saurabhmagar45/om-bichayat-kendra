@@ -105,13 +105,13 @@ export function CustomerDashboardPage() {
   return (
     <div className="py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto font-sans">
       {/* Top Welcome Card */}
-      <div className="bg-gradient-to-r from-[#701F35] via-[#4A1222] to-[#380E1B] text-[#FAF7F2] rounded-3xl p-6 sm:p-8 mb-8 border border-[#A8B0BA]/30 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div className="bg-gradient-to-r from-[#701F35] via-[#4A1222] to-[#380E1B] text-[#FAF7F2] rounded-3xl p-6 sm:p-8 mb-8 border border-[#C6A15B]/30 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div className="flex items-center gap-4">
-          <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#D1D6DD] to-[#A8B0BA] text-[#701F35] font-cinzel font-bold text-2xl flex items-center justify-center border-2 border-[#FAF7F2] shadow-md">
+          <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#DFBF7E] to-[#C6A15B] text-[#701F35] font-cinzel font-bold text-2xl flex items-center justify-center border-2 border-[#FAF7F2] shadow-md">
             {(profile.name || 'G')[0].toUpperCase()}
           </div>
           <div>
-            <span className="text-[10px] text-[#D1D6DD] font-bold uppercase tracking-widest block">
+            <span className="text-[10px] text-[#DFBF7E] font-bold uppercase tracking-widest block">
               Royal Member Concierge
             </span>
             <h2 className="font-royal text-2xl sm:text-3xl font-bold">
@@ -136,7 +136,7 @@ export function CustomerDashboardPage() {
       </div>
 
       {/* Tabs Bar */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-2 mb-8 border-b border-[#A8B0BA]/25 scrollbar-none">
+      <div className="flex items-center gap-2 overflow-x-auto pb-2 mb-8 border-b border-[#C6A15B]/25 scrollbar-none">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
@@ -147,15 +147,15 @@ export function CustomerDashboardPage() {
               className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                 isActive
                   ? 'bg-[#701F35] text-[#FAF7F2] shadow-sm'
-                  : 'bg-white text-[#282321] border border-[#A8B0BA]/25 hover:border-[#701F35]'
+                  : 'bg-white text-[#282321] border border-[#C6A15B]/25 hover:border-[#701F35]'
               }`}
             >
-              <Icon className={`w-4 h-4 ${isActive ? 'text-[#A8B0BA]' : 'text-[#574F4A]'}`} />
+              <Icon className={`w-4 h-4 ${isActive ? 'text-[#C6A15B]' : 'text-[#574F4A]'}`} />
               <span>{tab.label}</span>
               {typeof tab.badge === 'number' && tab.badge > 0 && (
                 <span
                   className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
-                    isActive ? 'bg-[#A8B0BA] text-[#701F35]' : 'bg-[#701F35] text-[#FAF7F2]'
+                    isActive ? 'bg-[#C6A15B] text-[#701F35]' : 'bg-[#701F35] text-[#FAF7F2]'
                   }`}
                 >
                   {tab.badge}
@@ -178,7 +178,7 @@ export function CustomerDashboardPage() {
             </div>
 
             {bookings.length === 0 ? (
-              <div className="p-12 text-center bg-white rounded-2xl border border-[#A8B0BA]/30">
+              <div className="p-12 text-center bg-white rounded-2xl border border-[#C6A15B]/30">
                 <p className="text-sm font-semibold text-[#701F35]">No bookings found</p>
                 <Link
                   to="/booking"
@@ -195,7 +195,7 @@ export function CustomerDashboardPage() {
                     className="luxury-card rounded-2xl p-6 bg-white space-y-4 flex flex-col justify-between"
                   >
                     <div className="space-y-3">
-                      <div className="flex items-center justify-between border-b border-[#A8B0BA]/20 pb-3">
+                      <div className="flex items-center justify-between border-b border-[#C6A15B]/20 pb-3">
                         <div>
                           <span className="font-mono text-xs font-bold text-[#701F35]">
                             {b.id}
@@ -221,15 +221,15 @@ export function CustomerDashboardPage() {
 
                       <div className="space-y-1.5 text-xs text-[#574F4A]">
                         <div className="flex items-center gap-2">
-                          <CalendarCheck className="w-3.5 h-3.5 text-[#A8B0BA]" />
+                          <CalendarCheck className="w-3.5 h-3.5 text-[#C6A15B]" />
                           <span>Event Date: <strong>{b.eventDate}</strong></span>
                         </div>
                         <div className="flex items-center gap-2">
-                          <MapPin className="w-3.5 h-3.5 text-[#A8B0BA]" />
+                          <MapPin className="w-3.5 h-3.5 text-[#C6A15B]" />
                           <span>Venue: {b.venue}</span>
                         </div>
                         <div className="flex items-center gap-2">
-                          <Sparkles className="w-3.5 h-3.5 text-[#A8B0BA]" />
+                          <Sparkles className="w-3.5 h-3.5 text-[#C6A15B]" />
                           <span>Package / Scope: {b.packageSelected}</span>
                         </div>
                       </div>
@@ -240,7 +240,7 @@ export function CustomerDashboardPage() {
                           {b.services.map((s, i) => (
                             <span
                               key={i}
-                              className="text-[10px] px-2 py-0.5 rounded-md bg-[#FAF7F2] text-[#701F35] border border-[#A8B0BA]/25 font-medium"
+                              className="text-[10px] px-2 py-0.5 rounded-md bg-[#FAF7F2] text-[#701F35] border border-[#C6A15B]/25 font-medium"
                             >
                               {s}
                             </span>
@@ -249,10 +249,10 @@ export function CustomerDashboardPage() {
                       )}
                     </div>
 
-                    <div className="pt-4 border-t border-[#A8B0BA]/20 flex items-center justify-between">
+                    <div className="pt-4 border-t border-[#C6A15B]/20 flex items-center justify-between">
                       <div>
                         <span className="text-[10px] text-[#574F4A] block">कोटेशन स्थिती</span>
-                        <span className="text-xs font-bold text-[#701F35] bg-[#701F35]/5 px-2.5 py-1 rounded-full border border-[#A8B0BA]/30 inline-block mt-0.5">
+                        <span className="text-xs font-bold text-[#701F35] bg-[#701F35]/5 px-2.5 py-1 rounded-full border border-[#C6A15B]/30 inline-block mt-0.5">
                           दर मंजूर (Quote Approved)
                         </span>
                       </div>
@@ -288,7 +288,7 @@ export function CustomerDashboardPage() {
             </div>
 
             {rentalCart.length === 0 ? (
-              <div className="p-12 text-center bg-white rounded-2xl border border-[#A8B0BA]/30 space-y-3">
+              <div className="p-12 text-center bg-white rounded-2xl border border-[#C6A15B]/30 space-y-3">
                 <p className="text-sm font-semibold text-[#701F35]">Your rental cart is empty</p>
                 <p className="text-xs text-[#574F4A]">
                   Reserve chafing dishes, brass thalis, dinner plates, and furniture for your event.
@@ -306,16 +306,16 @@ export function CustomerDashboardPage() {
                   {rentalCart.map((item) => (
                     <div
                       key={item.id}
-                      className="p-4 bg-white rounded-2xl border border-[#A8B0BA]/25 flex items-center justify-between gap-4"
+                      className="p-4 bg-white rounded-2xl border border-[#C6A15B]/25 flex items-center justify-between gap-4"
                     >
                       <div className="flex items-center gap-4">
                         <img
                           src={item.image}
                           alt={item.name}
-                          className="w-16 h-16 rounded-xl object-cover border border-[#A8B0BA]/20"
+                          className="w-16 h-16 rounded-xl object-cover border border-[#C6A15B]/20"
                         />
                         <div>
-                          <span className="text-[10px] uppercase font-bold text-[#A8B0BA]">
+                          <span className="text-[10px] uppercase font-bold text-[#C6A15B]">
                             {item.category}
                           </span>
                           <h4 className="text-sm font-bold text-[#282321]">{item.name}</h4>
@@ -323,7 +323,7 @@ export function CustomerDashboardPage() {
                       </div>
 
                       <div className="flex items-center gap-4">
-                        <div className="flex items-center border border-[#A8B0BA]/40 rounded-lg bg-[#FAF7F2]">
+                        <div className="flex items-center border border-[#C6A15B]/40 rounded-lg bg-[#FAF7F2]">
                           <button
                             onClick={() => updateRentalCartQty(item.id, item.quantity - 10)}
                             className="px-2 py-1 text-xs text-[#701F35] cursor-pointer"
@@ -356,11 +356,11 @@ export function CustomerDashboardPage() {
                   ))}
                 </div>
 
-                <div className="lg:col-span-4 p-6 bg-[#FFFDF9] rounded-2xl border border-[#A8B0BA]/30 space-y-4">
+                <div className="lg:col-span-4 p-6 bg-[#FFFDF9] rounded-2xl border border-[#C6A15B]/30 space-y-4">
                   <h4 className="font-royal text-lg font-bold text-[#701F35]">
                     कोटेशन सारांश (Quote Summary)
                   </h4>
-                  <div className="space-y-2 text-xs border-b border-[#A8B0BA]/20 pb-4">
+                  <div className="space-y-2 text-xs border-b border-[#C6A15B]/20 pb-4">
                     <div className="flex justify-between text-[#574F4A]">
                       <span>साहित्याचे प्रकार:</span>
                       <strong>{rentalCart.length} प्रकार</strong>
@@ -389,9 +389,9 @@ export function CustomerDashboardPage() {
 
         {/* 3. BOOKING TRACKER STEPPER */}
         {activeTab === 'status' && (
-          <div className="bg-white p-8 rounded-3xl border border-[#A8B0BA]/30 space-y-8">
+          <div className="bg-white p-8 rounded-3xl border border-[#C6A15B]/30 space-y-8">
             <div>
-              <span className="text-xs font-bold text-[#A8B0BA] uppercase tracking-wider block">
+              <span className="text-xs font-bold text-[#C6A15B] uppercase tracking-wider block">
                 Live Progression
               </span>
               <h3 className="font-royal text-2xl font-bold text-[#701F35]">
@@ -448,8 +448,8 @@ export function CustomerDashboardPage() {
                       s.done
                         ? 'bg-emerald-50 border-emerald-300'
                         : s.current
-                        ? 'bg-[#701F35] text-[#FAF7F2] border-[#A8B0BA] shadow-md'
-                        : 'bg-[#FAF7F2] border-[#A8B0BA]/20 text-stone-400'
+                        ? 'bg-[#701F35] text-[#FAF7F2] border-[#C6A15B] shadow-md'
+                        : 'bg-[#FAF7F2] border-[#C6A15B]/20 text-stone-400'
                     }`}
                   >
                     <div
@@ -457,7 +457,7 @@ export function CustomerDashboardPage() {
                         s.done
                           ? 'bg-emerald-600 text-white'
                           : s.current
-                          ? 'bg-[#A8B0BA] text-[#701F35]'
+                          ? 'bg-[#C6A15B] text-[#701F35]'
                           : 'bg-stone-200 text-stone-600'
                       }`}
                     >
@@ -473,7 +473,7 @@ export function CustomerDashboardPage() {
                 ))}
               </div>
             ) : (
-              <div className="p-8 rounded-2xl border border-[#A8B0BA]/20 bg-[#FAF7F2] text-center space-y-3">
+              <div className="p-8 rounded-2xl border border-[#C6A15B]/20 bg-[#FAF7F2] text-center space-y-3">
                 <p className="text-xs text-[#574F4A]">
                   Once you submit a booking, live status updates from our team will appear here.
                 </p>
@@ -487,7 +487,7 @@ export function CustomerDashboardPage() {
               </div>
             )}
 
-            <div className="p-4 bg-[#FFFDF9] rounded-2xl border border-[#A8B0BA]/30 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div className="p-4 bg-[#FFFDF9] rounded-2xl border border-[#C6A15B]/30 flex flex-wrap items-center justify-between gap-3 text-xs">
               <span className="text-[#574F4A]">
                 {BRAND_INFO.name} Support Desk: <strong>{BRAND_INFO.phone}</strong>
               </span>
@@ -509,7 +509,7 @@ export function CustomerDashboardPage() {
             </h3>
 
             {wishlistedItems.length === 0 ? (
-              <div className="p-12 text-center bg-white rounded-2xl border border-[#A8B0BA]/30">
+              <div className="p-12 text-center bg-white rounded-2xl border border-[#C6A15B]/30">
                 <p className="text-sm font-semibold text-[#701F35]">Your wishlist is empty</p>
                 <p className="text-xs text-[#574F4A]">
                   Click the heart icon on any gallery photo, catering package, or rental product to save it here.
@@ -552,7 +552,7 @@ export function CustomerDashboardPage() {
 
         {/* 5. PAYMENT HISTORY */}
         {activeTab === 'payments' && (
-          <div className="bg-white p-6 sm:p-8 rounded-3xl border border-[#A8B0BA]/30 space-y-6 shadow-sm">
+          <div className="bg-white p-6 sm:p-8 rounded-3xl border border-[#C6A15B]/30 space-y-6 shadow-sm">
             <div className="flex items-center justify-between">
               <h3 className="font-royal text-xl font-bold text-[#701F35]">
                 Payment Receipts &amp; Invoices (UI Only)
@@ -562,7 +562,7 @@ export function CustomerDashboardPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-[#A8B0BA]/30 bg-[#FAF7F2]">
+                  <tr className="border-b border-[#C6A15B]/30 bg-[#FAF7F2]">
                     <th className="py-3 px-4 font-bold text-[#701F35]">Transaction ID</th>
                     <th className="py-3 px-4 font-bold text-[#701F35]">Date</th>
                     <th className="py-3 px-4 font-bold text-[#701F35]">Description</th>
@@ -572,7 +572,7 @@ export function CustomerDashboardPage() {
                     <th className="py-3 px-4 font-bold text-[#701F35] text-right">Receipt</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#A8B0BA]/20">
+                <tbody className="divide-y divide-[#C6A15B]/20">
                   {paymentHistory.map((p) => (
                     <tr key={p.id}>
                       <td className="py-3 px-4 font-mono font-bold text-[#701F35]">{p.id}</td>
@@ -590,7 +590,7 @@ export function CustomerDashboardPage() {
                       <td className="py-3 px-4 text-right">
                         <button
                           onClick={() => handleDownloadInvoice(p.id)}
-                          className="inline-flex items-center gap-1 text-[#701F35] hover:text-[#A8B0BA] font-semibold cursor-pointer"
+                          className="inline-flex items-center gap-1 text-[#701F35] hover:text-[#C6A15B] font-semibold cursor-pointer"
                         >
                           <Download className="w-3.5 h-3.5" />
                           <span>PDF</span>
@@ -606,11 +606,11 @@ export function CustomerDashboardPage() {
 
         {/* 6. NOTIFICATIONS */}
         {activeTab === 'notifications' && (
-          <div className="bg-white p-6 sm:p-8 rounded-3xl border border-[#A8B0BA]/30 space-y-4 shadow-sm">
+          <div className="bg-white p-6 sm:p-8 rounded-3xl border border-[#C6A15B]/30 space-y-4 shadow-sm">
             <h3 className="font-royal text-xl font-bold text-[#701F35]">
               Concierge Alerts &amp; Updates
             </h3>
-            <div className="divide-y divide-[#A8B0BA]/20">
+            <div className="divide-y divide-[#C6A15B]/20">
               {notifications.map((n) => (
                 <div key={n.id} className="py-4 flex items-start gap-4">
                   <div
@@ -633,8 +633,8 @@ export function CustomerDashboardPage() {
 
         {/* 7. PROFILE */}
         {activeTab === 'profile' && (
-          <div className="bg-white p-6 sm:p-10 rounded-3xl border border-[#A8B0BA]/30 space-y-6 shadow-sm max-w-2xl">
-            <div className="flex items-center justify-between border-b border-[#A8B0BA]/20 pb-4">
+          <div className="bg-white p-6 sm:p-10 rounded-3xl border border-[#C6A15B]/30 space-y-6 shadow-sm max-w-2xl">
+            <div className="flex items-center justify-between border-b border-[#C6A15B]/20 pb-4">
               <div>
                 <h3 className="font-royal text-xl font-bold text-[#701F35]">Client Profile</h3>
                 <p className="text-xs text-[#574F4A]">Personal and auspicious wedding preferences</p>
@@ -663,7 +663,7 @@ export function CustomerDashboardPage() {
                     disabled={!isEditingProfile}
                     value={profile.name}
                     onChange={(e) => setProfile({ ...profile, name: e.target.value })}
-                    className="w-full p-2.5 rounded-xl border border-[#A8B0BA]/30 bg-[#FAF7F2] font-semibold text-[#282321]"
+                    className="w-full p-2.5 rounded-xl border border-[#C6A15B]/30 bg-[#FAF7F2] font-semibold text-[#282321]"
                   />
                 </div>
                 <div>
@@ -672,7 +672,7 @@ export function CustomerDashboardPage() {
                     disabled={!isEditingProfile}
                     value={profile.partnerName}
                     onChange={(e) => setProfile({ ...profile, partnerName: e.target.value })}
-                    className="w-full p-2.5 rounded-xl border border-[#A8B0BA]/30 bg-[#FAF7F2] font-semibold text-[#282321]"
+                    className="w-full p-2.5 rounded-xl border border-[#C6A15B]/30 bg-[#FAF7F2] font-semibold text-[#282321]"
                   />
                 </div>
               </div>
@@ -684,7 +684,7 @@ export function CustomerDashboardPage() {
                     disabled={!isEditingProfile}
                     value={profile.phone}
                     onChange={(e) => setProfile({ ...profile, phone: e.target.value })}
-                    className="w-full p-2.5 rounded-xl border border-[#A8B0BA]/30 bg-[#FAF7F2] font-semibold text-[#282321]"
+                    className="w-full p-2.5 rounded-xl border border-[#C6A15B]/30 bg-[#FAF7F2] font-semibold text-[#282321]"
                   />
                 </div>
                 <div>
@@ -693,7 +693,7 @@ export function CustomerDashboardPage() {
                     disabled={!isEditingProfile}
                     value={profile.email}
                     onChange={(e) => setProfile({ ...profile, email: e.target.value })}
-                    className="w-full p-2.5 rounded-xl border border-[#A8B0BA]/30 bg-[#FAF7F2] font-semibold text-[#282321]"
+                    className="w-full p-2.5 rounded-xl border border-[#C6A15B]/30 bg-[#FAF7F2] font-semibold text-[#282321]"
                   />
                 </div>
               </div>
@@ -704,7 +704,7 @@ export function CustomerDashboardPage() {
                   disabled={!isEditingProfile}
                   value={profile.weddingVenue}
                   onChange={(e) => setProfile({ ...profile, weddingVenue: e.target.value })}
-                  className="w-full p-2.5 rounded-xl border border-[#A8B0BA]/30 bg-[#FAF7F2] font-semibold text-[#282321]"
+                  className="w-full p-2.5 rounded-xl border border-[#C6A15B]/30 bg-[#FAF7F2] font-semibold text-[#282321]"
                 />
               </div>
             </div>

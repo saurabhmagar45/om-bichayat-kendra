@@ -28,7 +28,7 @@ export function App() {
     <Router>
       <WeddingProvider>
         <ScrollToTop />
-        <div className="min-h-screen bg-[#FAF7F2] text-[#282321] relative flex flex-col font-sans selection:bg-[#A8B0BA] selection:text-[#701F35]">
+        <div className="min-h-screen bg-[#FAF7F2] text-[#282321] relative flex flex-col font-sans selection:bg-[#C6A15B] selection:text-[#701F35]">
           {/* Sticky Luxury Navbar */}
           <Navbar />
 

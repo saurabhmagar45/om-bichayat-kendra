@@ -160,14 +160,14 @@ export function BookingPage() {
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="max-w-2xl mx-auto bg-white rounded-3xl border-2 border-[#A8B0BA] p-8 sm:p-12 text-center shadow-2xl space-y-6"
+          className="max-w-2xl mx-auto bg-white rounded-3xl border-2 border-[#C6A15B] p-8 sm:p-12 text-center shadow-2xl space-y-6"
         >
           <div className="w-20 h-20 mx-auto rounded-full bg-[#701F35]/10 text-[#701F35] flex items-center justify-center">
             <CheckCircle2 className="w-12 h-12" />
           </div>
 
           <div className="space-y-2">
-            <span className="text-xs font-bold text-[#A8B0BA] tracking-widest uppercase">
+            <span className="text-xs font-bold text-[#C6A15B] tracking-widest uppercase">
               Booking Request Received
             </span>
             <h3 className="font-royal text-3xl font-bold text-[#701F35]">
@@ -175,27 +175,27 @@ export function BookingPage() {
             </h3>
             <p className="text-sm text-[#574F4A] leading-relaxed max-w-md mx-auto">
               Your celebration request has been registered under VIP Reference Code{' '}
-              <strong className="text-[#701F35] font-mono text-base px-2 py-0.5 rounded bg-[#FAF7F2] border border-[#A8B0BA]/30">
+              <strong className="text-[#701F35] font-mono text-base px-2 py-0.5 rounded bg-[#FAF7F2] border border-[#C6A15B]/30">
                 {submittedBooking.id}
               </strong>
               .
             </p>
           </div>
 
-          <div className="p-5 bg-[#FAF7F2] rounded-2xl border border-[#A8B0BA]/30 text-left text-xs space-y-2.5">
-            <div className="flex justify-between border-b border-[#A8B0BA]/20 pb-1.5">
+          <div className="p-5 bg-[#FAF7F2] rounded-2xl border border-[#C6A15B]/30 text-left text-xs space-y-2.5">
+            <div className="flex justify-between border-b border-[#C6A15B]/20 pb-1.5">
               <span className="text-[#574F4A]">Event Type:</span>
               <span className="font-semibold text-[#282321]">{submittedBooking.eventType}</span>
             </div>
-            <div className="flex justify-between border-b border-[#A8B0BA]/20 pb-1.5">
+            <div className="flex justify-between border-b border-[#C6A15B]/20 pb-1.5">
               <span className="text-[#574F4A]">Scheduled Date:</span>
               <span className="font-semibold text-[#282321]">{submittedBooking.eventDate}</span>
             </div>
-            <div className="flex justify-between border-b border-[#A8B0BA]/20 pb-1.5">
+            <div className="flex justify-between border-b border-[#C6A15B]/20 pb-1.5">
               <span className="text-[#574F4A]">Venue / City:</span>
               <span className="font-semibold text-[#282321]">{submittedBooking.venue}</span>
             </div>
-            <div className="flex justify-between border-b border-[#A8B0BA]/20 pb-1.5">
+            <div className="flex justify-between border-b border-[#C6A15B]/20 pb-1.5">
               <span className="text-[#574F4A]">Expected Guests:</span>
               <span className="font-semibold text-[#282321]">{submittedBooking.guestCount} Guests</span>
             </div>
@@ -231,7 +231,7 @@ export function BookingPage() {
                   additionalRequirements: ''
                 });
               }}
-              className="w-full sm:w-auto px-6 py-3 rounded-xl border border-[#A8B0BA]/50 text-xs font-semibold text-[#574F4A] hover:bg-stone-50 cursor-pointer"
+              className="w-full sm:w-auto px-6 py-3 rounded-xl border border-[#C6A15B]/50 text-xs font-semibold text-[#574F4A] hover:bg-stone-50 cursor-pointer"
             >
               Submit Another Request
             </button>
@@ -241,7 +241,7 @@ export function BookingPage() {
         /* Main Booking Form Grid */
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Form Column (8 cols) */}
-          <div className="lg:col-span-8 bg-white rounded-2xl sm:rounded-3xl border border-[#A8B0BA]/30 p-4 sm:p-10 shadow-sm">
+          <div className="lg:col-span-8 bg-white rounded-2xl sm:rounded-3xl border border-[#C6A15B]/30 p-4 sm:p-10 shadow-sm">
             <form onSubmit={handleSubmit} className="space-y-6">
               {submitError && (
                 <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-900 text-xs space-y-3">
@@ -260,7 +260,7 @@ export function BookingPage() {
               )}
               {/* Section 1: Contact Details */}
               <div>
-                <h4 className="font-cinzel text-sm font-bold text-[#701F35] uppercase tracking-wider mb-4 pb-2 border-b border-[#A8B0BA]/20 flex items-center gap-2">
+                <h4 className="font-cinzel text-sm font-bold text-[#701F35] uppercase tracking-wider mb-4 pb-2 border-b border-[#C6A15B]/20 flex items-center gap-2">
                   <span>1. Contact Details</span>
                 </h4>
 
@@ -277,7 +277,7 @@ export function BookingPage() {
                         setFormData({ ...formData, customerName: e.target.value })
                       }
                       placeholder="Enter your full name"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-[#A8B0BA]/30 bg-[#FAF7F2] text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-[#C6A15B]/30 bg-[#FAF7F2] text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
                     />
                   </div>
 
@@ -293,7 +293,7 @@ export function BookingPage() {
                         setFormData({ ...formData, phone: e.target.value })
                       }
                       placeholder="Enter phone number"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-[#A8B0BA]/30 bg-[#FAF7F2] text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-[#C6A15B]/30 bg-[#FAF7F2] text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
                     />
                   </div>
 
@@ -309,7 +309,7 @@ export function BookingPage() {
                         setFormData({ ...formData, email: e.target.value })
                       }
                       placeholder="Enter email address"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-[#A8B0BA]/30 bg-[#FAF7F2] text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-[#C6A15B]/30 bg-[#FAF7F2] text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
                     />
                   </div>
                 </div>
@@ -317,7 +317,7 @@ export function BookingPage() {
 
               {/* Section 2: Event Details */}
               <div>
-                <h4 className="font-cinzel text-sm font-bold text-[#701F35] uppercase tracking-wider mb-4 pb-2 border-b border-[#A8B0BA]/20 flex items-center gap-2">
+                <h4 className="font-cinzel text-sm font-bold text-[#701F35] uppercase tracking-wider mb-4 pb-2 border-b border-[#C6A15B]/20 flex items-center gap-2">
                   <span>2. Event Specifications</span>
                 </h4>
 
@@ -331,7 +331,7 @@ export function BookingPage() {
                       onChange={(e) =>
                         setFormData({ ...formData, eventType: e.target.value })
                       }
-                      className="w-full px-3 py-2.5 rounded-xl border border-[#A8B0BA]/30 bg-[#FAF7F2] text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
+                      className="w-full px-3 py-2.5 rounded-xl border border-[#C6A15B]/30 bg-[#FAF7F2] text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
                     >
                       {eventTypes.map((et) => (
                         <option key={et} value={et}>
@@ -351,7 +351,7 @@ export function BookingPage() {
                       onChange={(e) =>
                         setFormData({ ...formData, eventDate: e.target.value })
                       }
-                      className="w-full px-3 py-2.5 rounded-xl border border-[#A8B0BA]/30 bg-[#FAF7F2] text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
+                      className="w-full px-3 py-2.5 rounded-xl border border-[#C6A15B]/30 bg-[#FAF7F2] text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
                     />
                   </div>
 
@@ -364,7 +364,7 @@ export function BookingPage() {
                       onChange={(e) =>
                         setFormData({ ...formData, eventLocation: e.target.value })
                       }
-                      className="w-full px-3 py-2.5 rounded-xl border border-[#A8B0BA]/30 bg-[#FAF7F2] text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
+                      className="w-full px-3 py-2.5 rounded-xl border border-[#C6A15B]/30 bg-[#FAF7F2] text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
                     >
                       {cityOptions.map((c) => (
                         <option key={c} value={c}>
@@ -377,7 +377,7 @@ export function BookingPage() {
 
                 {/* Guest Count Slider & Budget */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
-                  <div className="p-3 bg-[#FAF7F2] rounded-xl border border-[#A8B0BA]/25">
+                  <div className="p-3 bg-[#FAF7F2] rounded-xl border border-[#C6A15B]/25">
                     <div className="flex justify-between text-xs mb-1">
                       <span className="font-semibold text-[#282321]">Expected Guest Count:</span>
                       <strong className="text-[#701F35]">{formData.expectedGuests} Guests</strong>
@@ -398,7 +398,7 @@ export function BookingPage() {
                     />
                   </div>
 
-                  <div className="p-3 bg-[#FAF7F2] rounded-xl border border-[#A8B0BA]/25">
+                  <div className="p-3 bg-[#FAF7F2] rounded-xl border border-[#C6A15B]/25">
                     <label className="block text-xs font-semibold text-[#282321] mb-1">
                       Estimated Event Budget
                     </label>
@@ -407,7 +407,7 @@ export function BookingPage() {
                       onChange={(e) =>
                         setFormData({ ...formData, estimatedBudget: e.target.value })
                       }
-                      className="w-full px-2 py-1 rounded-lg border border-[#A8B0BA]/30 bg-white text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
+                      className="w-full px-2 py-1 rounded-lg border border-[#C6A15B]/30 bg-white text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
                     >
                       {budgetTiers.map((b) => (
                         <option key={b} value={b}>
@@ -421,7 +421,7 @@ export function BookingPage() {
 
               {/* Section 3: Required Services Multi-Select */}
               <div>
-                <h4 className="font-cinzel text-sm font-bold text-[#701F35] uppercase tracking-wider mb-3 pb-2 border-b border-[#A8B0BA]/20">
+                <h4 className="font-cinzel text-sm font-bold text-[#701F35] uppercase tracking-wider mb-3 pb-2 border-b border-[#C6A15B]/20">
                   <span>3. Required Services &amp; Inclusions *</span>
                 </h4>
 
@@ -436,11 +436,11 @@ export function BookingPage() {
                         className={`p-3 rounded-xl border text-left text-xs font-medium transition-all cursor-pointer flex flex-col justify-between min-h-[70px] ${
                           isSelected
                             ? 'bg-[#701F35] text-[#FAF7F2] border-[#701F35] shadow-xs'
-                            : 'bg-[#FAF7F2] text-[#282321] border-[#A8B0BA]/30 hover:border-[#701F35]'
+                            : 'bg-[#FAF7F2] text-[#282321] border-[#C6A15B]/30 hover:border-[#701F35]'
                         }`}
                       >
                         <span className="leading-tight">{srv}</span>
-                        <span className={`text-[10px] self-end mt-1 ${isSelected ? 'text-[#D1D6DD]' : 'text-stone-400'}`}>
+                        <span className={`text-[10px] self-end mt-1 ${isSelected ? 'text-[#DFBF7E]' : 'text-stone-400'}`}>
                           {isSelected ? '✓ Included' : '+ Select'}
                         </span>
                       </button>
@@ -461,7 +461,7 @@ export function BookingPage() {
                     setFormData({ ...formData, additionalRequirements: e.target.value })
                   }
                   placeholder="Share details about your preferred mandap aesthetics, dietary preferences (Jain, Halal, Pure Veg), artist entries, or specific auspicious Muhurat timings..."
-                  className="w-full p-3 rounded-xl border border-[#A8B0BA]/30 bg-[#FAF7F2] text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
+                  className="w-full p-3 rounded-xl border border-[#C6A15B]/30 bg-[#FAF7F2] text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
                 />
               </div>
 
@@ -472,7 +472,7 @@ export function BookingPage() {
                   disabled={isSubmitting}
                   className="w-full py-4 rounded-xl bg-gradient-to-r from-[#701F35] via-[#5C1D2E] to-[#4A1222] text-[#FAF7F2] font-bold text-xs uppercase tracking-widest flex items-center justify-center gap-2 shadow-xl hover:shadow-[#701F35]/30 transition-all cursor-pointer"
                 >
-                  <Sparkles className="w-4 h-4 text-[#A8B0BA]" />
+                  <Sparkles className="w-4 h-4 text-[#C6A15B]" />
                   <span>
                     {isSubmitting ? 'Registering Booking Request...' : 'Submit Booking Request'}
                   </span>
@@ -486,8 +486,8 @@ export function BookingPage() {
 
           {/* Right Summary Column (4 cols) */}
           <div className="lg:col-span-4 space-y-6">
-            <div className="p-6 bg-[#FFFDF9] rounded-3xl border border-[#A8B0BA]/35 shadow-sm space-y-5">
-              <span className="text-[10px] font-bold text-[#A8B0BA] uppercase tracking-wider block">
+            <div className="p-6 bg-[#FFFDF9] rounded-3xl border border-[#C6A15B]/35 shadow-sm space-y-5">
+              <span className="text-[10px] font-bold text-[#C6A15B] uppercase tracking-wider block">
                 Preliminary Summary
               </span>
 
@@ -495,7 +495,7 @@ export function BookingPage() {
                 {formData.packageSelected || 'Custom Selection'}
               </h4>
 
-              <div className="space-y-2 text-xs text-[#574F4A] border-t border-[#A8B0BA]/20 pt-3">
+              <div className="space-y-2 text-xs text-[#574F4A] border-t border-[#C6A15B]/20 pt-3">
                 <div className="flex justify-between">
                   <span>Guest Estimate:</span>
                   <strong className="text-[#282321]">{formData.expectedGuests} Guests</strong>
@@ -513,9 +513,9 @@ export function BookingPage() {
               </div>
 
               {/* Approximate Estimate Calculation */}
-              <div className="p-4 bg-white rounded-2xl border border-[#A8B0BA]/20 space-y-2 text-xs">
+              <div className="p-4 bg-white rounded-2xl border border-[#C6A15B]/20 space-y-2 text-xs">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-[#574F4A] flex items-center gap-1">
-                  <Calculator className="w-3.5 h-3.5 text-[#A8B0BA]" />
+                  <Calculator className="w-3.5 h-3.5 text-[#C6A15B]" />
                   <span>Estimated Total Range:</span>
                 </span>
                 <p className="text-xl font-black text-[#701F35]">
@@ -526,13 +526,13 @@ export function BookingPage() {
                 </p>
               </div>
 
-              <div className="space-y-2 pt-2 border-t border-[#A8B0BA]/20 text-xs text-[#574F4A]">
+              <div className="space-y-2 pt-2 border-t border-[#C6A15B]/20 text-xs text-[#574F4A]">
                 <div className="flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-[#A8B0BA] shrink-0" />
+                  <ShieldCheck className="w-4 h-4 text-[#C6A15B] shrink-0" />
                   <span>Dedicated Senior Wedding Director Assigned</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#A8B0BA] shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-[#C6A15B] shrink-0" />
                   <span>Complimentary 3D Theme Visualizer Included</span>
                 </div>
               </div>

@@ -87,11 +87,11 @@ export function RentalCartDrawer() {
       />
 
       <div className="fixed inset-y-0 right-0 max-w-full flex pl-0 sm:pl-10">
-        <div className="w-screen max-w-full sm:max-w-md bg-[#FAF7F2] shadow-2xl flex flex-col border-l border-[#A8B0BA]/30">
+        <div className="w-screen max-w-full sm:max-w-md bg-[#FAF7F2] shadow-2xl flex flex-col border-l border-[#C6A15B]/30">
           {/* Header */}
-          <div className="px-5 py-4 bg-[#701F35] text-[#FAF7F2] flex items-center justify-between border-b border-[#A8B0BA]/30">
+          <div className="px-5 py-4 bg-[#701F35] text-[#FAF7F2] flex items-center justify-between border-b border-[#C6A15B]/30">
             <div className="flex items-center gap-2">
-              <ShoppingBag className="w-5 h-5 text-[#A8B0BA]" />
+              <ShoppingBag className="w-5 h-5 text-[#C6A15B]" />
               <h3 className="font-cinzel text-base font-bold tracking-wide">
                 Rental Cart ({cartTotalItems} units)
               </h3>
@@ -117,7 +117,7 @@ export function RentalCartDrawer() {
                 <p className="text-sm text-[#574F4A] leading-relaxed px-4">
                   Our logistics director has reserved your utensils and equipment inventory. A sanitized dispatch quote has been generated.
                 </p>
-                <div className="p-4 bg-[#FFFDF9] rounded-xl border border-[#A8B0BA]/30 text-left text-xs space-y-1.5">
+                <div className="p-4 bg-[#FFFDF9] rounded-xl border border-[#C6A15B]/30 text-left text-xs space-y-1.5">
                   <div className="flex justify-between">
                     <span className="text-[#574F4A]">Customer:</span>
                     <span className="font-semibold text-[#282321]">{customerName}</span>
@@ -140,7 +140,7 @@ export function RentalCartDrawer() {
               </div>
             ) : rentalCart.length === 0 ? (
               <div className="py-16 text-center space-y-4">
-                <div className="w-16 h-16 mx-auto rounded-full bg-[#A8B0BA]/15 text-[#A8B0BA] flex items-center justify-center">
+                <div className="w-16 h-16 mx-auto rounded-full bg-[#C6A15B]/15 text-[#C6A15B] flex items-center justify-center">
                   <ShoppingBag className="w-8 h-8" />
                 </div>
                 <h4 className="font-royal text-xl font-bold text-[#701F35]">Your Cart is Empty</h4>
@@ -161,7 +161,7 @@ export function RentalCartDrawer() {
               <>
                 {/* Cart Items List */}
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between text-xs text-[#574F4A] pb-1 border-b border-[#A8B0BA]/20">
+                  <div className="flex items-center justify-between text-xs text-[#574F4A] pb-1 border-b border-[#C6A15B]/20">
                     <span>Selected Equipment</span>
                     <button
                       onClick={clearRentalCart}
@@ -175,15 +175,15 @@ export function RentalCartDrawer() {
                   {rentalCart.map((item) => (
                     <div
                       key={item.id}
-                      className="p-3 bg-[#FFFFFF] rounded-xl border border-[#A8B0BA]/25 flex gap-3 shadow-xs"
+                      className="p-3 bg-[#FFFFFF] rounded-xl border border-[#C6A15B]/25 flex gap-3 shadow-xs"
                     >
                       <img
                         src={item.image}
                         alt={item.name}
-                        className="w-16 h-16 rounded-lg object-cover border border-[#A8B0BA]/20 shrink-0"
+                        className="w-16 h-16 rounded-lg object-cover border border-[#C6A15B]/20 shrink-0"
                       />
                       <div className="flex-1 min-w-0">
-                        <span className="text-[10px] uppercase font-bold text-[#A8B0BA] tracking-wider">
+                        <span className="text-[10px] uppercase font-bold text-[#C6A15B] tracking-wider">
                           {item.category}
                         </span>
                         <h5 className="text-xs font-semibold text-[#282321] truncate">
@@ -192,10 +192,10 @@ export function RentalCartDrawer() {
 
                         {/* Quantity Counter */}
                         <div className="flex items-center justify-between mt-2">
-                          <div className="inline-flex items-center border border-[#A8B0BA]/40 rounded-md bg-[#FAF7F2]">
+                          <div className="inline-flex items-center border border-[#C6A15B]/40 rounded-md bg-[#FAF7F2]">
                             <button
                               onClick={() => updateRentalCartQty(item.id, item.quantity - 10)}
-                              className="px-2 py-0.5 text-xs text-[#701F35] hover:bg-[#A8B0BA]/20 cursor-pointer"
+                              className="px-2 py-0.5 text-xs text-[#701F35] hover:bg-[#C6A15B]/20 cursor-pointer"
                               title="Decrease by 10"
                             >
                               <Minus className="w-3 h-3" />
@@ -205,7 +205,7 @@ export function RentalCartDrawer() {
                             </span>
                             <button
                               onClick={() => updateRentalCartQty(item.id, item.quantity + 10)}
-                              className="px-2 py-0.5 text-xs text-[#701F35] hover:bg-[#A8B0BA]/20 cursor-pointer"
+                              className="px-2 py-0.5 text-xs text-[#701F35] hover:bg-[#C6A15B]/20 cursor-pointer"
                               title="Increase by 10"
                             >
                               <Plus className="w-3 h-3" />
@@ -232,7 +232,7 @@ export function RentalCartDrawer() {
 
                 {/* Rental Event Details Form */}
                 <form onSubmit={handleRequestRentalQuote} className="pt-2 space-y-3">
-                  <div className="p-3 bg-[#FFFDF9] rounded-xl border border-[#A8B0BA]/30 space-y-2">
+                  <div className="p-3 bg-[#FFFDF9] rounded-xl border border-[#C6A15B]/30 space-y-2">
                     <span className="block text-xs font-bold text-[#701F35] uppercase tracking-wider">
                       Event &amp; Delivery Details
                     </span>
@@ -245,7 +245,7 @@ export function RentalCartDrawer() {
                         value={customerName}
                         onChange={(e) => setCustomerName(e.target.value)}
                         placeholder="Enter your name"
-                        className="w-full px-3 py-1.5 rounded-lg border border-[#A8B0BA]/30 bg-white text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
+                        className="w-full px-3 py-1.5 rounded-lg border border-[#C6A15B]/30 bg-white text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
                       />
                     </div>
 
@@ -257,7 +257,7 @@ export function RentalCartDrawer() {
                         value={customerPhone}
                         onChange={(e) => setCustomerPhone(e.target.value)}
                         placeholder="Enter phone number"
-                        className="w-full px-3 py-1.5 rounded-lg border border-[#A8B0BA]/30 bg-white text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
+                        className="w-full px-3 py-1.5 rounded-lg border border-[#C6A15B]/30 bg-white text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
                       />
                     </div>
 
@@ -268,7 +268,7 @@ export function RentalCartDrawer() {
                           type="date"
                           value={eventDate}
                           onChange={(e) => setEventDate(e.target.value)}
-                          className="w-full px-2 py-1.5 rounded-lg border border-[#A8B0BA]/30 bg-white text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
+                          className="w-full px-2 py-1.5 rounded-lg border border-[#C6A15B]/30 bg-white text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
                         />
                       </div>
                       <div>
@@ -276,7 +276,7 @@ export function RentalCartDrawer() {
                         <select
                           value={eventCity}
                           onChange={(e) => setEventCity(e.target.value)}
-                          className="w-full px-2 py-1.5 rounded-lg border border-[#A8B0BA]/30 bg-white text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
+                          className="w-full px-2 py-1.5 rounded-lg border border-[#C6A15B]/30 bg-white text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
                         >
                           <option>Mumbai</option>
                           <option>Pune</option>
@@ -289,7 +289,7 @@ export function RentalCartDrawer() {
                   </div>
 
                   {/* Quote Summary Card */}
-                  <div className="p-3.5 bg-white rounded-xl border border-[#A8B0BA]/30 space-y-2 text-xs">
+                  <div className="p-3.5 bg-white rounded-xl border border-[#C6A15B]/30 space-y-2 text-xs">
                     <div className="flex justify-between text-[#574F4A]">
                       <span>साहित्याचे प्रकार:</span>
                       <span className="font-semibold text-[#282321]">{rentalCart.length} प्रकार</span>
@@ -303,12 +303,12 @@ export function RentalCartDrawer() {
                     <div className="flex justify-between text-[#574F4A]">
                       <span className="flex items-center gap-1">
                         <span>स्वच्छता व निर्जंतुकीकरण:</span>
-                        <ShieldCheck className="w-3 h-3 text-[#A8B0BA]" />
+                        <ShieldCheck className="w-3 h-3 text-[#C6A15B]" />
                       </span>
                       <span className="text-emerald-700 font-medium">१००% मोफत व प्रमाणित</span>
                     </div>
 
-                    <div className="pt-2 border-t border-[#A8B0BA]/20 flex justify-between items-baseline font-bold text-xs">
+                    <div className="pt-2 border-t border-[#C6A15B]/20 flex justify-between items-baseline font-bold text-xs">
                       <span className="text-[#701F35]">अधिकृत दरपत्रक:</span>
                       <span className="text-[#701F35] text-xs font-semibold">
                         कोटेशनद्वारे लगेच पाठवले जाईल
@@ -322,7 +322,7 @@ export function RentalCartDrawer() {
                     className="w-full py-3 rounded-xl bg-gradient-to-r from-[#701F35] to-[#4A1222] text-[#FAF7F2] font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 hover:shadow-lg hover:shadow-[#701F35]/25 transition-all cursor-pointer"
                   >
                     <span>{isSubmitting ? 'मागणी नोंदवत आहे...' : 'अधिकृत कोटेशन मागणी पाठवा'}</span>
-                    <ArrowRight className="w-4 h-4 text-[#A8B0BA]" />
+                    <ArrowRight className="w-4 h-4 text-[#C6A15B]" />
                   </button>
                 </form>
               </>
