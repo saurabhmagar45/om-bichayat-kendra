@@ -36,7 +36,15 @@ function normalizeBookingDoc(doc) {
     notes: doc.notes || '',
     estimatedTotal: Number(doc.estimatedTotal ?? doc.total ?? 0),
     total: Number(doc.total ?? doc.estimatedTotal ?? 0),
-    paidAmount: Number(doc.paidAmount ?? 0),
+    advancePaid: Number(doc.advancePaid ?? doc.paidAmount ?? 0),
+    paidAmount: Number(doc.paidAmount ?? doc.advancePaid ?? 0),
+    balanceDue: Number(
+      doc.balanceDue ??
+        Math.max(
+          0,
+          Number(doc.total ?? doc.estimatedTotal ?? 0) - Number(doc.advancePaid ?? doc.paidAmount ?? 0)
+        )
+    ),
     status: doc.status || 'Confirmed',
     source: doc.source || 'shop-management',
     createdDate,
@@ -62,11 +70,11 @@ export default async function handler(req, res) {
       const docs = await collection
         .find(filter)
         .sort({ createdAt: -1, _id: -1 })
-        .limit(200)
         .toArray();
 
       return res.status(200).json({
         ok: true,
+        totalCount: docs.length,
         bookings: docs.map(normalizeBookingDoc)
       });
     }

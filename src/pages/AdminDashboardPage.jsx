@@ -11,7 +11,9 @@ import {
   Pencil,
   Check,
   X,
-  Trash2
+  Trash2,
+  Eye,
+  EyeOff
 } from 'lucide-react';
 import { useWedding } from '../context/WeddingContext';
 
@@ -33,6 +35,8 @@ export function AdminDashboardPage() {
   } = useWedding();
   const [adminTab, setAdminTab] = useState('bookings');
   const [searchBooking, setSearchBooking] = useState('');
+  const [statusFilter, setStatusFilter] = useState('All');
+  const [expandedBookingId, setExpandedBookingId] = useState(null);
   const [editingAmountId, setEditingAmountId] = useState(null);
   const [customAmountInput, setCustomAmountInput] = useState('');
   const [savingAmountId, setSavingAmountId] = useState(null);
@@ -122,14 +126,27 @@ export function AdminDashboardPage() {
   };
 
   const filteredBookings = bookingsList.filter((b) => {
+    const matchesStatus = statusFilter === 'All' || b.status === statusFilter;
     const q = searchBooking.toLowerCase();
-    return (
+    const matchesSearch =
+      !q ||
       (b.customer || '').toLowerCase().includes(q) ||
+      (b.phone || '').toLowerCase().includes(q) ||
+      (b.email || '').toLowerCase().includes(q) ||
       (b.id || '').toLowerCase().includes(q) ||
+      (b.eventType || '').toLowerCase().includes(q) ||
       (b.city || '').toLowerCase().includes(q) ||
-      (b.status || '').toLowerCase().includes(q)
-    );
+      (b.status || '').toLowerCase().includes(q);
+    return matchesStatus && matchesSearch;
   });
+
+  const statusCounts = useMemo(() => {
+    const counts = { All: bookingsList.length, Pending: 0, Confirmed: 0, Completed: 0, Cancelled: 0 };
+    bookingsList.forEach((b) => {
+      if (counts[b.status] !== undefined) counts[b.status] += 1;
+    });
+    return counts;
+  }, [bookingsList]);
 
   const tabs = [
     { id: 'bookings', label: 'Manage Bookings', count: bookingsList.length },
@@ -266,9 +283,9 @@ export function AdminDashboardPage() {
       {/* Tab 1: MANAGE BOOKINGS */}
       {adminTab === 'bookings' && (
         <div className="bg-white p-6 rounded-3xl border border-[#C6A15B]/30 space-y-4 shadow-sm">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <h3 className="font-royal text-lg font-bold text-[#701F35]">
-              Live Atlas Bookings ({filteredBookings.length})
+              All Live Atlas Bookings ({filteredBookings.length} of {bookingsList.length})
             </h3>
             <div className="relative w-full sm:w-64">
               <Search className="w-3.5 h-3.5 text-[#574F4A] absolute left-3 top-2.5" />
@@ -276,10 +293,28 @@ export function AdminDashboardPage() {
                 type="text"
                 value={searchBooking}
                 onChange={(e) => setSearchBooking(e.target.value)}
-                placeholder="Search booking ID, client, city..."
+                placeholder="Search ID, name, phone, event, city..."
                 className="w-full pl-8 pr-3 py-1.5 rounded-xl border border-[#C6A15B]/30 bg-[#FAF7F2] text-xs text-[#282321] focus:outline-none focus:border-[#701F35]"
               />
             </div>
+          </div>
+
+          {/* Status Filter Pills */}
+          <div className="flex items-center gap-2 flex-wrap">
+            {['All', 'Confirmed', 'Pending', 'Completed', 'Cancelled'].map((st) => (
+              <button
+                key={st}
+                type="button"
+                onClick={() => setStatusFilter(st)}
+                className={`px-3 py-1 rounded-full text-[11px] font-semibold cursor-pointer transition-colors ${
+                  statusFilter === st
+                    ? 'bg-[#701F35] text-[#FAF7F2]'
+                    : 'bg-[#FAF7F2] text-[#282321] border border-[#C6A15B]/30 hover:border-[#701F35]'
+                }`}
+              >
+                {st} ({statusCounts[st] ?? 0})
+              </button>
+            ))}
           </div>
 
           {filteredBookings.length === 0 ? (
@@ -303,114 +338,184 @@ export function AdminDashboardPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#C6A15B]/20">
-                  {filteredBookings.map((b) => (
-                    <tr key={b.id} className="hover:bg-[#FAF7F2]/50">
-                      <td className="py-3 px-4 font-mono font-bold text-[#701F35]">{b.id}</td>
-                      <td className="py-3 px-4">
-                        <strong className="block text-[#282321]">{b.customer}</strong>
-                        <span className="text-[10px] text-[#574F4A]">{b.phone}</span>
-                      </td>
-                      <td className="py-3 px-4 font-medium text-[#282321]">{b.eventType}</td>
-                      <td className="py-3 px-4 text-[#574F4A]">{b.city}</td>
-                      <td className="py-3 px-4 text-[#574F4A]">{b.eventDate}</td>
-                      <td className="py-3 px-4 text-[#574F4A]">{b.guests}</td>
-                      <td className="py-3 px-4 font-bold text-[#282321]">
-                        {editingAmountId === b.id ? (
-                          <div className="flex items-center gap-1.5">
-                            <span className="text-[#701F35] text-xs">₹</span>
-                            <input
-                              type="number"
-                              min="0"
-                              step="any"
-                              autoFocus
-                              value={customAmountInput}
-                              onChange={(e) => setCustomAmountInput(e.target.value)}
-                              onKeyDown={(e) => {
-                                if (e.key === 'Enter') handleSaveAmount(b.id);
-                                if (e.key === 'Escape') cancelEditAmount();
-                              }}
-                              disabled={savingAmountId === b.id}
-                              placeholder="Amount"
-                              className="w-28 px-2 py-1 rounded-lg border border-[#701F35] bg-[#FAF7F2] text-xs font-bold text-[#282321] focus:outline-none"
-                            />
-                            <button
-                              type="button"
-                              onClick={() => handleSaveAmount(b.id)}
-                              disabled={savingAmountId === b.id}
-                              title="Save custom amount"
-                              className="p-1 rounded bg-emerald-700 text-white hover:bg-emerald-800 cursor-pointer disabled:opacity-50"
+                  {filteredBookings.map((b) => {
+                    const isExpanded = expandedBookingId === b.id;
+                    return (
+                      <React.Fragment key={b.id}>
+                        <tr className="hover:bg-[#FAF7F2]/50">
+                          <td className="py-3 px-4 font-mono font-bold text-[#701F35] whitespace-nowrap">{b.id}</td>
+                          <td className="py-3 px-4">
+                            <strong className="block text-[#282321]">{b.customer}</strong>
+                            <a href={`tel:${b.phone}`} className="text-[10px] text-[#574F4A] hover:text-[#701F35]">{b.phone}</a>
+                            {b.email && <span className="block text-[10px] text-[#574F4A]">{b.email}</span>}
+                          </td>
+                          <td className="py-3 px-4 font-medium text-[#282321]">
+                            <div>{b.eventType}</div>
+                            {b.packageSelected && (
+                              <span className="block text-[10px] text-[#574F4A]">{b.packageSelected}</span>
+                            )}
+                          </td>
+                          <td className="py-3 px-4 text-[#574F4A]">{b.city}</td>
+                          <td className="py-3 px-4 text-[#574F4A] whitespace-nowrap">
+                            <div>{b.eventDate || '-'}</div>
+                            {b.bookingTime && <span className="block text-[10px]">{b.bookingTime}</span>}
+                          </td>
+                          <td className="py-3 px-4 text-[#574F4A]">{b.guests}</td>
+                          <td className="py-3 px-4 font-bold text-[#282321]">
+                            {editingAmountId === b.id ? (
+                              <div className="flex items-center gap-1.5">
+                                <span className="text-[#701F35] text-xs">₹</span>
+                                <input
+                                  type="number"
+                                  min="0"
+                                  step="any"
+                                  autoFocus
+                                  value={customAmountInput}
+                                  onChange={(e) => setCustomAmountInput(e.target.value)}
+                                  onKeyDown={(e) => {
+                                    if (e.key === 'Enter') handleSaveAmount(b.id);
+                                    if (e.key === 'Escape') cancelEditAmount();
+                                  }}
+                                  disabled={savingAmountId === b.id}
+                                  placeholder="Amount"
+                                  className="w-28 px-2 py-1 rounded-lg border border-[#701F35] bg-[#FAF7F2] text-xs font-bold text-[#282321] focus:outline-none"
+                                />
+                                <button
+                                  type="button"
+                                  onClick={() => handleSaveAmount(b.id)}
+                                  disabled={savingAmountId === b.id}
+                                  title="Save custom amount"
+                                  className="p-1 rounded bg-emerald-700 text-white hover:bg-emerald-800 cursor-pointer disabled:opacity-50"
+                                >
+                                  <Check className="w-3.5 h-3.5" />
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={cancelEditAmount}
+                                  disabled={savingAmountId === b.id}
+                                  title="Cancel"
+                                  className="p-1 rounded bg-stone-200 text-[#282321] hover:bg-stone-300 cursor-pointer"
+                                >
+                                  <X className="w-3.5 h-3.5" />
+                                </button>
+                              </div>
+                            ) : (
+                              <div className="flex items-center gap-2 whitespace-nowrap">
+                                <span>₹{b.total.toLocaleString('en-IN')}</span>
+                                <button
+                                  type="button"
+                                  onClick={() => startEditAmount(b)}
+                                  title="Set custom amount"
+                                  className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border border-[#C6A15B]/40 text-[10px] font-semibold text-[#701F35] hover:bg-[#FAF7F2] cursor-pointer"
+                                >
+                                  <Pencil className="w-2.5 h-2.5" />
+                                  <span>Edit</span>
+                                </button>
+                              </div>
+                            )}
+                          </td>
+                          <td className="py-3 px-4">
+                            <span
+                              className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                                b.status === 'Confirmed'
+                                  ? 'bg-emerald-100 text-emerald-800'
+                                  : b.status === 'Completed'
+                                  ? 'bg-blue-100 text-blue-800'
+                                  : b.status === 'Cancelled'
+                                  ? 'bg-rose-100 text-rose-800'
+                                  : 'bg-amber-100 text-amber-800'
+                              }`}
                             >
-                              <Check className="w-3.5 h-3.5" />
-                            </button>
-                            <button
-                              type="button"
-                              onClick={cancelEditAmount}
-                              disabled={savingAmountId === b.id}
-                              title="Cancel"
-                              className="p-1 rounded bg-stone-200 text-[#282321] hover:bg-stone-300 cursor-pointer"
-                            >
-                              <X className="w-3.5 h-3.5" />
-                            </button>
-                          </div>
-                        ) : (
-                          <div className="flex items-center gap-2 whitespace-nowrap">
-                            <span>₹{b.total.toLocaleString('en-IN')}</span>
-                            <button
-                              type="button"
-                              onClick={() => startEditAmount(b)}
-                              title="Set custom amount"
-                              className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border border-[#C6A15B]/40 text-[10px] font-semibold text-[#701F35] hover:bg-[#FAF7F2] cursor-pointer"
-                            >
-                              <Pencil className="w-2.5 h-2.5" />
-                              <span>Edit</span>
-                            </button>
-                          </div>
+                              {b.status}
+                            </span>
+                          </td>
+                          <td className="py-3 px-4 text-right">
+                            <div className="flex items-center justify-end gap-1.5">
+                              <button
+                                type="button"
+                                onClick={() => setExpandedBookingId(isExpanded ? null : b.id)}
+                                title={isExpanded ? 'Hide full details' : 'View full details'}
+                                className="inline-flex items-center gap-1 px-2 py-1 rounded border border-[#C6A15B]/40 text-[#701F35] bg-[#FAF7F2] text-[10px] font-semibold hover:bg-[#C6A15B]/15 cursor-pointer"
+                              >
+                                {isExpanded ? <EyeOff className="w-3 h-3" /> : <Eye className="w-3 h-3" />}
+                                <span>{isExpanded ? 'Hide' : 'Details'}</span>
+                              </button>
+                              {b.status !== 'Confirmed' && (
+                                <button
+                                  onClick={() => handleUpdateStatus(b.id, 'Confirmed')}
+                                  className="px-2 py-1 rounded bg-emerald-700 text-white text-[10px] font-semibold hover:bg-emerald-800 cursor-pointer"
+                                >
+                                  Approve
+                                </button>
+                              )}
+                              {b.status !== 'Completed' && (
+                                <button
+                                  onClick={() => handleUpdateStatus(b.id, 'Completed')}
+                                  className="px-2 py-1 rounded bg-[#701F35] text-white text-[10px] font-semibold hover:bg-[#8C2743] cursor-pointer"
+                                >
+                                  Complete
+                                </button>
+                              )}
+                              <button
+                                type="button"
+                                onClick={() => handleDeleteBooking(b)}
+                                title="Delete booking"
+                                className="inline-flex items-center gap-1 px-2 py-1 rounded border border-rose-300 text-rose-700 bg-rose-50 text-[10px] font-semibold hover:bg-rose-100 cursor-pointer"
+                              >
+                                <Trash2 className="w-3 h-3" />
+                                <span>Delete</span>
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                        {isExpanded && (
+                          <tr className="bg-[#FAF7F2]/80">
+                            <td colSpan={9} className="px-5 py-4 text-xs">
+                              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                                <div>
+                                  <span className="block text-[10px] uppercase font-bold text-[#C6A15B]">Customer Contact</span>
+                                  <strong className="text-[#282321]">{b.customer}</strong>
+                                  <div className="text-[#574F4A]">Phone: {b.phone || '-'}</div>
+                                  <div className="text-[#574F4A]">Email: {b.email || '-'}</div>
+                                </div>
+                                <div>
+                                  <span className="block text-[10px] uppercase font-bold text-[#C6A15B]">Event &amp; Venue</span>
+                                  <div className="text-[#282321] font-semibold">{b.eventType}</div>
+                                  <div className="text-[#574F4A]">Date: {b.eventDate || '-'} {b.bookingTime ? `• ${b.bookingTime}` : ''}</div>
+                                  <div className="text-[#574F4A]">Venue: {b.venue || b.city || '-'}</div>
+                                  <div className="text-[#574F4A]">Guests: {b.guests}</div>
+                                </div>
+                                <div>
+                                  <span className="block text-[10px] uppercase font-bold text-[#C6A15B]">Payment Summary</span>
+                                  <div className="text-[#282321]">Total: <strong>₹{b.total.toLocaleString('en-IN')}</strong></div>
+                                  <div className="text-[#574F4A]">Advance / Paid: ₹{Number(b.advancePaid ?? b.paidAmount ?? 0).toLocaleString('en-IN')}</div>
+                                  <div className="text-[#701F35] font-semibold">Balance Due: ₹{Number(b.balanceDue ?? Math.max(0, b.total - Number(b.advancePaid ?? b.paidAmount ?? 0))).toLocaleString('en-IN')}</div>
+                                  {b.budget && <div className="text-[#574F4A]">Budget: {b.budget}</div>}
+                                </div>
+                                <div>
+                                  <span className="block text-[10px] uppercase font-bold text-[#C6A15B]">Meta &amp; Notes</span>
+                                  <div className="text-[#574F4A]">Package: {b.packageSelected || '-'}</div>
+                                  <div className="text-[#574F4A]">Source: {b.source || '-'}</div>
+                                  <div className="text-[#574F4A]">Created: {b.createdDate || '-'}</div>
+                                  {b.notes && <div className="text-[#282321] mt-1">Notes: {b.notes}</div>}
+                                </div>
+                              </div>
+                              {Array.isArray(b.services) && b.services.length > 0 && (
+                                <div className="mt-3 pt-2 border-t border-[#C6A15B]/20 flex flex-wrap items-center gap-1.5">
+                                  <span className="text-[10px] uppercase font-bold text-[#C6A15B] mr-1">Services:</span>
+                                  {b.services.map((srv, i) => (
+                                    <span key={i} className="px-2 py-0.5 rounded-full bg-white border border-[#C6A15B]/30 text-[10px] font-medium text-[#282321]">
+                                      {srv}
+                                    </span>
+                                  ))}
+                                </div>
+                              )}
+                            </td>
+                          </tr>
                         )}
-                      </td>
-                      <td className="py-3 px-4">
-                        <span
-                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
-                            b.status === 'Confirmed'
-                              ? 'bg-emerald-100 text-emerald-800'
-                              : b.status === 'Completed'
-                              ? 'bg-blue-100 text-blue-800'
-                              : 'bg-amber-100 text-amber-800'
-                          }`}
-                        >
-                          {b.status}
-                        </span>
-                      </td>
-                      <td className="py-3 px-4 text-right">
-                        <div className="flex items-center justify-end gap-1.5">
-                          {b.status !== 'Confirmed' && (
-                            <button
-                              onClick={() => handleUpdateStatus(b.id, 'Confirmed')}
-                              className="px-2 py-1 rounded bg-emerald-700 text-white text-[10px] font-semibold hover:bg-emerald-800 cursor-pointer"
-                            >
-                              Approve
-                            </button>
-                          )}
-                          {b.status !== 'Completed' && (
-                            <button
-                              onClick={() => handleUpdateStatus(b.id, 'Completed')}
-                              className="px-2 py-1 rounded bg-[#701F35] text-white text-[10px] font-semibold hover:bg-[#8C2743] cursor-pointer"
-                            >
-                              Complete
-                            </button>
-                          )}
-                          <button
-                            type="button"
-                            onClick={() => handleDeleteBooking(b)}
-                            title="Delete booking"
-                            className="inline-flex items-center gap-1 px-2 py-1 rounded border border-rose-300 text-rose-700 bg-rose-50 text-[10px] font-semibold hover:bg-rose-100 cursor-pointer"
-                          >
-                            <Trash2 className="w-3 h-3" />
-                            <span>Delete</span>
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
+                      </React.Fragment>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
