@@ -244,6 +244,17 @@ export function WeddingProvider({ children }) {
     return res;
   };
 
+  const deleteBooking = async (id) => {
+    try {
+      await atlasApi.deleteBooking(id);
+      setAtlasConnected(true);
+      setBookings((prev) => prev.filter((b) => b.id !== id && b._id !== id));
+      addToast(`Booking ${id} deleted from Atlas`, 'success');
+    } catch (err) {
+      addToast(err?.message || 'Failed to delete booking from Atlas.', 'error');
+    }
+  };
+
   const submitInquiry = async (inquiryData) => {
     const res = await atlasApi.createInquiry(inquiryData);
     if (res?.inquiry) {
@@ -301,6 +312,7 @@ export function WeddingProvider({ children }) {
         submitBooking,
         updateBookingStatus,
         updateBookingAmount,
+        deleteBooking,
         submitInquiry,
 
         // Modals

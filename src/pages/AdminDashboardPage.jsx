@@ -10,7 +10,8 @@ import {
   Phone,
   Pencil,
   Check,
-  X
+  X,
+  Trash2
 } from 'lucide-react';
 import { useWedding } from '../context/WeddingContext';
 
@@ -25,6 +26,7 @@ export function AdminDashboardPage() {
     galleryItems,
     updateBookingStatus,
     updateBookingAmount,
+    deleteBooking,
     atlasConnected,
     isLoadingContent,
     refreshFromAtlas
@@ -84,7 +86,14 @@ export function AdminDashboardPage() {
     updateBookingStatus(id, newStatus);
   };
 
-  // Inline custom amount editor for bookings (persists to MongoDB Atlas)
+  const handleDeleteBooking = async (booking) => {
+    const ok = window.confirm(
+      `Delete booking ${booking.id} for "${booking.customer}"? This cannot be undone.`
+    );
+    if (!ok) return;
+    await deleteBooking(booking.id);
+    if (editingAmountId === booking.id) cancelEditAmount();
+  };
   const startEditAmount = (booking) => {
     setEditingAmountId(booking.id);
     setCustomAmountInput(String(booking.total ?? 0));
@@ -389,6 +398,15 @@ export function AdminDashboardPage() {
                               Complete
                             </button>
                           )}
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteBooking(b)}
+                            title="Delete booking"
+                            className="inline-flex items-center gap-1 px-2 py-1 rounded border border-rose-300 text-rose-700 bg-rose-50 text-[10px] font-semibold hover:bg-rose-100 cursor-pointer"
+                          >
+                            <Trash2 className="w-3 h-3" />
+                            <span>Delete</span>
+                          </button>
                         </div>
                       </td>
                     </tr>

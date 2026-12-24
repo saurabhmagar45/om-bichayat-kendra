@@ -58,6 +58,12 @@ export const atlasApi = {
     });
   },
 
+  deleteBooking(id) {
+    return requestJson(`/bookings?id=${encodeURIComponent(id)}`, {
+      method: 'DELETE'
+    });
+  },
+
   getInquiries() {
     return requestJson('/inquiries');
   },

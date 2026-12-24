@@ -201,6 +201,30 @@ export default async function handler(req, res) {
       return res.status(200).json(responsePayload);
     }
 
+    if (req.method === 'DELETE') {
+      let id = typeof req.query?.id === 'string' ? req.query.id.trim() : '';
+      if (!id) {
+        const body = await readJsonBody(req).catch(() => ({}));
+        id = String(body?.id || '').trim();
+      }
+
+      if (!id) {
+        return res.status(400).json({ ok: false, error: 'Booking id is required.' });
+      }
+
+      const orFilters = [{ bookingCode: id }, { id }];
+      if (ObjectId.isValid(id)) {
+        orFilters.push({ _id: new ObjectId(id) });
+      }
+
+      const result = await collection.deleteOne({ $or: orFilters });
+      if (result.deletedCount === 0) {
+        return res.status(404).json({ ok: false, error: 'Booking not found.' });
+      }
+
+      return res.status(200).json({ ok: true, id });
+    }
+
     return res.status(405).json({ ok: false, error: 'Method not allowed' });
   } catch (err) {
     if (err instanceof SyntaxError) {
